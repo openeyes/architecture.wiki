@@ -1,0 +1,41 @@
+#/bin/bash
+
+pushd . > /dev/null
+
+cd ..
+#rm -rf target
+mkdir target
+cd target
+
+cp ../docTemplate/* .
+cp ../assets/* .
+
+cd ..
+
+find . -name '*.md' -print0 | while read -d $'\0' file
+do
+  if [[ ! -f "$file" ]]
+  then
+      continue
+  fi
+  
+  fileOut=${file/\.md/\.tex}
+  fileOut=${fileOut/\.\//\.\/target\/}
+  
+  echo "$file -> $fileOut"
+  pandoc --chapters -f markdown -t latex -o "$fileOut" "$file"
+  
+done
+
+echo "---------------------------------------"
+ls target
+echo "---------------------------------------"
+
+cd target
+pdflatex "OpenEyes Architecture Definition Document"
+pdflatex "OpenEyes Architecture Definition Document"
+
+echo "---------------------------------------"
+echo "Done. Output: ../target/OpenEyes Architecture Definition Document.pdf"
+
+popd  > /dev/null

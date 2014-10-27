@@ -1,0 +1,417 @@
+\documentclass[a4paper,twoside]{report}
+\usepackage{etex}
+\reserveinserts{28}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+\usepackage[thinlines]{easytable}
+\usepackage[default]{opensans}
+\usepackage[pdftex]{graphicx}
+\usepackage[top=3cm,bottom=4.5cm,inner=3cm,outer=3cm]{geometry}
+\usepackage{titling}
+\usepackage{lipsum}
+\usepackage[table,svgnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{varwidth}
+\usepackage{framed}
+\usepackage{soul}
+\usepackage{todo}
+\usepackage{enumerate}
+\usepackage{booktabs}
+
+%----------------------------------------------------------------
+% Headers and Footers
+%----------------------------------------------------------------
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\renewcommand{\chaptermark}[1]{%
+\markboth{#1}{}}
+
+\renewcommand{\sectionmark}[1]{%
+\markright{\thesection.\ #1}{}}
+
+\addtolength{\headheight}{\baselineskip}
+\addtolength{\headheight}{\baselineskip}
+\addtolength{\headheight}{\baselineskip}
+
+\addtolength{\footskip}{\baselineskip}
+
+%----------------------------------------------------------------
+\newcommand*\myfooter{
+\fancyhead[RE,LO]{}
+\fancyhead[LE,RO]{\includegraphics[height=2cm]{logo.png}}
+\fancyfoot[RE,LO]{\ossl \mytitle \, | \, \osl \leftmark}
+\cfoot{}
+\fancyfoot[LE,RO]{\osl \thepage}}
+%----------------------------------------------------------------
+\newcommand*\myfooterfront{
+\fancyhf{}
+\fancyhead[RE,LO]{}
+\fancyhead[LE,RO]{\includegraphics[height=2cm]{logo.png}}
+\fancyfoot[RE,LO]{}
+\fancyfoot[C]{\osl \thepage}}
+%----------------------------------------------------------------
+% Redefine plain
+\fancypagestyle{plain}{
+\myfooterfront
+}
+%----------------------------------------------------------------
+
+%\AtBeginDocument{\addtocontents{toc}{\protect\thispagestyle{plain}}}
+\addtocontents{toc}{\protect\thispagestyle{fancy}}
+
+%----------------------------------------------------------------
+% Font setup
+%----------------------------------------------------------------
+\newenvironment{osl}{\fontseries{l}\selectfont}{\par}
+\newenvironment{ossl}{\fontseries{sl}\selectfont}{\par}
+%----------------------------------------------------------------
+
+\usepackage{titlesec, blindtext, color}
+%----------------------------------------------------------------
+% Title Setup
+%----------------------------------------------------------------
+\titleformat{\chapter}[display]
+	{\raggedleft \Huge\osl\color{\myTitleColor}}
+	{\raggedleft \fontsize{50}{50}\selectfont \thechapter}
+	{0pt}
+	{\osl}
+\titlespacing*{\chapter}{0pt}{8ex}{12ex}
+%----------------------------------------------------------------
+
+%----------------------------------------------------------------
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[latin1]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+    \usepackage{xltxtra,xunicode}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
+\fi
+% use microtype if available
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\ifxetex
+  \usepackage[setpagesize=false, % page size defined by xetex
+              unicode=false, % unicode breaks when used with xetex
+              xetex]{hyperref}
+\else
+  \usepackage[unicode=true]{hyperref}
+\fi
+\hypersetup{breaklinks=true,
+            bookmarks=true,
+            pdfauthor={},
+            pdftitle={},
+            colorlinks=false,
+            citecolor=blue,
+            urlcolor=blue,
+            linkcolor=Sienna,
+            pdfborder={0 0 0}}
+\urlstyle{same}  % don't use monospace font for urls
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{4}
+
+%----------------------------------------------------------------
+% Column Types
+%----------------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\newenvironment{tableVSpace}{\renewcommand{\arraystretch}{1.5}}{}
+
+%----------------------------------------------------------------
+% Refs - Figures
+%----------------------------------------------------------------
+\newcommand{\figref}[1]{figure~\ref{fig:#1}}
+\newcommand{\Figref}[1]{Figure~\ref{fig:#1}}
+%----------------------------------------------------------------
+% Refs - Chapter
+%----------------------------------------------------------------
+\newcommand{\sectionref}[1]{section~\ref{sec:#1}}
+\newcommand{\Sectionref}[1]{Section~\ref{sec:#1}}
+%----------------------------------------------------------------
+% Refs - Table
+%----------------------------------------------------------------
+\newcommand{\tableref}[1]{table~\ref{tab:#1}}
+\newcommand{\Tableref}[1]{Table~\ref{tab:#1}}
+%----------------------------------------------------------------
+% Refs - Appendix
+%----------------------------------------------------------------
+\newcommand{\appendixref}[1]{appendix~\ref{app:#1}}
+\newcommand{\Appendixref}[1]{Appendix~\ref{app:#1}}
+
+%----------------------------------------------------------------
+% Page numbering
+%----------------------------------------------------------------
+\makeatletter
+
+\newif\if@mainmatter \@mainmattertrue
+
+\newcommand\frontmatter{%
+
+    \cleardoublepage
+\myfooterfront
+  \@mainmatterfalse
+  \pagenumbering{roman}}
+
+\newcommand\mainmatter{%
+
+\makeatletter
+\renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
+                    \thispagestyle{fancy}% original style: plain
+	         \myfooter
+                    \global\@topnum\z@
+                    \@afterindentfalse
+                    \secdef\@chapter\@schapter}
+\makeatother
+
+    \cleardoublepage
+  \@mainmattertrue
+  \pagenumbering{arabic}}
+\makeatother
+%----------------------------------------------------------------
+
+% Definition of \paragraph starting new line after heading
+\titleformat{\paragraph}
+    {\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{\parindent}{3.25ex plus 1ex minus .2ex}{.75ex plus .1ex}
+
+% Definition of \subparagraph starting new line after heading
+\titleformat{\subparagraph}
+    {\normalfont\normalsize\bfseries}{\thesubparagraph}{1em}{}
+\titlespacing*{\subparagraph}{\parindent}{3.25ex plus 1ex minus .2ex}{.75ex plus .1ex}
+
+%----------------------------------------------------------------
+% Traceability
+%----------------------------------------------------------------
+\newcommand{\pill}[2]
+{
+	\colorbox{#1}{\begin{varwidth}{5cm}{\color{white}#2}\end{varwidth}}	
+}
+
+\newcommand{\pillFail}
+{
+	\pill{red}{\textbf{Fail}}
+}
+
+\newcommand{\pillOK}
+{
+	\pill{ForestGreen}{\textbf{OK}}
+}
+
+%----------------------------------------------------------------
+% References
+%----------------------------------------------------------------
+\renewcommand{\bibname}{References}
+
+%----------------------------------------------------------------
+% Business Case custom commands
+%----------------------------------------------------------------
+
+\newcommand{\note}[1]
+{
+	\hl{#1}\todo*{#1}
+}
+
+\newcommand{\todoFigure}
+{
+	\fbox{
+		\parbox[c][12ex]{0.5\textwidth}{\centering
+		\emph{Insert missing figure}
+		}}
+	\todo*{Missing figure}
+}
+
+\renewcommand{\todoname}{Todo}
+
+\renewcommand{\descriptionlabel}[1]{\hspace{\labelsep}\textbf{#1}}
+
+%----------------------------------------------------------------
+% Glossary and Index
+%----------------------------------------------------------------
+\usepackage[nomain,acronym,xindy,toc]{glossaries} % nomain, if you define glossaries in a file, and you use \include{INP-00-glossary}
+\usepackage[xindy]{imakeidx}
+%----------------------------------------------------------------
+\makeglossaries
+\makeindex
+%----------------------------------------------------------------
+\include{glossary}
+%----------------------------------------------------------------
+
+
+%================================================================
+%================================================================
+% DOCUMENT CONTENT STARTS HERE
+%================================================================
+%================================================================
+
+
+\newcommand*\myTitleColor{MediumSeaGreen}
+
+\newcommand*\mytitle{Draft Architecture Definition Document}
+\title{\mytitle}
+\newcommand{\subtitle}{OpenEyes}
+\author{}
+\date{31 Oct 2014}
+\newcommand{\docNo}{OEF-ADD-00001}
+\newcommand{\docObjectId}{1}
+\newcommand{\docVersionId}{1}
+\newcommand{\docRevision}{1}
+
+
+\begin{document}
+
+%----------------------------------------------------------------
+% Title
+%----------------------------------------------------------------
+\frontmatter
+\begin{titlepage}
+
+\begin{flushright}
+\includegraphics{logo.png}
+\end{flushright}
+
+\vspace*{6cm}
+
+\parbox[t]{15cm}{\raggedright \Huge\osl \textcolor{\myTitleColor}{ \thetitle} }\\[0.5cm]
+\parbox[t]{15cm}{\large \subtitle} \\[2cm]
+
+\vspace*{2cm}
+
+\begin{tabular}{@{}ll@{}}
+Doc No & \textbf{\docNo}\\
+Revision & \textbf{1}\\
+Published & \textbf{\thedate} \\
+\end{tabular}
+
+\vfill
+
+OpenEyes Foundation\\
+162 City Road, London, United Kingdom, EC1V 2PD\\[0.25cm]
+Copyright $\copyright$ All rights reserved
+
+\vspace*{2ex}
+
+\parbox{15cm}{
+\begin{footnotesize}
+\includegraphics[height=4ex]{cc-by-sa.pdf}\\
+This document is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License.
+\end{footnotesize}
+}
+
+\end{titlepage}
+%----------------------------------------------------------------
+% Boilerplate
+%----------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+
+
+{\Huge\osl \textcolor{\myTitleColor}{Target Audience}}
+
+\begin{TAB}(r)[2ex]{|l|c|}{|c|c|c|c|c|c|}
+General Interest & $\checkmark$ \\
+Heathcare managers & $\checkmark$ \\
+Ophthalmologists & $\checkmark$ \\
+Developers &  $\checkmark$ \\
+System Administrators & $\checkmark$ \\
+Compliance & $\checkmark$ \\
+\end{TAB}
+
+\vfill
+
+\fbox{
+\begin{footnotesize}
+\begin{tabular}{@{}ll@{}}
+Doc No & {\docNo}\\
+Published & {\thedate} \\
+\end{tabular}
+\end{footnotesize}
+}
+
+
+%----------------------------------------------------------------
+% TOC
+%----------------------------------------------------------------
+\setcounter{page}{0}
+\tableofcontents
+
+
+%----------------------------------------------------------------
+% Content
+%----------------------------------------------------------------
+\cleardoublepage
+{
+\renewcommand{\thesection}{} 
+\renewcommand{\thesubsection}{}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}   % The style of the section title
+  {}                             % a prefix
+  {0pt}                          % How much space exists between the prefix and the title
+  {\thesection}    % How the section is represented
+
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries}   % The style of the section title
+  {}                             % a prefix
+  {0pt}                          % How much space exists between the prefix and the title
+  {\thesubsection}    % How the section is represented
+
+
+\input{"FrontMatter"}
+}
+\mainmatter
+
+%=================================================================================================
+% Content Starts Here ->>>>>>>>>>>>>>>>>>>>
+%=================================================================================================
+%=================================================================================================
+%=================================================================================================
+
+\input{"Preliminary"}
+\input{"Business\space architecture"}
+\input{"Data\space architecture"}
+\input{"Application\space architecture"}
+\input{"Technology\space architecture"}
+\input{"Components"}
+\input{"Roadmap"}
+\input{"Governance"}
+
+%=================================================================================================
+%=================================================================================================
+%=================================================================================================
+%=================================================================================================
+% Content Ends Here ->>>>>>>>>>>>>>>>>>>>
+%=================================================================================================
+
+\vfill
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+%\printindex
+\printglossary[nonumberlist]
+
+\vspace*{2cm}
+
+\center{\osl END OF DOCUMENT}
+
+\vspace*{1cm}
+
+\todos
+
+\end{document}

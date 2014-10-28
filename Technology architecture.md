@@ -4,7 +4,7 @@ This section defines the technology aspects of the architecture. It includes des
 
 ##Goals
 
-Recapping from [Preliminary], the following goals are specifically for the technology architecture:
+Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the technology architecture:
 
 * Scalable and performant
 * Resilient to failure and recoverable from disasters
@@ -14,7 +14,46 @@ Recapping from [Preliminary], the following goals are specifically for the techn
 
 ##End User Hardware
 
-\todo{todo}
+The majority of users OpenEyes will be using the application from a desktop in a browser.
+
+Some portions of the application will be suitable for use as a tablet application and in a few cases, a mobile application.
+
+###Desktop Hardware
+
+Desktop hardware needs to support a modern browser and have a reasonble screen resolution to effectively use OpenEyes. The specific minimum functionality for using common functionality is:
+
+* HTML5 standards compliant browser, at least one of the following:
+    * Chrome 31
+    * Firefox 31
+    * Internet Explorer 9
+    * Safari 5.1
+    * Opera 24
+* Display resolution of at least 980 pixels wide and 550 pixels high, with a preferred screen resolution of 1280 x 1024 pixels (SXGA) and an ideal screen resolution of 1920 x 1080 pixels (HD 1080)
+
+###Mobile Hardware
+
+As the screen real estate of a mobile device is low, the full functionality of OpenEyes could not be fully available for a mobile screen size, therefore the minimum requirements would be deliberately loosely defined as:
+
+* Recent version of iOS or Android (currently iOS 8 and Android 4.4)
+* Smart phone size screen (e.g. for an iPhone 6 - 1334 x 750 pixels)
+* Resonable connectivity over WiFi or at least 3G
+
+The application is **not intended** to work on:
+
+* Text only mobile devices
+* Text browsers
+* Symbian operating systems
+* Windows Phone OS
+
+###Tablet Hardware
+
+Adding support for tablet hardware is much easier, as the current range of 7 inch and 10 inch tablets have similar resolutions to desktop monitors. The minimum requirement for tablets would be deliberately loosely defined as:
+
+* Recent version of iOS or Android (currently iOS 8 and Android 4.4)
+* 7 inch or 10 inch display (e.g. an iPad 3 - 2048 x 1536 pixels)
+* Resonable connectivity over WiFi or at least 3G
+
+Camera hardware will vary from device to device, but is likely to be at least 5 megapixels, which is more than sufficient for the needs of barcode scanning or capturing photographs of patients or simple images of their eye.
 
 ##Performance
 
@@ -22,48 +61,84 @@ Recapping from [Preliminary], the following goals are specifically for the techn
 
 ##Stack Deployment
 
-\todo{todo}
+OpenEyes is anticipated to be deployed in the following ways:
+
+* **Single Instance Deployment** -- installed on a single box (possibly virtualised) and accessed over a LAN
+* **Multi-tenanted Deployment** -- many customers share the same instance hosted on several clustered boxes (likely to be virtualised)
+* **Cheap Hardware Deployment** -- on cheap hardware such as Raspberry Pi or other ARM-baed or Intel Atom-based platform
+* **Saas Deployment** -- this is for a commercial offering of OpenEyes as a service, similar to other offerings such as Office365 or Salesforce.com
 
 ###Single Instance Deployment
 
-\todo{todo}
+In a single instance deployment, all components of the stack will be installed on a single box. There will be no failover or redundant components and the hardware (or virtualised hardware) needs to be sufficiently large to run the entire stack.
 
 ###Multi-tenanted Deployment
 
-\todo{todo}
+In a multi-tenanted deployment, different organisations will use the same set of hardware to access OpenEyes. The deployment will have the following properties:
+
+* Each tenant will only see their own data
+* Users can be shared between tenant instances as they would be stored in a common LDAP directory
+* Roles must be specific to each tenant's instance, for example a prescriber in once tenant instance may not be a prescriber in another tenant instance
+* Data can only be shared between tenant instances by custom data integration or synchronisation
+* Each tenant instance will be configured with different components and configuration settings
 
 ###SaaS Deployment
 
-\todo{todo}
+OpenEyes must support deployment in a large high-availability environment that is common to many commercial service operations. The properties of this deployment will be:
+
+* Redundant and load sharing components in each tier
+* Live replication to multiple stacks
+* Load sharing across multiple locations
+* Automatic failover
 
 ###Cheap Hardware Deployment
 
-\todo{todo}
+Cheap hardware normally doesn't have large amounts of memory, with typical ARM platforms having between 2GB and 4GB of memory. It will be important to keep the memory footprint down and run only the required components.
+
+When running on very low powered hardware, it may be necessary to deploy on a single tier of the application, such as the AngularJS front-end tier while using a remote backend tier or doing an offline synchronisation from local storage.
 
 ###Offline Use Deployment
 
-\todo{todo}
+In developing countries, it may not be possible to use OpenEyes online. In this case, a cutdown application with local storage should be used and synchronised with a large online instance when back on WiFi or in mobile internet range.
 
 ###Horiztonal Scaling
 
-\todo{todo}
+The application can scale horizontally due to:
+
+* Separation of concerns in components
+* Stateless components allows processing in the application to happen in parallel without corruption between processes
+* Additional nodes can be added dynamically to accomodate for regular high load periods or as user load grows steadily
 
 ###Vertical Scaling
 
-\todo{todo}
+The application is divided into tiers, which can be individually scaled as needs require. For example, the service tier can be scaled at a different rate to the data tier and with different technology types, for example, physical hardware for the data tier and virtualised hardware for the service tier.
 
 ##Patches and Hot Fixes
 
-\todo{todo}
+Patches should be able to be applied to a live system, without downtime by:
+
+* Allowing side-by-side versions to be deployed into a single environment
+* Data integration can allow data to be written to old and new storage formats simulatenously to allow in-place migration
+* Users can be redirected to use different versions of the application to allow for phased rollouts
+* If patches fail, they can be backed out in the live system as they are deployed side-by-side
+
+Components should be upgradable in isolation.
 
 ##Upgrades
 
-\todo{todo}
+Upgrades will behave in the same way as patches. In rare cases, the entire stack will need to be rebuilt and migrated, however this should be avoided.
 
 ##Disaster Recovery
 
-\todo{todo}
+Live replication and automatic failover form the basis of disaster recovery.
+
+\todo{Improve content}
 
 ##Data Import and Initial Loading
 
-\todo{todo}
+There is a need for:
+
+* Initial configuration per customer through static configuration files
+* Initial data load and import from other systems
+
+Both can be supported through data integration once the stack is built.

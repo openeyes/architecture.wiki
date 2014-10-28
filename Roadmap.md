@@ -24,7 +24,7 @@ The following additional clinical functionality must be delivered on top of the 
 
 \todo{Minimum Clinical Functionality}
 
-##Saas Offering
+##SaaS Offering
 
 The following additional components are required to deliver OpenEyes as a SaaS offering:
 

@@ -4,7 +4,7 @@ This section defines the data aspects of the architecture. It includes descripti
 
 ##Goals
 
-Recapping from [Preliminary], the following goals are specifically for the data architecture:
+Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the data architecture:
 
 * Use existing standards-based patterns where appropriate to ensure as much semantic interoperability as possible.
 * Make use of existing frameworks and libraries.
@@ -37,3 +37,7 @@ Recapping from [Preliminary], the following goals are specifically for the data 
 ##Data Integration
 
 \todo{Data Integration}
+
+##Security: Users and Roles
+
+\todo{Users and Roles}

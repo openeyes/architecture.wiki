@@ -126,6 +126,7 @@ Orbis International & & \\
 \end{footnotesize}
 
 ##Goals
+\label{sec:preliminary:goals}
 
 The goals of this architecture are listed below. Each goal has a defined measure which can be used to quantitatively measure the success of this architecture.
 

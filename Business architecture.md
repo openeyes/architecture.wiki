@@ -4,7 +4,7 @@ This section defines the business aspects of the architecture. The purpose of th
 
 ##Goals
 
-Recapping from [Preliminary], the following goals are specifically for the business architecture:
+Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the business architecture:
 
 * Deliver improved patient care
 * Deliver efficient and good value-for-money patient care

@@ -21,6 +21,8 @@
 \usepackage{todo}
 \usepackage{enumerate}
 \usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{rotating}
 
 %----------------------------------------------------------------
 % Headers and Footers
@@ -219,7 +221,32 @@
 \renewcommand{\bibname}{References}
 
 %----------------------------------------------------------------
-% Business Case custom commands
+% Figure
+%----------------------------------------------------------------
+
+\newcommand{\figPageWidth}[3]
+{
+    \begin{figure}[!H]
+        \label{fig:#1}
+        \centering
+        \includegraphics[width=\textwidth]{#3}
+        \caption{#2}
+    \end{figure}
+}
+
+\newcommand{\figWholePageSideways}[3]
+{
+    \begin{sidewaysfigure}[ht]
+        \label{fig:#1}
+        \centering
+        \includegraphics[width=\textwidth]{#3}
+        \caption{#2}
+    \end{sidewaysfigure}
+}
+
+
+%----------------------------------------------------------------
+% Todo custom commands
 %----------------------------------------------------------------
 
 \newcommand{\note}[1]

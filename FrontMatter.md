@@ -14,5 +14,7 @@ A roadmap for implementation has been laid out, along with a framework for monit
 
 This architecture is a living and working document, that must adjust to the needs of OpenEyes, its stakeholders and implementators in a controlled and considered fashion.
 
-\todo{Review executive summary}
+\figWholePageSideways{SummaryADD}{High Level Architecture}{ADD_Summary.pdf}
+
+
 

@@ -208,6 +208,39 @@ Patterns that must be followed in all service tier components are as follows:
 * **Publish-Subscribe Pattern** -- components should publish events on which can be handled by many subscribers in other parts of the application to perform dependent applications. Each handler must be able to fail gracefully and should not prevent other handlers from being executed.
 * **Filter Chain** -- when a series of sequential operations are required to operate in order, a filter chain should be used to compose the set of operations that must all succeed for the entire chain to have been executed successfully.
 
+#### Services
+
+This section contains a list of services in the service tier:
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
+\hline
+\textbf{Service} & \textbf{Description} \\
+\hline
+\endhead
+
+Authentication Service                           & \\
+\hline
+
+Authorisation Service                           & \\
+\hline
+
+Document Service                           & \\
+\hline
+
+Terminology Service                           & \\
+\hline
+
+Configuration Service                           & \\
+\hline
+
+Workflow Service                           & \\
+\hline
+
+\end{longtable}
+\end{footnotesize}
+
 ####User Session
 
 The user's session allow state information to be shared between components over a long time period. The information in the session context will have the following properties:
@@ -450,4 +483,40 @@ The most obvious disadvantage of a full thick client application would be mainta
 It is possible to bundle up an AngularJS application and all its resources normally served from a web server into an application that appears to the user as if it is a regular native application. The installation bundle can be made specific for each operating system and signed to verify its identity. It can also be updated like a regular desktop application.
 
 There is also the possibility to include custom native client libraries as bundled Chrome plugins to provide functionality not available in the regular Chrome platform. For example, to support 3D rendering with full quad buffering, an NaCl\footnote{\url{https://developer.chrome.com/native-client/nacl-and-pnacl}} extension can be built to setup and create a regular OpenGL (not OpenGL ES) rendering context which can be used from JavaScript by passing the rendering context to WebGL.
+
+##Testing
+
+The application stack can be tested in the following ways:
+
+* **Behavioural testing** -- scenario based testing on the front-end to validate business use-cases are implemented as expected
+* **Integration testing** -- several systems are connected together and automated tests validate that data flows correctly between systems
+* **Unit testing** -- components of the system are tested in isolated and mocks are provided for external parts of the system to verify that components work correctly
+* **Manual verification** -- a manual set of test scripts can be used to verify the flow of various parts of the system, however this cannot have complete coverage or be exhaustive in practice
+* **User acceptance testing** -- users of the system will validate their requirements against acceptance criteria to determine if the implemented system is as agreed before implementation commenced and hence fit-for-purpose
+* **Static security testing** -- static security testing scripts can test a model deployment for known vulnerabilities using known attacks -- this type of security testing is by no means enough to say the application or deployment are secure
+* **Penetration testing** -- a human tester will use a variety of creative methods to gain unauthorised access to various parts of the system, including using social engineering
+
+Automated testing can ensure that:
+
+* Deployments to certain environments is automatic, stable and repeatable
+* A large range of user interactions can be simulated on a variety of platforms with automated testing, for example, testing the same functionality with multiple browsers using Selenium
+* Developers can run tests to verify that the application functions as expected after changes
+
+Automated environment building can be achieved using tools such as Vagrant and Puppet. These type of tools can also be used for deployment, to ensure that deployments are easy and that the tests performed in test and integration test environments are truly representative of a live system (as they are deployed using the exact same script).
+
+###Continuous Integration
+
+A build server must be used to constantly validate that devleoper changes have not altered the applications expected behaviour or broken the application elsewhere. A continuous integration tool should also run all automated tests (behavioural, unit and integration tests) with all builds and before all releases.
+
+###Release Tools
+
+A release tool should be used to manage the promotion of a build from a test environment to a build environment. This tool should also require that all automated tests pass without defects and compile reports to be included in a release bundle.
+
+The tool should also publish a fixed build of the release to a location out of the regular source control area which is managed separately to the development team.
+
+
+
+
+
+
 

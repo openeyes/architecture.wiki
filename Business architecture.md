@@ -18,6 +18,12 @@ The actors in the system can be divided into the following categories:
 * System actors
 * Infrastructure actors
 
+There are also other actors that are part of this architecture:
+
+* Development actors
+* Support actors
+* Management actors
+
 ###User Actors
 
 \begin{footnotesize}
@@ -146,6 +152,89 @@ Support Technician                                 & \\
 \end{longtable}
 \end{footnotesize}
 
+###Development Actors
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
+\hline
+\textbf{Actor} & \textbf{Description} \\
+\hline
+\endhead
+
+Product Owner                                 & \\
+\hline
+
+Scrum Master                                 & \\
+\hline
+
+Enterprise Architect                                 & \\
+\hline
+
+User Experience (UX) Architect                                 & \\
+\hline
+
+Infrastructure Architect                                 & \\
+\hline
+
+Developer                                 & \\
+\hline
+
+Tester                                 & \\
+\hline
+
+Release Manager                                 & \\
+\hline
+
+Dev-ops                                 & \\
+\hline
+
+\end{longtable}
+\end{footnotesize}
+
+###Support Actors
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
+\hline
+\textbf{Actor} & \textbf{Description} \\
+\hline
+\endhead
+Trainer                                 & \\
+\hline
+
+1st Line Support                                 & \\
+\hline
+
+2nd Line Support                                 & \\
+\hline
+
+3rd Line Support                                 & \\
+\hline
+\end{longtable}
+\end{footnotesize}
+
+###Mangement Actors
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
+\hline
+\textbf{Actor} & \textbf{Description} \\
+\hline
+\endhead
+Project Management Office (OpenEyes)                                 & \\
+\hline
+
+Project Management Office (Customers)                                 & \\
+\hline
+
+Development Manager                                 & \\
+\hline
+\end{longtable}
+\end{footnotesize}
+
 ##Roles
 
 The following roles have been identified in the architecture:
@@ -178,7 +267,7 @@ Trainee Doctor           & Full clinical access, no approvals or config access  
 Nurse                    & Limited clinical access, no approvals or config access             & \\
 \hline
 
-P\&I ?????               &                                                                    & \\
+Performance and Information    & Access to reporting, statutory reporting, access to clinical data  & \\
 \hline
 
 Reception Clerk          & Limited to work list views, no clinical access                     & \\
@@ -197,6 +286,9 @@ Correspondence Admin     & Read-only clinical access, full correspondence contro
 \hline
 
 Clinical Power User      & Limited configuration control                                      & \\
+\hline
+
+Support User             & No clinical data access                                            & \\
 \hline
 
 Local Sys Admin          & No clinical data access                                            & \\
@@ -243,6 +335,29 @@ District Nurse           & A nurse who moves from school to school performing vi
 \hline
 \end{longtable}
 \end{footnotesize}
+
+The following non-clinical locations must also be considered:
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.3\textwidth}|p{.3\textwidth}|}
+\hline
+\textbf{Location} & \textbf{Example} & \textbf{Description} \\
+\hline
+\endhead
+Development Team Office    & Moorfields Eye Hospital, London    & The main location for the OpenEyes development team, some parts will be virtual \\
+\hline
+
+Support Team Call Centre   & Moorfields Eye Hospital, London    & The main location for the support team -- likely to be a call centre \\
+\hline
+
+Organisation Data Centre   & Blue Square, Weybridge, UK         & A data centre where an organisation implemented OpenEyes will host it             \\
+\hline
+
+\end{longtable}
+\end{footnotesize}
+
+
 
 ##Actors, Roles and Location Matrices
 

@@ -220,22 +220,22 @@ This section contains a list of services in the service tier:
 \hline
 \endhead
 
-Authentication Service                           & \\
+Authentication Service                     & This service authenticates the validity of a user's credentials. It can also validate system users with API keys or proxy tickets. \\
 \hline
 
-Authorisation Service                           & \\
+Authorisation Service                      & Verifies that an authenticated user has access to a controlled resource. \\
 \hline
 
-Document Service                           & \\
+Document Service                           & Manages the storage of data documents in the system, including writing, versioning, synchronising and extracting metadata. \\
 \hline
 
-Terminology Service                           & \\
+Terminology Service                        & The terminology service provides a standardised was of querying for coded terms that can be flat lists, trees or graphs. \\
 \hline
 
-Configuration Service                           & \\
+Configuration Service                      & Manages the configuration of the application. In most cases other parts of the application read from this service to obtain settings of how they should operate. If an authorised user changes the application configuration, it is done in this service. \\
 \hline
 
-Workflow Service                           & \\
+Workflow Service                           & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing worklfows in the system. \\
 \hline
 
 \end{longtable}

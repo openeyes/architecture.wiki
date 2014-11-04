@@ -20,16 +20,16 @@ The architecture will consist of the following components broken down by categor
 \hline
 \endhead
 
-Design team                           & The design team is responsible for designing all aspects of the architecture from the User Experience to the Technology Architecture for deployment. They will need to work with users and stakeholders, as well as the development team, management team and operational teams to ensure the implemented architecture results in a solution that is fit-for-purpose. They will also be the custodians of this architecture, managing its change and continual improvement by operating the Design Authority. \\
+Design team                            & The design team is responsible for designing all aspects of the architecture from the User Experience to the Technology Architecture for deployment. They will need to work with users and stakeholders, as well as the development team, management team and operational teams to ensure the implemented architecture results in a solution that is fit-for-purpose. They will also be the custodians of this architecture, managing its change and continual improvement by operating the Design Authority. \\
 \hline
 
-Development team                          & The development team will be responsible for implementing the architecture adhering to its principle of well crafted and well engineered. They will work with the design team to ensure the implementation is compliant with this architecture.\\
+Development team                        & The development team will be responsible for implementing the architecture adhering to its principle of well crafted and well engineered. They will work with the design team to ensure the implementation is compliant with this architecture.\\
 \hline
 
-Deployment team                           & The deployment team will receive the software from the development team via a release process for deployment. They will be responsible for ensuring the deployed solution is performant, secure and conformant with the deployment aspects of this architecture. \\
+Deployment team                         & The deployment team will receive the software from the development team via a release process for deployment. They will be responsible for ensuring the deployed solution is performant, secure and conformant with the deployment aspects of this architecture. \\
 \hline
 
-Support team                           & Once deployed, the support team will act as the interface to the users. Any incidents raised and qualified by the support team must be reviewed by the design team to ensure that architecture is changed in a mitigating way that hopefully prevents the incident from occurring again. \\
+Support team                            & Once deployed, the support team will act as the interface to the users. Any incidents raised and qualified by the support team must be reviewed by the design team to ensure that architecture is changed in a mitigating way that hopefully prevents the incident from occurring again. \\
 \hline
 
 Training team                           & The training team will work with users to ensure they are well trained and are using the system correctly and in the way it was designed to ensure that high quality and effective care is given to patients without this architecture hindering them. \\

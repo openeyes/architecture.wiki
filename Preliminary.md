@@ -96,31 +96,32 @@ The following list of stakeholders have a vested interest in this architecture:
 \textbf{Stakeholder} & \textbf{Description} & \textbf{Vested Interests}\tabularnewline
 \hline
 \endhead
-Patients & & \\
+
+Patients                         & Patients receiving treatment for ophthalmology.    & Patients want to have the best care possible. Their main concern is understanding their condition and having clear, easy communication with health professionals. OpenEyes can facilitate this.\\
 \hline
 
-Clinicians & & \\
+Clinicians                       & Clinicians deliver eyecare to patients.            & Delivering care to patients quickly and efficiently. OpenEyes can be their primary tool in ophthalmology.\\
 \hline
 
-Professional Bodies & & \\
+Professional Bodies              & All clinicians must be members of professional bodies to practice. & Ensuring that patients receive the highest care possible by monitoring and validating their member health professionals. These organisations and their clinicians can use OpenEyes to report this data. \\
 \hline
 
-NHS & & \\
+NHS                              & The NHS delivers public healthcare in the UK. & Delivers patient care for the entire UK, so efficiency and best practice are at the centre of their concerns. The NHS uses OpenEyes as the prime example for open source innovation. \\
 \hline
 
-Department of Health, UK & & \\
+Department of Health, UK         & The department of the UK government responsible for public health. & The DoH is ultimately responsible for patient care and setting policies for best practice. It funds and supports the NHS's policies and initiatives for open source software. \\
 \hline
 
-OpenEyes Foundation & & \\
+OpenEyes Foundation              & Curator of OpenEyes. & As the curator of OpenEyes, the OpenEyes Foundation is entirely invested in OpenEyes. \\
 \hline
 
-Moorfields Eye Hospital & & \\
+Moorfields Eye Hospital          & Initial sponsor and user of OpenEyes. & Moorfields uses OpenEyes as a mission critical system.\\
 \hline
 
-University College London & & \\
+University College London        & Affiliated to Moorfields and OpenEyes. & UCL uses OpenEyes for genetics research in ophthalmology. \\
 \hline
 
-Orbis International & & \\
+Orbis International              & International organisation that trains clinicians in developing countries to perform ophthalmology best practice. & Orbis has chosen OpenEyes to be its EPR as part of its wider programme to operate in paperlessly.\\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -129,6 +130,25 @@ Orbis International & & \\
 \label{sec:preliminary:goals}
 
 The goals of this architecture are listed below. Each goal has a defined measure which can be used to quantitatively measure the success of this architecture.
+
+* Business
+    * Deliver improved patient care
+    * Deliver efficient and good value-for-money patient care
+    * Improve the effeciency of organisations using OpenEyes
+* Application
+    * Loosly coupled
+    * Flexible and accommodates change
+    * Can be worked on by a scalable team
+* Data
+    * Use existing standards-based patterns where appropriate to ensure as much semantic interoperability as possible
+    * Make use of existing frameworks and libraries
+    * Be flexible and adaptable to change
+* Technology
+    * Scalable and performant
+    * Resilient to failure and recoverable from disasters
+    * Deployable without the development team
+    * Deployable in different configurartions from development enviroments, to single box deployment to multiple box failover deployments
+    * Deployable on cheap hardware for offline use in developing nations
 
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}

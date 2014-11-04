@@ -34,37 +34,37 @@ There are also other actors that are part of this architecture:
 \hline
 \endhead
 
-Patient                           & \\
+Patient                           & A patient receiving care in an organisation that uses OpenEyes \\
 \hline
 
-Prescriber                        & \\
+Prescriber                        & A healthcare professional who can prescribe medication \\
 \hline
 
-Pharmacist                        & \\
+Pharmacist                        & A healthcare professional who can dispense medication \\
 \hline
 
-Surgeon                           & \\
+Surgeon                           & A healthcare professional who treats patients using surgical procedures \\
 \hline
 
-Trainee Doctor                    & \\
+Trainee Doctor                    & A trainee healthcare profession \\
 \hline
 
-Clinician                         & \\
+Clinician                         & A healthcare professional who treats patients with non-surgical procedures \\
 \hline
 
-Nurse                             & \\
+Nurse                             & A healthcare professional who manages a patient's care \\
 \hline
 
-P\&I ?????                        & \\
+Performance and Information       & Healthcare administrators who analyse and monitor the delivery of care in an organisation \\
 \hline
 
-Reception Clerk                   & \\
+Reception Clerk                   & A healthcare administrator who performs administrative duties such as checking patients in when they arrive for appointments \\
 \hline
 
-Administrative Clerk              & \\
+Administrative Clerk              & A healthcare administrator who manages back office tasks such as paper records retrieval \\
 \hline
 
-Medical Secretary                 & \\
+Medical Secretary                 & Works with clinicians to produce letters sent to patients and GPs, as well as organising clinics and surgeons \\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -79,49 +79,52 @@ Medical Secretary                 & \\
 \textbf{Actor} & \textbf{Description} \\
 \hline
 \endhead
-OpenEyes                                 & \\
+OpenEyes                                 & The software solution implemented by this architecture \\
 \hline
 
-PAS                                      & \\
+PAS                                      & Patient administration system -- manages appointments and records outcomes from treatment \\
 \hline
 
-MPI                                      & \\
+MPI                                      & Master patient index -- a global directory of patients, containing demographics \\
 \hline
 
-National MPI                             & \\
+National MPI                             & An MPI provided by a national body such as the NHS \\
 \hline
 
-Booking System                           & \\
+Booking System                           & Manages appointments for patients as well as schedules, slots and resources \\
 \hline
 
-Resource Planning System                 & \\
+National Booking System                  & A national appointment system, such as Choose and Book in the UK \\
 \hline
 
-National Booking System                  & \\
+Resource Planning System                 & Automatic resource planning including people, locations and equipment \\
 \hline
 
-Document Management System               & \\
+Theatre Management System                & Manages the operating theatre, including counts of materials to ensure nothing is left inside the patient \\
 \hline
 
-Primary Care System                      & \\
+Document Management System               & Manages digital documents, including referral letters and discharge summaries \\
 \hline
 
-PACS                                     & \\
+Primary Care System                      & Healthcare system used in primary care, such as a GP system or a community system \\
 \hline
 
-Imaging machine                          & \\
+PACS                                     & Picture Archiving and Communications Systems are used to store output from imaging and diagnostic machines, normally using DICOM \\
 \hline
 
-Document scanner                         & \\
+Imaging machine                          & Used in diagnostic imaging in the patient and can vary from CT scanners to Optical Tomogaphy machines \\
 \hline
 
-Barcode scanner                          & \\
+Document scanner                         & A paper document scanner which produces PDF outputs of hard copy \\
 \hline
 
-Letter printing system                   & \\
+Barcode scanner                          & Use fo scanning barcodes including 2D barcodes \\
 \hline
 
-Wrist band printer                       & \\
+Letter printing system                   & An automated system for printing letters and placing them in envelopes for mailing. Often provided as a service.\\
+\hline
+
+Wrist band printer                       & Prints patient identification wrist bands on admission into a hostpial \\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -135,19 +138,19 @@ Wrist band printer                       & \\
 \textbf{Actor} & \textbf{Description} \\
 \hline
 \endhead
-System Administrator                                 & \\
+System Administrator                      & Responsible for managing the operation of IT systems, including healthcare IT systems, including disaster recovery \\
 \hline
 
-Integration Administrator                                 & \\
+Integration Administrator                 & Responsible for manging the opertion of integration components, including disaster recovery \\
 \hline
 
-Database Administrator                                 & \\
+Database Administrator                    & Responsible for managing data storage systems, including disaster recovery \\
 \hline
 
-Installer                                 & \\
+Installer                                 & Installs the software solution components of this architecture \\
 \hline
 
-Support Technician                                 & \\
+Support Technician                        & Provides support the users and IT staff for software solution components of this architecture \\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -162,31 +165,31 @@ Support Technician                                 & \\
 \hline
 \endhead
 
-Product Owner                                 & \\
+Product Owner                              & Owner of the description of the product when using agile methods to develop software. The product owner manages the requirements through a backlog and liases with stakeholders to ensure the product delivers value to the business and fulfils its needs. \\
 \hline
 
-Scrum Master                                 & \\
+Scrum Master                               & Day-to-day running of a team delivering an agile project. Works as the interface between the devleopment team and the product owner. \\
 \hline
 
-Enterprise Architect                                 & \\
+Enterprise Architect                       & Develops and maintains the architecture of the enterprise, including processes, software and technology. \\
 \hline
 
-User Experience (UX) Architect                                 & \\
+User Experience (UX) Architect             & Researches, develops and maintains the user's experience when interacting with this architecture. \\
 \hline
 
-Infrastructure Architect                                 & \\
+Infrastructure Architect                   & Develops and maintains the technology aspects of this architecture, in particular those relating to delpoyment. \\
 \hline
 
-Developer                                 & \\
+Developer                                  & Implements the software aspects of this architecture. \\
 \hline
 
-Tester                                 & \\
+Tester                                     & Ensures software aspects of this architecture are fit-for-purpose and meet the acceptance criteria created by the Product Owner. \\
 \hline
 
-Release Manager                                 & \\
+Release Manager                            & Manages the promotion of software implementations of this architecture from successful UAT to general availability for deployment. \\
 \hline
 
-Dev-ops                                 & \\
+Dev-ops                                    & A developer that also provides system administration support. \\
 \hline
 
 \end{longtable}
@@ -201,16 +204,16 @@ Dev-ops                                 & \\
 \textbf{Actor} & \textbf{Description} \\
 \hline
 \endhead
-Trainer                                 & \\
+Trainer                                 & Trains end-users to use software components of this architecture. \\
 \hline
 
-1st Line Support                                 & \\
+1st Line Support                        & Handles end-user support requests for use of software components of this architecture. Issue resolution in 1st line support will never require code changes. \\
 \hline
 
-2nd Line Support                                 & \\
+2nd Line Support                        & Handles more complex support user queries. Issue resolution normally does not require code changes. \\
 \hline
 
-3rd Line Support                                 & \\
+3rd Line Support                        & Any support queries not resolved by 1st or 2nd line support are escalated to a 3rd line support developer to assist troubleshoot issues and if necessary fix them. \\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -224,13 +227,13 @@ Trainer                                 & \\
 \textbf{Actor} & \textbf{Description} \\
 \hline
 \endhead
-Project Management Office (OpenEyes)                                 & \\
+Project Management Office (OpenEyes)        & Responsible for managing internal OpenEyes resources. \\
 \hline
 
-Project Management Office (Customers)                                 & \\
+Project Management Office (Customers)       & Responsible for managing external resource, for example, when deploying or rolling out OpenEyes in a hospital trust. \\
 \hline
 
-Development Manager                                 & \\
+Development Manager                         & Accountable for the development of software components of this architecture. \\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -246,55 +249,61 @@ The following roles have been identified in the architecture:
 \textbf{Role} & \textbf{Restrictions} & \textbf{Description} \\
 \hline
 \endhead
-Patient                  & Can only view their data                                           & \\
+Patient                  & Can only view their data                                           & Interacts with a limited, cut-down version of the software solution, through a dedicated portal. Only have access to their data, which is almost entirely read-only. \\
 \hline
 
-Prescriber               & Cannot dispense                                                    & \\
+Prescriber               & Cannot dispense                                                    & Can view patient information and can only create prescriptions, but cannot dispense or record administrations of medication. Can view patient health record information, but only for patients with prescriptions. \\
 \hline
 
-Dispenser                & Cannot prescribe                                                   & \\
+Dispenser                & Cannot prescribe                                                   & Can dispense prescribed medication and view associated patient medical data. Cannot edit any data other than to record that medication has been dispensed. \\
 \hline
 
-Clinician                & Full clinical access, no config access                             & \\
+Clinician                & Full clinical access, no config access                             & Can view all patient data. Does not have prescriber rights by default and can never dispense. Does not have surgical access by default. \\
 \hline
 
-Surgeon                  & Full clinical access with approvals, no config access              & \\
+Surgeon                  & Full clinical access with approvals, no config access              & A clinician who can perform surgery and record details of procedures performed. \\
 \hline
 
-Trainee Doctor           & Full clinical access, no approvals or config access                & \\
+Trainee Doctor           & Full clinical access, no approvals or config access                & Has less rights than a surgeon, but more than a clinician. \\
 \hline
 
-Nurse                    & Limited clinical access, no approvals or config access             & \\
+Nurse                    & Limited clinical access, no approvals or config access             & Has recorder rights. \\
 \hline
 
-Performance and Information    & Access to reporting, statutory reporting, access to clinical data  & \\
+Reporting                & Access to reporting, statutory reporting, access to clinical data  & Has read-only access to all patient data, except VIP data.\\
 \hline
 
-Reception Clerk          & Limited to work list views, no clinical access                     & \\
+VIP                      & Allows access to records marked as VIPs                            & Necessary to limit general access to records of members of government or heads of state, without having to obfuscate their identity. \\
 \hline
 
-Administrative Clerk     & Limited to work list views, no clinical access                     & \\
+Reception Clerk          & Limited to work list views, no clinical access                     & Can only see work lists and basic demographics, does not have access to clinical data. \\
 \hline
 
-Correspondence Writer    & Read-only clinical access                                          & \\
+Administrative Clerk     & Limited to work list views, no clinical access                     & Can only see work lists and basic demographics, does not have access to clinical data. \\
 \hline
 
-Correspondence Approver  & Read-only clinical access, can approve correspondence              & \\
+Correspondence Writer    & Read-only clinical access                                          & Has read-only access to all patient data to create correspondence that includes condition information. \\
 \hline
 
-Correspondence Admin     & Read-only clinical access, full correspondence control             & \\
+Correspondence Approver  & Read-only clinical access, can approve correspondence              & Has read-only access to all patient data and can approve pending correspondence for external distribution. \\
 \hline
 
-Clinical Power User      & Limited configuration control                                      & \\
+Correspondence Admin     & Read-only clinical access, full correspondence control             & Has full access to correspondence, but only read-only access to all patient data. \\
 \hline
 
-Support User             & No clinical data access                                            & \\
+Clinical Power User      & Limited configuration control                                      & Can configure limited potions of the system to modify it for local working practice, such as defining local workflows. \\
 \hline
 
-Local Sys Admin          & No clinical data access                                            & \\
+Support User             & No clinical data access                                            & Has system access, but no access to clinical data. \\
 \hline
 
-Sys Admin                & Full system access including access to clinical data               & \\ 
+Clinical Support User    & Has clinical data access                                           & Has access to clinical data to provide support, such as a data fixes. \\
+\hline
+
+Local Sys Admin          & No clinical data access                                            & Local system administrator who has access to configuration and user information, but no clinical data access. \\
+\hline
+
+Sys Admin                & Full system access including access to clinical data               & Can access everything in the system, including clinical data. \\ 
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -310,28 +319,28 @@ This architecture must take the following locations of use into account during d
 \textbf{Location} & \textbf{Example} & \textbf{Description} \\
 \hline
 \endhead
-High Street Optometrist  & A private optometrist accessible to the general public                      & \\
+High Street Optometrist  & A private optometrist accessible to the general public                      & Some assessments and treatments are performed at high street locations.\\
 \hline
 
-General Practice         & The organisation that manages the patient's care in UK, sometimes known as a physician in other countries              & \\
+General Practice         & The organisation that manages the patient's care in UK, sometimes known as a physician in other countries              & Some assessments and treatments can be performed in rooms rented from GPs. Correspondence needs to be sent to and from GPs as they manage a patient's care in the UK. \\
 \hline
 
-Primary Care Clinic      & A clinic run from clean room in a general practice                          & \\
+Primary Care Clinic      & A clinic run from clean room in a general practice                          & Treatment location outside a hospital setting, for minor procedures including minor surgery that doesn't require overnight recovery time. \\
 \hline
 
-Secondary Care Clinic    & A clinic in a hospital such as St Georges, London                           & \\
+Secondary Care Clinic    & A clinic in a hospital such as St Georges, London                           & Assessments, treatment and surgery at a hospital \\
 \hline
 
-Acute Care Hospital      & A specialist hospital such as Moorfields Eye Hospital                       & \\
+Acute Care Hospital      & A specialist hospital such as Moorfields Eye Hospital                       & Specialist care, in limited locations \\
 \hline
 
-Community Clinic         & A clinic operated by a local authority to manage diabetes                   & \\
+Community Clinic         & A clinic operated by a local authority to manage diabetes                   & Treatment centres operated by local government or non-hospital bodies \\
 \hline
 
-Mobile Clinic            & Orbis operates 2 week training clinics in developing countries              & \\
+Mobile Clinic            & Orbis operates 2 week training clinics in developing countries              & Treatment venues that move, such as the Flying Eye Hospital operated by Orbis. It could also be a mobile clinic in rural areas. \\
 \hline
 
-District Nurse           & A nurse who moves from school to school performing vision assessments       & \\    
+District Nurse           & A nurse who moves from school to school performing vision assessments       & Assessments performed at many locations on a rotating schedule. \\    
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -351,7 +360,7 @@ Development Team Office    & Moorfields Eye Hospital, London    & The main locat
 Support Team Call Centre   & Moorfields Eye Hospital, London    & The main location for the support team -- likely to be a call centre \\
 \hline
 
-Organisation Data Centre   & Blue Square, Weybridge, UK         & A data centre where an organisation implemented OpenEyes will host it             \\
+Organisation Data Centre   & Blue Square, Weybridge, UK         & A data centre where an organisation implemented OpenEyes will host it \\
 \hline
 
 \end{longtable}

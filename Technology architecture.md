@@ -9,7 +9,7 @@ Recapping from \sectionref{preliminary:goals}, the following goals are specifica
 * Scalable and performant
 * Resilient to failure and recoverable from disasters
 * Deployable without the development team
-* Deployable in different configurartions from development enviroments, to single box deployment to multiple box failover deployments
+* Deployable in different configurations from development environments, to single box deployment to multiple box failover deployments
 * Deployable on cheap hardware for offline use in developing nations
 
 ##End User Hardware
@@ -20,7 +20,7 @@ Some portions of the application will be suitable for use as a tablet applicatio
 
 ###Desktop Hardware
 
-Desktop hardware needs to support a modern browser and have a reasonble screen resolution to effectively use OpenEyes. The specific minimum functionality for using common functionality is:
+Desktop hardware needs to support a modern browser and have a reasonable screen resolution to effectively use OpenEyes. The specific minimum functionality for using common functionality is:
 
 * HTML5 standards compliant browser, at least one of the following:
     * Chrome 31
@@ -36,7 +36,7 @@ As the screen real estate of a mobile device is low, the full functionality of O
 
 * Recent version of iOS or Android (currently iOS 8 and Android 4.4)
 * Smart phone size screen (e.g. for an iPhone 6 - 1334 x 750 pixels)
-* Resonable connectivity over WiFi or at least 3G
+* Reasonable connectivity over WiFi or at least 3G
 
 The application is **not intended** to work on:
 
@@ -51,7 +51,7 @@ Adding support for tablet hardware is much easier, as the current range of 7 inc
 
 * Recent version of iOS or Android (currently iOS 8 and Android 4.4)
 * 7 inch or 10 inch display (e.g. an iPad 3 - 2048 x 1536 pixels)
-* Resonable connectivity over WiFi or at least 3G
+* Reasonable connectivity over WiFi or at least 3G
 
 Camera hardware will vary from device to device, but is likely to be at least 5 megapixels, which is more than sufficient for the needs of barcode scanning or capturing photographs of patients or simple images of their eye.
 
@@ -66,7 +66,7 @@ OpenEyes is anticipated to be deployed in the following ways:
 * **Single Instance Deployment** -- installed on a single box (possibly virtualised) and accessed over a LAN
 * **Multi-tenanted Deployment** -- many customers share the same instance hosted on several clustered boxes (likely to be virtualised)
 * **Cheap Hardware Deployment** -- on cheap hardware such as Raspberry Pi or other ARM-baed or Intel Atom-based platform
-* **Saas Deployment** -- this is for a commercial offering of OpenEyes as a service, similar to other offerings such as Office365 or Salesforce.com
+* **SaaS Deployment** -- this is for a commercial offering of OpenEyes as a service, similar to other offerings such as Office365 or Salesforce.com
 
 ###Single Instance Deployment
 
@@ -101,13 +101,13 @@ When running on very low powered hardware, it may be necessary to deploy on a si
 
 In developing countries, it may not be possible to use OpenEyes online. In this case, a cutdown application with local storage should be used and synchronised with a large online instance when back on WiFi or in mobile internet range.
 
-###Horiztonal Scaling
+###Horizontal Scaling
 
 The application can scale horizontally due to:
 
 * Separation of concerns in components
 * Stateless components allows processing in the application to happen in parallel without corruption between processes
-* Additional nodes can be added dynamically to accomodate for regular high load periods or as user load grows steadily
+* Additional nodes can be added dynamically to accommodate for regular high load periods or as user load grows steadily
 
 ###Vertical Scaling
 
@@ -118,7 +118,7 @@ The application is divided into tiers, which can be individually scaled as needs
 Patches should be able to be applied to a live system, without downtime by:
 
 * Allowing side-by-side versions to be deployed into a single environment
-* Data integration can allow data to be written to old and new storage formats simulatenously to allow in-place migration
+* Data integration can allow data to be written to old and new storage formats simultaneously to allow in-place migration
 * Users can be redirected to use different versions of the application to allow for phased rollouts
 * If patches fail, they can be backed out in the live system as they are deployed side-by-side
 

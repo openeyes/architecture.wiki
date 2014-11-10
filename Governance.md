@@ -1,6 +1,6 @@
 #Architecture Governance
 
-This architecture definition is a living document that will change over time. That constant evolution needs to have built in checks and balances, both in the change of its defintion and in its implementation.
+This architecture definition is a living document that will change over time. That constant evolution needs to have built in checks and balances, both in the change of its definition and in its implementation.
 
 ##Implementation Governance and Monitoring
 

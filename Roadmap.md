@@ -13,7 +13,7 @@ The following core components of the architecture must be implemented first, in 
 \figPageWidth{RoadmapCoreApplication}{Roadmap: Core Application Components}{ADD_Roadmap_Core_Application.pdf}
 
 i. **Project Structure, Build Configuration and Test Framework** -- a basic project structure with automated build scripts including automated unit tests
-ii. **Continuous Integration Envirnoment** -- an continuous build environment with automated unit and integration tests that can run in parallel on different branches
+ii. **Continuous Integration Environment** -- an continuous build environment with automated unit and integration tests that can run in parallel on different branches
 iii. **Application Framework** -- application framework including logging, dependency injection and configuration settings with unit tests for configuration and application composition
 iv. **Plugin Framework** -- application framework for managing pluggable components in the system with associated unit tests and integration tests
 v. **Security Framework** -- application framework for managing authentication, authorisation and auditing with associated unit tests and integration tests
@@ -78,11 +78,11 @@ vii. **Form Management Administration Front-end Component** -- pluggable compone
 
 ###Core Terminology
 
-\figPageWidth{RoadmapCoreTerminology}{Roadmap: Core Termninology Components}{ADD_Roadmap_Core_Terminology.pdf}
+\figPageWidth{RoadmapCoreTerminology}{Roadmap: Core Terminology Components}{ADD_Roadmap_Core_Terminology.pdf}
 
 i. **Terminology Service** -- service tier components to create, modify, inactivate, delete and query terminology with associated unit tests
 ii. **Terminology HTTP API** -- service tier component to expose an HTTP API to create, modify, inactivate, delete and query terminology with documentation and associated unit tests
-iii. **Terminology Import Intergation Service** -- service tier component to batch import and update terminology with associated unit tests
+iii. **Terminology Import Integration Service** -- service tier component to batch import and update terminology with associated unit tests
 iv. **Terminology Administration Front-end Container Application** -- pluggable component which provides a front-end application for administration of terminology in the system with associated behavioural tests
 
 ###Core Workflow
@@ -103,17 +103,17 @@ v. **Workflow Editor and Management Administration Front-end Component** -- plug
 i. **Prototype Front-end Container Application** -- pluggable component which provides a simple front-end application with form-based workflows which can be used as a prototype for an application built on this architecture with associated behavioural tests
 
 
-The following can be demostrated at this point:
+The following can be demonstrated at this point:
 
 * User authentication and authorisation based on user and group information stored in an external LDAP directory
 * User and group administration through a basic administration front-end application
 * Document and metadata storage, versioning, management and querying through the API documentation user interface
 * Terminology management and queries through the basic administration front-end application
-* Workflow configuration management and instance state management through the API docuemtnation user interface
+* Workflow configuration management and instance state management through the API documentation user interface
 * Application configuration through the basic administration front-end application
 * Application logging and auditing
 * User support ticket management through the API documentation user interface
-* Demostration prototype application showing all the above features together in a coherent front-end application
+* Demonstration prototype application showing all the above features together in a coherent front-end application
 
 The limitations of the architecture at the end of the core milestone will be as follows:
 
@@ -131,10 +131,10 @@ The following components must be delivered on top of the core to provide a viabl
 ####Core Clinical Administrative
 
 i. **Practitioner Document Schema** -- a schema to describe a medical professional
-ii. **Practitioner Services** -- service tier component for creating, modifying, inactivating and deleting practioners with associated unit tests
-iii. **Practitioner HTTP API** -- service tier component that exposes an HTTP API for creating, modifying, inactivating and deleting practioners with associated unit tests
-iv. **Organisation Document Schema** -- a schema to descibe an organisation participating in patient care, e.g. a hospital or optometrist practice
-v. **Organisation Services** -- service tier component for creating, modifying, inactivating and deleting practioners with associated unit tests
+ii. **Practitioner Services** -- service tier component for creating, modifying, inactivating and deleting practitioners with associated unit tests
+iii. **Practitioner HTTP API** -- service tier component that exposes an HTTP API for creating, modifying, inactivating and deleting practitioners with associated unit tests
+iv. **Organisation Document Schema** -- a schema to describe an organisation participating in patient care, e.g. a hospital or optometrist practice
+v. **Organisation Services** -- service tier component for creating, modifying, inactivating and deleting practitioners with associated unit tests
 vi. **Organisation HTTP API** -- service tier component that exposes an HTTP API for creating, modifying, inactivating and deleting organisations with associated unit tests
 vii. **Related Person Document Schema** -- a schema to describe a person related to a patient, including their relation type, e.g. next of kin
 viii. **Related Person Services** -- service tier component for creating, modifying, inactivating and deleting related persons with associated unit tests
@@ -168,14 +168,14 @@ ii. **Patient Demographics Integration Adapter for IHE PIX PDQ Profile** -- quer
 
 i. **Encounters, Alerts, Orders, Supply, Order Responses** -- data schemas and services for core clinical data
 ii. **Observations, Diagnostic Orders, Diagnostic Reports and Specimens** -- data schemas and services for diagnostics, diagnostics orders and reports
-iii. **Mediciations, Prescriptions, Administrations and Immunisations** -- data schemas and services for medication management
+iii. **Medications, Prescriptions, Administrations and Immunisations** -- data schemas and services for medication management
 iv. **Imaging** -- data schemas, integration services for imaging using DICOM
 v. **Care Plan** -- data schemas, services and user interface for managing care plans
 vi. **Procedure** -- data schemas, services and user interface for managing procedures
 
 ###Booking Integration
 
-i. **Abstract Booking Event Emitters and Handlers** -- data schemas, services, integration points and hooks for sending and receving booking events from an external booking system
+i. **Abstract Booking Event Emitters and Handlers** -- data schemas, services, integration points and hooks for sending and receiving booking events from an external booking system
 ii. **Scheduling Integration Adapter for HL7v2** -- schemas and integration services for sending and receiving scheduling events using HL7v2 messages
 iii. **Orders Integration Adapter for HL7v2** -- schemas and integration services for sending and receiving order events using HL7v2 messages
 
@@ -185,7 +185,7 @@ i. **Manage appointment groups** -- data schemas, services and user interface to
 ii. **Manage resources** -- data schemas, services and user interface to manage resources such as people, equipment and locations
 iii. **Manage booking workflows** -- data schemas, services and user interface to manage workflows e.g. state changes from referral to waiting list to out-patient to in-patient to discharge
 iv. **Create, modify and delete appointments in a group and assign to one or more resources** -- services and user interface to manage and assign resources
-v. **Worklist display** -- user interface components to display worklists
+v. **Work-list display** -- user interface components to display work-lists
 vi. **Resource display** -- user interface components to display resources
 vii. **Dashboard display** -- user interface components to display user configurable dashboards
 viii. **Booking correspondence editor** -- edit and print, then create PDF for download or queue email to patient
@@ -218,7 +218,7 @@ The following additional clinical functionality must be delivered on top of the 
 
 ###Cataract
 
-i. **Cataract Data Schema Elements** -- data schema required to store the details of a Cataract examiniation
+i. **Cataract Data Schema Elements** -- data schema required to store the details of a Cataract examination
 ii. **Drawing Elements** -- elements required to record details of a Cataract examination using EyeDraw
 iii. **Examination Edit Elements** -- elements required to record details of a Cataract examination using forms
 iv. **Examination Display Elements** -- elements to display previously recorded Cataract examination elements
@@ -228,7 +228,7 @@ vii. **Procedure model workflow definition** -- an example workflow definition f
 
 ###Glaucoma
 
-i. **Glaucoma Data Schema Elements** -- data schema required to store the details of a Glaucoma examiniation
+i. **Glaucoma Data Schema Elements** -- data schema required to store the details of a Glaucoma examination
 ii. **Drawing Elements** -- elements required to record details of a Glaucoma examination using EyeDraw
 iii. **Examination Edit Elements** -- elements required to record details of a Glaucoma examination using forms
 iv. **Examination Display Elements** -- elements to display previously recorded Glaucoma examination elements
@@ -238,7 +238,7 @@ vii. **Procedure model workflow definition** -- an example workflow definition f
 
 ###Medical Retina
 
-i. **Medical Retina Data Schema Elements** -- data schema required to store the details of a Medical Retina examiniation
+i. **Medical Retina Data Schema Elements** -- data schema required to store the details of a Medical Retina examination
 ii. **Drawing Elements** -- elements required to record details of a Medical Retina examination using EyeDraw
 iii. **Examination Edit Elements** -- elements required to record details of a Medical Retina examination using forms
 iv. **Examination Display Elements** -- elements to display previously recorded Medical Retina examination elements
@@ -264,7 +264,7 @@ As novel treatment techniques are developed, additional functionality will be re
 
 ##Beyond Ophthalmology
 
-OpenEyes has aspirations to move beyond opthalmology. However, only once OpenEyes has mature ophthalmology functionality will moves into other specialities by made. The following specialities have been identified as candidates, in priority order:
+OpenEyes has aspirations to move beyond ophthalmology. However, only once OpenEyes has mature ophthalmology functionality will moves into other specialities by made. The following specialities have been identified as candidates, in priority order:
 
 * Ear, nose and throat
 * Cardiology

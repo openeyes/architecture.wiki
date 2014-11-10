@@ -6,7 +6,7 @@ This section defines the application aspects of the architecture. It includes de
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the application architecture:
 
-* Loosly coupled
+* Loosely coupled
 * Flexible and accommodates change
 * Can be worked on by a scalable team
 
@@ -40,10 +40,10 @@ The following components will lie outside the system:
 
 * User management
     * All users will be stored in an LDAP directory, which will be assumed to be external. However when an external LDAP is not present, a lightweight, free component can be used to provide this function as part of a single box deployment or for development.
-* Role mangement
+* Role management
     * Role membership will be managed externally by group membership in an LDAP directory.
     
-User and role mangement is clearly a function of the enterprise using OpenEyes and should not be managed or stored by OpenEyes. For convenience, users with sys admin priviledges in the LDAP system, should be able to modify user's group management membership from inside the OpenEyes application by using standard LDAP group mangement commands. This is dependent on the LDAP directory used supporting these and implemented to function in a standard way.
+User and role management is clearly a function of the enterprise using OpenEyes and should not be managed or stored by OpenEyes. For convenience, users with sys admin privileges in the LDAP system, should be able to modify user's group management membership from inside the OpenEyes application by using standard LDAP group management commands. This is dependent on the LDAP directory used supporting these and implemented to function in a standard way.
 
 
 ##Web Application
@@ -55,7 +55,7 @@ The following section describes how the OpenEyes web application will be structu
 
 ###AngularJS Front-end Apps
 
-All frontend web applications for OpenEyes will be created as AngularJS apps which operate as presenters inside the user's browser.
+All front-end web applications for OpenEyes will be created as AngularJS apps which operate as presenters inside the user's browser.
 
 \todo{AngularJS Front-end Apps}
 
@@ -86,13 +86,13 @@ Where data types are generic specific metadata must be included in the documenta
 
 This is described in detail in the Data Architecture ... \todo{Reference to data architecture}.
 
-####HTTP API Client Autogeneration
+####HTTP API Client Auto-generation
 
 The definition of the HTTP API should be computable so that it can be used to auto-generate client code, including:
 
 * Client code to call HTTP API methods
 * Classes describing data entities consumed and produced by the API
-* Negotiates the inital user session by authentication
+* Negotiates the initial user session by authentication
 * Provides user session token information for each call
 
 Client code should be created for several languages as the calling application could be a web application written in Scala or an iPad application written in Objective C.
@@ -108,7 +108,7 @@ Security is provided at two points in the application:
     * public methods should be kept to the absolute minimum possible
 * The service layer methods will check the user's identity and roles to see if they are authorised call the method they have requested. It is assumed that the identity of the user is already known (along with their role membership) which will be validated against the method's required roles.
 
-Integration components will also be required to have a valid user that is either a remote user's identity securely mashalled to the integration component via a proxy ticket or via a valid system user.
+Integration components will also be required to have a valid user that is either a remote user's identity securely marshalled to the integration component via a proxy ticket or via a valid system user.
 
 User data will be held in an external LDAP directory and all users will be referenced by their LDAP uid in the application. No local copy of user authentication details will be kept in the application, either as a temporary cache or permanently. Any user profile details, such as display name or e-mail address, should be periodically updated from the LDAP directory on a predefined schedule or after a specific cache time has expired.
 
@@ -131,7 +131,7 @@ Any authentication must be performed over a secure connection.
 
 Users cannot be impersonated in the system, there must be no mechanism for this. All users of the system must be uniquely identifiable and independently authenticated.
 
-####User and Group Mangaement
+####User and Group Management
 
 It must be possible to manage the following aspects of user and group management from the application, however these should be configurable to be restricted to certain roles or disabled entirely. This may be because the enterprise has a specific method of managing passwords or password recovery, or limit the updates a user can make to their profile information.
 
@@ -170,7 +170,7 @@ Every service layer method must specify the roles that are required to access th
 The following rules will apply:
 
 * If no roles are specified, no user is able to access the method.
-* If a user contains an allowed role and a denied role, the denied role take precendence and the user is denied access.
+* If a user contains an allowed role and a denied role, the denied role take precedence and the user is denied access.
 
 ####Audit
 
@@ -235,7 +235,7 @@ Terminology Service                        & The terminology service provides a 
 Configuration Service                      & Manages the configuration of the application. In most cases other parts of the application read from this service to obtain settings of how they should operate. If an authorised user changes the application configuration, it is done in this service. \\
 \hline
 
-Workflow Service                           & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing worklfows in the system. \\
+Workflow Service                           & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing workflows in the system. \\
 \hline
 
 \end{longtable}
@@ -245,7 +245,7 @@ Workflow Service                           & Provides configured application beh
 
 The user's session allow state information to be shared between components over a long time period. The information in the session context will have the following properties:
 
-* **Temporary and limited life** --- the session should be treated as volatile and could be forceably closed or deleted at any point.
+* **Temporary and limited life** --- the session should be treated as volatile and could be forcibly closed or deleted at any point.
 * **Persisted in datastore** -- the session must be stored in a permanent datastore between requests. This is to ensure that is can be shared between nodes in a clustered deployment. The overhead of storage and retrieval to permanent storage is in the order of 10 - 50ms and should have no meaningful affect on performance as compared to the complexity of other in-memory clustered session sharing schemes and synchronisation.
 * **Key value store** -- the structure of the user session context will be a key value store.
 
@@ -269,7 +269,7 @@ The components in the integration tier should have the following properties:
 
 * **Pluggable** -- components should be able to be added and removed from the system at runtime
 * **Versioned** -- components should be versioned to allow legacy integration to run side-by-side with new integration components
-* **Stateless** -- integration components should be stateless with very rare expections to ensure that the system scales well under high load and can execute integration tasks in parallel without data corruption
+* **Stateless** -- integration components should be stateless with very rare exceptions to ensure that the system scales well under high load and can execute integration tasks in parallel without data corruption
 * **Composable** -- where possible, integration components should be chained together to perform more complex integration tasks
 
 When deployed, the integration tier should be sufficiently decoupled to exist on a different cluster of nodes. This ensures that integration is well decoupled from the application and can scale at a different rate to the core application cluster.
@@ -344,7 +344,7 @@ File integration requires:
 It is assumed that:
 
 * Files stored remotely can be accessed with a file share
-* The system has sufficient priviledges to access the files it needs to
+* The system has sufficient privileges to access the files it needs to
 
 This type of integration should always be a last resort as file handling is brittle and prone to failure. It is better to encourage vendors to use public standards to provide integration and use established, well-trusted industry patterns for integration.
 
@@ -352,7 +352,7 @@ This type of integration should always be a last resort as file handling is brit
 
 There is a clear need to be able to support common messaging to communicate with other parts of the organisation OpenEyes is deployed in. This could include messaging frameworks such as:
 
-* **JMS** -- Java Message Serivce
+* **JMS** -- Java Message Service
 * **AMQP** -- Used by Apache ActiveMQ and RabbitMQ
 * **MSMQ** -- Microsoft Message Queue
 * **WS-Reliable Messaging** -- Guaranteed message delivery
@@ -391,7 +391,7 @@ The system needs to support the following scanning features:
 
 The system will need to support three modes of printing:
 
-* **Client-side Printing** -- printing will be initated by the user of a front-end application, such as the web application or tablet application. This might require that the view is rendered for printing either using CSS or as a PDF.
+* **Client-side Printing** -- printing will be initiated by the user of a front-end application, such as the web application or tablet application. This might require that the view is rendered for printing either using CSS or as a PDF.
 * **Server-side Printing** -- a backend process will require printing with no user interaction. For example, batch letters or prescriptions. The backend will need to print to a network printer.
 * **Print to File** -- render a PDF for download, which could also be used for document exchange as an embedded PDF.
 
@@ -429,12 +429,12 @@ Although Spine integration is possible in this architecture, it is currently not
 
 ##Tablet and Mobile Apps
 
-Tablet and mobile apps are easily supported in this architeecture as they will use the same HTTP API as the web application.
+Tablet and mobile apps are easily supported in this architecture as they will use the same HTTP API as the web application.
 
 Several flavours of app can be created as follows:
 
 * **Native application** -- created in Objective C for iOS or Java for Android, these applications are specific to each mobile OS
-* **AngularJS with Wrapper** -- the mobile application is actually an AnuglarJS application packed in a wrapper
+* **AngularJS with Wrapper** -- the mobile application is actually an AngularJS application packed in a wrapper
 * **Mobile Frameworks** -- using a framework such as PhoneGap to create a cross mobile platform app
 
 ###Native Applications
@@ -452,7 +452,7 @@ The same AngularJS applications from the web application could be repackaged as 
 
 ###Mobile Frameworks
 
-A framework such as PhoneGap could be used to make a cross platform app for both iOS and Android. This could leverage much of the AngularJS frontend from the web application. However, the user experience from a PhoneGap application is often not as good as a native mobile application.
+A framework such as PhoneGap could be used to make a cross platform app for both iOS and Android. This could leverage much of the AngularJS front-end from the web application. However, the user experience from a PhoneGap application is often not as good as a native mobile application.
 
 ###Device Hardware Access
 
@@ -463,7 +463,7 @@ Many mobile devices have proprietary extensions to Android that are specific to 
 There are several use-cases for support native desktop applications:
 
 * Inclusion of OpenEyes components in another product that is a desktop application
-* Use of 3D rendering features not supported in OpenGL ES 2.0 (e.g. quad buffering for high framerate shutter glasses)
+* Use of 3D rendering features not supported in OpenGL ES 2.0 (e.g. quad buffering for high frame rate shutter glasses)
 
 Any desktop application can make use of the HTTP API like web or mobile applications providing a rich, native desktop application to the user.
 
@@ -506,7 +506,7 @@ Automated environment building can be achieved using tools such as Vagrant and P
 
 ###Continuous Integration
 
-A build server must be used to constantly validate that devleoper changes have not altered the applications expected behaviour or broken the application elsewhere. A continuous integration tool should also run all automated tests (behavioural, unit and integration tests) with all builds and before all releases.
+A build server must be used to constantly validate that developer changes have not altered the applications expected behaviour or broken the application elsewhere. A continuous integration tool should also run all automated tests (behavioural, unit and integration tests) with all builds and before all releases.
 
 ###Release Tools
 

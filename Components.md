@@ -49,7 +49,7 @@ Training team                           & The training team will work with users
 \hline
 \endhead
 
-Front-end Presenter Framework                           & A framework that render data to the user and marshalls user interaction with the backend components using templated views. It is used to create the front-end application. \\
+Front-end Presenter Framework                           & A framework that render data to the user and marshals user interaction with the backend components using templated views. It is used to create the front-end application. \\
 \hline
 
 Clinical Drawing Framework                           & A library that provides components for the clinician to draw diagrams like they would on paper medical records. \\
@@ -61,10 +61,10 @@ Web Framework                           & A framework for handling web requests 
 HTTP API                           & The HTTP API is created with the web framework and is the only method that front-end applications have to communicate with backend components. The API must be self-describing and provide user readable documentation. A code generation should also be used with it to create an API client and a variety of languages. \\
 \hline
 
-HTTP API Documentation                           & The documentation from the HTTP API must be automatically generated and should not be hand-written. It must also contain definitions of the data passed to generic methods, for example, strongly typed definitons of document content. \\
+HTTP API Documentation                           & The documentation from the HTTP API must be automatically generated and should not be hand-written. It must also contain definitions of the data passed to generic methods, for example, strongly typed definitions of document content. \\
 \hline
 
-Data Scheme Defitions                           & The structure of documents stored in the system must be defined in a schema that can be used to validate the content of a document. Only correctly structured documents that comply with the schema will be stored. Business rules will then be applied after schema validation by the service layer to further profile the data in the document by placing additional constraints on its underlying structure. \\
+Data Scheme Definitions                           & The structure of documents stored in the system must be defined in a schema that can be used to validate the content of a document. Only correctly structured documents that comply with the schema will be stored. Business rules will then be applied after schema validation by the service layer to further profile the data in the document by placing additional constraints on its underlying structure. \\
 \hline
 
 Application Container                           & The application server that runs components such as the HTTP API. Components must be dynamically loaded and unloaded at runtime by the container. The container must also provide hooks for monitoring and logging. \\
@@ -229,7 +229,7 @@ The stack can be set up as follows:
     * Each tier will have its own partition
     * Networking between tiers can be configured with Vagrant
 * Deploy packages and the environment using Puppet \todo{decide if Puppet builds the prod environment}
-* Test artifacts can be moved into place by mapped resources from the host to the guest
+* Test artefacts can be moved into place by mapped resources from the host to the guest
 
 The test controller can run either from the host or from a test controller guest.
 
@@ -280,7 +280,7 @@ The following components are recommended for production deployment:
 \renewcommand*{\arraystretch}{1.4}
 \begin{longtable}[c]{|p{.25\textwidth}|p{.25\textwidth}|p{.15\textwidth}|p{.15\textwidth}|p{.1\textwidth}|}
 \hline
-\textbf{Architeecture Component} & \textbf{Deployment Component} & \textbf{License} & \textbf{Commercial Support} & \textbf{Notes} \\
+\textbf{Architecture Component} & \textbf{Deployment Component} & \textbf{License} & \textbf{Commercial Support} & \textbf{Notes} \\
 \hline
 \endhead
 
@@ -318,7 +318,7 @@ On cheap hardware, only the components required should be deployed in order to r
 The following components will be deployed:
 
 * **OpenLDAP** -- slapd should be used as it has a tiny memory footprint
-* **Jetty** -- the container should be Jetty, unless integration is required, in which case, a stripped down Apache Karaf can be used, but all uncessary services and components must be removed
+* **Jetty** -- the container should be Jetty, unless integration is required, in which case, a stripped down Apache Karaf can be used, but all unnecessary services and components must be removed
 * ...
 
 ###Deployment Distribution

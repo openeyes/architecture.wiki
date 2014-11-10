@@ -100,7 +100,7 @@ The following list of stakeholders have a vested interest in this architecture:
 Patients                         & Patients receiving treatment for ophthalmology.    & Patients want to have the best care possible. Their main concern is understanding their condition and having clear, easy communication with health professionals. OpenEyes can facilitate this.\\
 \hline
 
-Clinicians                       & Clinicians deliver eyecare to patients.            & Delivering care to patients quickly and efficiently. OpenEyes can be their primary tool in ophthalmology.\\
+Clinicians                       & Clinicians deliver eye care to patients.            & Delivering care to patients quickly and efficiently. OpenEyes can be their primary tool in ophthalmology.\\
 \hline
 
 Professional Bodies              & All clinicians must be members of professional bodies to practice. & Ensuring that patients receive the highest care possible by monitoring and validating their member health professionals. These organisations and their clinicians can use OpenEyes to report this data. \\
@@ -121,7 +121,7 @@ Moorfields Eye Hospital          & Initial sponsor and user of OpenEyes. & Moorf
 University College London        & Affiliated to Moorfields and OpenEyes. & UCL uses OpenEyes for genetics research in ophthalmology. \\
 \hline
 
-Orbis International              & International organisation that trains clinicians in developing countries to perform ophthalmology best practice. & Orbis has chosen OpenEyes to be its EPR as part of its wider programme to operate in paperlessly.\\
+Orbis International              & International organisation that trains clinicians in developing countries to perform ophthalmology best practice. & Orbis has chosen OpenEyes to be its EPR as part of its wider programme to operate a paperless service.\\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -134,9 +134,9 @@ The goals of this architecture are listed below. Each goal has a defined measure
 * Business
     * Deliver improved patient care
     * Deliver efficient and good value-for-money patient care
-    * Improve the effeciency of organisations using OpenEyes
+    * Improve the efficiency of organisations using OpenEyes
 * Application
-    * Loosly coupled
+    * Loosely coupled
     * Flexible and accommodates change
     * Can be worked on by a scalable team
 * Data
@@ -147,7 +147,7 @@ The goals of this architecture are listed below. Each goal has a defined measure
     * Scalable and performant
     * Resilient to failure and recoverable from disasters
     * Deployable without the development team
-    * Deployable in different configurartions from development enviroments, to single box deployment to multiple box failover deployments
+    * Deployable in different configurations from development environments, to single box deployment to multiple box failover deployments
     * Deployable on cheap hardware for offline use in developing nations
 
 \begin{footnotesize}

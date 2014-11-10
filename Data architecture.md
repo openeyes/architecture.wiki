@@ -16,7 +16,7 @@ Healthcare data has been *document based* for as long as records of treatment ha
 
 In the UK, changes to physical paper records require clinicians to initial changes, to validate that changes to records were intentional and who authorised them. In an electronic record this can be taken one step further -- all data is write-once (immutable) and any changes are recorded in a new version of a document.
 
-Eletronic documents can also be *signed* by creating an encrypted hash which can be used to guarantee that the content of the document has not changed. This requires each user to have a certificate which is issued by a trusted certificate authority and is available to other users for verifying signatures. PKCS\#7 will be used for signing documents and using a secure hashing algorithm -- SHA-2 or SHA-3 should be used as SHA-1 is known to have collisions which can be used to undermine the validity of a hash.
+Electronic documents can also be *signed* by creating an encrypted hash which can be used to guarantee that the content of the document has not changed. This requires each user to have a certificate which is issued by a trusted certificate authority and is available to other users for verifying signatures. PKCS\#7 will be used for signing documents and using a secure hashing algorithm -- SHA-2 or SHA-3 should be used as SHA-1 is known to have collisions which can be used to undermine the validity of a hash.
 
 Documents have several purposes:
 
@@ -33,8 +33,8 @@ Metadata can be extracted from document as has the following properties:
 
 * Can be single value or structured (tree-like)
 * Have references to other documents and metadata
-* Not unique in the system -- many documents may be the source of one metadata value, or many documents may generate many metdata values
-* Metadata is volatile -- the source of the metadata is the original documents, which can be *replayed* in order to regenerate the metadata. If this is not possible, there is a problem with the data model as the data underlying the metadata is not stored correctly\footnote{If this occurs often, it is likely that one document generates another document which then generates metadata. This way the "metadata" has an immutable source document (in the second generated document) and it is likely that the data is document data and not metdata. The data model should be carefully analysed to establish this.}.
+* Not unique in the system -- many documents may be the source of one metadata value, or many documents may generate many metadata values
+* Metadata is volatile -- the source of the metadata is the original documents, which can be *replayed* in order to regenerate the metadata. If this is not possible, there is a problem with the data model as the data underlying the metadata is not stored correctly\footnote{If this occurs often, it is likely that one document generates another document which then generates metadata. This way the "metadata" has an immutable source document (in the second generated document) and it is likely that the data is document data and not metadata. The data model should be carefully analysed to establish this.}.
 
 Examples of metadata are:
 
@@ -119,13 +119,13 @@ As with any application, once data values have been rendered they are already st
 
 There are some downsides to this method of metadata generation:
 
-* Summary lists could be repeatedly regenerated if they do not have some throttling mechanism on them (e.g. minimum time between regeration or a time-to-live (TTL))
+* Summary lists could be repeatedly regenerated if they do not have some throttling mechanism on them (e.g. minimum time between regeneration or a time-to-live (TTL))
 * Circular references could cause metadata to be continuously regenerated -- protection must be put in place to ensure that nested event handlers are only able to go  down a certain number of levels of recursion (e.g. after 25 event handlers no more nested events should be fired, or a warning should be logged)
 * Document commits will be quick, but metadata generation could take a long time and might be best as an asynchronous job
 
 ###Terminology
 
-Medical systems make wide use of large ontologies of medical terms to describe conditions and procedures in a way that the data is symantically interoperable -- put another way, if system A records information about a treatment given to a patient, system B can intepret and render this record in the same way as it was intended in system A.
+Medical systems make wide use of large ontologies of medical terms to describe conditions and procedures in a way that the data is semantically interoperable -- put another way, if system A records information about a treatment given to a patient, system B can interpret and render this record in the same way as it was intended in system A.
 
 The most common sets of terminology in medicine are lists of conditions and treatments such as:
 
@@ -147,7 +147,7 @@ There are exceptions to this where the value might be structured data:
 * Structured data such as a clinic description including a clinic code, location reference and reference to a lead clinician
 * A reference to an external directory system, for example, a GMC code for UK general practitioner (personal physician), where details are stored in an LDAP directory such as Spine Directory Services
 
-Additional metdata should also be kept to indicate if:
+Additional metadata should also be kept to indicate if:
 
 * The term's status: active, retired, deprecated, nullified
 * Last modified timestamp
@@ -174,17 +174,17 @@ The following principles should be applied to storage:
 * **Data storage requirements are relatively small to available hardware** -- normalising data to reduce storage requirements is not an effective use of resources, it is cheaper in total cost of ownership terms to use more storage space than it is to spend time on optimising and normalising stored data
 * **Metadata should only be created when it is needed** -- no metadata should be created *'just in case'*, metadata that is not displayed or used for filtering or querying in 80% of use cases should not be generated, the other 20% should be stored in a reporting repository and generated by asynchronous processes running outside of the main application stack
 
-It is antipicated that documents and metadata will be stored using two different mechanisms. This is because:
+It is anticipated that documents and metadata will be stored using two different mechanisms. This is because:
 
 * Documents change infrequently and are retrieved less often than metadata. They are only indexed by:
     * Document and instance id
     * Owner (patient id)
     * Document type
     * Creation and modification information (user and timestamp)
-* Metadata is used most often and changes frequently. It must be well indexed and denormlised for good performance.
+* Metadata is used most often and changes frequently. It must be well indexed and denormalised for good performance.
 * Reporting should be performed on a reporting repository that is appropriate for a reporting tool:
-    * Metdata should be exported to a RDBMS when using a Business Intelligence tool such as Qlikview or to an external data warehouse for aggregation
-    * No reporting should be performed on the metadata -- metadata is for known queries, reports are for adhoc queries
+    * Metadata should be exported to a RDBMS when using a Business Intelligence tool such as Qlikview or to an external data warehouse for aggregation
+    * No reporting should be performed on the metadata -- metadata is for known queries, reports are for ad hoc queries
     * If regular 'dashboard reports' are displayed to users, these should be maintained as another piece of metadata -- they are not report data as they can be created using a know query
     * Expensive aggregation such as map-reduce or complex joins and filters should be executed against a secondary store that is not used by general users to ensure that user experience is not affected by computationally expensive operations
 
@@ -205,7 +205,7 @@ Data integration components will form part of the service tier and will have the
 There are several aspects to data security:
 
 * Data needs to be controlled at the following levels which can be used in combination:
-    * By partition node -- data stores must be partitioned using a tree system, the root being global to the entire solution, with any number of logical partitions, for example, a first level partition per tenant in a multitenanted system
+    * By partition node -- data stores must be partitioned using a tree system, the root being global to the entire solution, with any number of logical partitions, for example, a first level partition per tenant in a multi-tenanted system
     * By document type -- only certain users should have full permissions for particular document type
     * By role and action type -- a role is required for a particular action, such as an *authenticated user* is required for a *read* action for most data
 * Data operations must be logged and hooks provided for monitoring audit events
@@ -237,7 +237,7 @@ If the external directory is found to be a performance bottleneck due to poor co
 
 Documents must have header fields that allow them to be signed using methods described in PKCS\#7. The following components will be required to achieve this:
 
-* Each user will be required to have a valid signing certificate -- this could be issued by a local Certificate Authority, althought it is preferrable to use a certificate that is supplied by a global CA, as it can be validated anywhere with Internet access, allowing signed documents to be validated in other environments
+* Each user will be required to have a valid signing certificate -- this could be issued by a local Certificate Authority, although it is preferable to use a certificate that is supplied by a global CA, as it can be validated anywhere with Internet access, allowing signed documents to be validated in other environments
 * Client users of the solution must have access to the Certificate Authority to retrieve public certificates and validate them and data encrypted with them
 
 When a *'digital counter-signature'* needs to be recorded, this can be achieved in two ways:
@@ -245,6 +245,6 @@ When a *'digital counter-signature'* needs to be recorded, this can be achieved 
 * Two or more signatures can be appended to the document headers, with each signature generating a new document -- after the first signature, the encrypted hash of the document will include all previous signatures as the signer is also validating that the document is already signed
 * A counter-signature document can be created which references the document requiring counter-signature. This method cannot validate the content of the original document implicitly as it will only contain a reference to the document for signing -- to support signing the content, a hash of the referenced document will also need to be stored in the counter-signature document.
 
-The first method is preferrable as the signatures stay with the document.
+The first method is preferable as the signatures stay with the document.
 
 

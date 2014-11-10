@@ -8,7 +8,7 @@ Recapping from \sectionref{preliminary:goals}, the following goals are specifica
 
 * Deliver improved patient care
 * Deliver efficient and good value-for-money patient care
-* Improve the effeciency of organisations using OpenEyes
+* Improve the efficiency of organisations using OpenEyes
 
 ##Actors
 
@@ -112,19 +112,19 @@ Primary Care System                      & Healthcare system used in primary car
 PACS                                     & Picture Archiving and Communications Systems are used to store output from imaging and diagnostic machines, normally using DICOM \\
 \hline
 
-Imaging machine                          & Used in diagnostic imaging in the patient and can vary from CT scanners to Optical Tomogaphy machines \\
+Imaging machine                          & Used in diagnostic imaging in the patient and can vary from CT scanners to Optical Tomography machines \\
 \hline
 
 Document scanner                         & A paper document scanner which produces PDF outputs of hard copy \\
 \hline
 
-Barcode scanner                          & Use fo scanning barcodes including 2D barcodes \\
+Barcode scanner                          & Use of scanning barcodes including 2D barcodes \\
 \hline
 
 Letter printing system                   & An automated system for printing letters and placing them in envelopes for mailing. Often provided as a service.\\
 \hline
 
-Wrist band printer                       & Prints patient identification wrist bands on admission into a hostpial \\
+Wrist band printer                       & Prints patient identification wrist bands on admission into a hospital \\
 \hline
 \end{longtable}
 \end{footnotesize}
@@ -141,7 +141,7 @@ Wrist band printer                       & Prints patient identification wrist b
 System Administrator                      & Responsible for managing the operation of IT systems, including healthcare IT systems, including disaster recovery \\
 \hline
 
-Integration Administrator                 & Responsible for manging the opertion of integration components, including disaster recovery \\
+Integration Administrator                 & Responsible for managing the operation of integration components, including disaster recovery \\
 \hline
 
 Database Administrator                    & Responsible for managing data storage systems, including disaster recovery \\
@@ -165,10 +165,10 @@ Support Technician                        & Provides support the users and IT st
 \hline
 \endhead
 
-Product Owner                              & Owner of the description of the product when using agile methods to develop software. The product owner manages the requirements through a backlog and liases with stakeholders to ensure the product delivers value to the business and fulfils its needs. \\
+Product Owner                              & Owner of the description of the product when using agile methods to develop software. The product owner manages the requirements through a backlog and liaises with stakeholders to ensure the product delivers value to the business and fulfils its needs. \\
 \hline
 
-Scrum Master                               & Day-to-day running of a team delivering an agile project. Works as the interface between the devleopment team and the product owner. \\
+Scrum Master                               & Day-to-day running of a team delivering an agile project. Works as the interface between the development team and the product owner. \\
 \hline
 
 Enterprise Architect                       & Develops and maintains the architecture of the enterprise, including structure, processes, software and technology. \\
@@ -416,7 +416,7 @@ As a user I want to use Virtual Clinic functionality to efficiently review patie
 
 As a user I want to plan, book, complete, consent and record surgical procedures on inpatients so that the inpatient surgical pathway can be captured from end-to-end	 	 
 
-Resource planning - order fulfillment NEEDS CLARIFYING	 	 
+Resource planning - order fulfilment NEEDS CLARIFYING	 	 
 
 ####In-Patients
 
@@ -455,6 +455,6 @@ This section contains a list of the high level use cases from the viewpoint of a
 
 ##Service Offering Use Cases
 
-This section contains a list of the high level use cases from the viewpoint of an organisation OpenEyes as a SaaS offering with associated consulting services for business process optimsation and description.
+This section contains a list of the high level use cases from the viewpoint of an organisation OpenEyes as a SaaS offering with associated consulting services for business process optimisation and description.
 
 \todo{Service Offering Use Cases}

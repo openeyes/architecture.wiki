@@ -171,13 +171,19 @@ Product Owner                              & Owner of the description of the pro
 Scrum Master                               & Day-to-day running of a team delivering an agile project. Works as the interface between the devleopment team and the product owner. \\
 \hline
 
-Enterprise Architect                       & Develops and maintains the architecture of the enterprise, including processes, software and technology. \\
+Enterprise Architect                       & Develops and maintains the architecture of the enterprise, including structure, processes, software and technology. \\
 \hline
 
 User Experience (UX) Architect             & Researches, develops and maintains the user's experience when interacting with this architecture. \\
 \hline
 
-Infrastructure Architect                   & Develops and maintains the technology aspects of this architecture, in particular those relating to delpoyment. \\
+Software Architect                         & Develops and maintains the software aspects of this architecture. \\
+\hline
+
+Infrastructure Architect                   & Develops and maintains the technology aspects of this architecture, in particular those relating to deployment. \\
+\hline
+
+Business Analyst                           & Extracts and describes business processes and activities, with a secondary role of optimising these business processes. \\
 \hline
 
 Developer                                  & Implements the software aspects of this architecture. \\

@@ -151,43 +151,43 @@ iii. **Patient HTTP API** -- service tier component that exposes an HTTP API for
 
 ####Patient Demographics
 
-i. **Patient Demographics Edit Element** -- Configurable editing of demographics by role emitting editing event - \todo{}
-ii. **Patient Demographics View Element** -- \todo{}
-iii. **Patient Risks and Allergies Edit Element** -- \todo{}
-iv. **Patient Risks and Allergies View Element** -- \todo{}
-v. **Patient Banner UI Component** -- following the CUI guidelines \todo{}
-vi. **Patient History Edit Element** -- conditions, procedures, medications \todo{}
-vii. **Patient History View Element** -- conditions, procedures, medications \todo{}
+i. **Patient Demographics Edit Element** -- configurable editing of demographics, requires demographic edit role, emits an application event on edit
+ii. **Patient Demographics View Element** -- read-only view of patient demographics
+iii. **Patient Risks and Allergies Edit Element** -- configurable editing of risks and allergies, requires risks and allergy edit role, emits an application event on edit
+iv. **Patient Risks and Allergies View Element** -- read-only view of risks and allergies
+v. **Patient Banner UI Component** -- read-only banner displaying the current patient information, follows NHS CUI guidelines
+vi. **Patient History Edit Element** -- configurable editing of conditions, procedures, medications, requires history edit role, emits an application event on edit
+vii. **Patient History View Element** -- read-only view of conditions, procedures, medications
 
 ####Patient Demographics Integration
 
-i. **Patient Integration Adapter for HL7v2** -- PID, PD1 and NK1 segments \todo{}
-ii. **Patient Integration Adapter for IHE PIX PDQ Profile** -- query and import patient demographics \todo{}
+i. **Patient DemographicsIntegration Adapter for HL7v2** -- Imports patients on ADT message including PID, PD1 and NK1 segments, for example ADT-A05 on adding a patient to a waiting list for appointments
+ii. **Patient Demographics Integration Adapter for IHE PIX PDQ Profile** -- query and import patient demographics from an MPI that implements an IHE PIX PDQ compliant interface
 
 ###Core Clinical Services
 
-i. **Encounters, Alerts, Orders, Supply, Order Responses** -- \todo{}
-ii. **Observations, Diagnostic Orders, Diagnostic Reports and Specimens** -- \todo{}
-iii. **Mediciations, Prescriptions, Administrations and Immunisations** -- \todo{}
-iv. **Imaging** -- \todo{}
-v. **Care Plan** -- \todo{}
-vi. **Procedure** -- \todo{}
+i. **Encounters, Alerts, Orders, Supply, Order Responses** -- data schemas and services for core clinical data
+ii. **Observations, Diagnostic Orders, Diagnostic Reports and Specimens** -- data schemas and services for diagnostics, diagnostics orders and reports
+iii. **Mediciations, Prescriptions, Administrations and Immunisations** -- data schemas and services for medication management
+iv. **Imaging** -- data schemas, integration services for imaging using DICOM
+v. **Care Plan** -- data schemas, services and user interface for managing care plans
+vi. **Procedure** -- data schemas, services and user interface for managing procedures
 
 ###Booking Integration
 
-i. **Abstract Booking Event Emitters and Handlers** -- \todo{}
-ii. **Scheduling Integration Adapter for HL7v2** -- scheduling messages \todo{}
-iii. **Orders Integration Adapter for HL7v2** -- orders messages \todo{}
+i. **Abstract Booking Event Emitters and Handlers** -- data schemas, services, integration points and hooks for sending and receving booking events from an external booking system
+ii. **Scheduling Integration Adapter for HL7v2** -- schemas and integration services for sending and receiving scheduling events using HL7v2 messages
+iii. **Orders Integration Adapter for HL7v2** -- schemas and integration services for sending and receiving order events using HL7v2 messages
 
 ###Booking Application
 
-i. **Manage appointment groups** -- \todo{}
-ii. **Manage resources** -- \todo{}
-iii. **Manage booking workflows** -- e.g. state changes from referral to waiting list to out-patient to in-patient to discharge \todo{}
-iv. **Create, modify and delete appointments in a group and assign to one or more resources** -- \todo{}
-v. **Worklist display** -- \todo{}
-vi. **Resource display** -- \todo{}
-vii. **Dashboard display** -- \todo{}
+i. **Manage appointment groups** -- data schemas, services and user interface to manage groups of appointments
+ii. **Manage resources** -- data schemas, services and user interface to manage resources such as people, equipment and locations
+iii. **Manage booking workflows** -- data schemas, services and user interface to manage workflows e.g. state changes from referral to waiting list to out-patient to in-patient to discharge
+iv. **Create, modify and delete appointments in a group and assign to one or more resources** -- services and user interface to manage and assign resources
+v. **Worklist display** -- user interface components to display worklists
+vi. **Resource display** -- user interface components to display resources
+vii. **Dashboard display** -- user interface components to display user configurable dashboards
 viii. **Booking correspondence editor** -- edit and print, then create PDF for download or queue email to patient
 ix. **Document management system integration** -- PDF and send to DMS e.g. Docman
 x. **Patient booking reminders** -- emit event to remind patients of booking, handler notifies by printed PDF, email or SMS
@@ -195,10 +195,10 @@ xi. **Booking Administration Application** -- front-end application to manage bo
 
 ###Clinical Correspondence Application
 
-i. **Manage macros** -- \todo{}
-ii. **Manage templates** -- \todo{}
-iii. **Editor components** -- \todo{}
-iv. **Clinical Correspondence Administration Application** -- \todo{}
+i. **Manage macros** -- user interface components, data schemas and services to manage macros for generating correspondence from healthcare data
+ii. **Manage templates** -- user interface components, data schemas and services to manage macros for creating, editing and deleting correspondence templates
+iii. **Editor components** -- user interface components for creating correspondence using an editor
+iv. **Clinical Correspondence Administration Application** -- administration user interface components for managing correspondence
 v. **Document management system integration** -- create a PDF and export to a DMS e.g. Docman
 vi. **Batch printing** -- server-side printing as batch jobs for queued documents
 

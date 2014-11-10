@@ -142,23 +142,23 @@
 %----------------------------------------------------------------
 % Refs - Figures
 %----------------------------------------------------------------
-\newcommand{\figref}[1]{figure~\ref{fig:#1}}
-\newcommand{\Figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\figref}[1]{\hyperref[fig:#1]{figure~\ref*{fig:#1}}}
+\newcommand{\Figref}[1]{\hyperref[fig:#1]{Figure~\ref*{fig:#1}}}
 %----------------------------------------------------------------
 % Refs - Chapter
 %----------------------------------------------------------------
-\newcommand{\sectionref}[1]{section~\ref{sec:#1}}
-\newcommand{\Sectionref}[1]{Section~\ref{sec:#1}}
+\newcommand{\sectionref}[1]{\hyperref[sec:#1]{section~\ref*{sec:#1}}}
+\newcommand{\Sectionref}[1]{\hyperref[sec:#1]{Section~\ref*{sec:#1}}}
 %----------------------------------------------------------------
 % Refs - Table
 %----------------------------------------------------------------
-\newcommand{\tableref}[1]{table~\ref{tab:#1}}
-\newcommand{\Tableref}[1]{Table~\ref{tab:#1}}
+\newcommand{\tableref}[1]{\hyperref[tab:#1]{table~\ref*{tab:#1}}}
+\newcommand{\Tableref}[1]{\hyperref[tab:#1]{Table~\ref*{tab:#1}}}
 %----------------------------------------------------------------
 % Refs - Appendix
 %----------------------------------------------------------------
-\newcommand{\appendixref}[1]{appendix~\ref{app:#1}}
-\newcommand{\Appendixref}[1]{Appendix~\ref{app:#1}}
+\newcommand{\appendixref}[1]{\hyperref[app:#1]{appendix~\ref{app:#1}}}
+\newcommand{\Appendixref}[1]{\hyperref[app:#1]{Appendix~\ref*{app:#1}}}
 
 %----------------------------------------------------------------
 % Page numbering
@@ -431,6 +431,10 @@ Published & {\thedate} \\
 \input{"Components"}
 \input{"Roadmap"}
 \input{"Governance"}
+
+\appendix
+
+\input{"Architecture\space For\space The\space Impatient"}
 
 %=================================================================================================
 %=================================================================================================

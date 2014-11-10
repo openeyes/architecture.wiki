@@ -14,6 +14,8 @@ A roadmap for implementation has been laid out, along with a framework for monit
 
 This architecture is a living and working document, that must adjust to the needs of OpenEyes, its stakeholders and implementators in a controlled and considered fashion.
 
+If you are impatient, \Appendixref{ArchitectureForTheImpatient} contains a summary of this architecture, its selected solution components and an implementation roadmap.
+
 \figWholePageSideways{SummaryADD}{High Level Architecture}{ADD_Summary.pdf}
 
 

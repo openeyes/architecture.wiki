@@ -12,6 +12,9 @@ cp ../assets/* .
 
 cd ..
 
+#
+# Convert Markdown to LaTeX
+#
 find . -name '*.md' -print0 | while read -d $'\0' file
 do
   if [[ ! -f "$file" ]]
@@ -31,6 +34,9 @@ echo "---------------------------------------"
 ls target
 echo "---------------------------------------"
 
+#
+# Create PDF document from converted LaTeX sources
+#
 cd target
 pdflatex "OpenEyes Architecture Definition Document"
 pdflatex "OpenEyes Architecture Definition Document"

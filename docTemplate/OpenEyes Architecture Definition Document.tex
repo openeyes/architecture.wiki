@@ -24,6 +24,10 @@
 \usepackage{pdflscape}
 \usepackage{rotating}
 
+% Fixes for Error 131 in Adobe Reader
+\pdfminorversion=4
+\pdfobjcompresslevel=0
+
 %----------------------------------------------------------------
 % Headers and Footers
 %----------------------------------------------------------------
@@ -226,7 +230,17 @@
 
 \newcommand{\figPageWidth}[3]
 {
-    \begin{figure}[!H]
+    \begin{figure}[!h]
+        \label{fig:#1}
+        \centering
+        \includegraphics[width=\textwidth]{#3}
+        \caption{#2}
+    \end{figure}
+}
+
+\newcommand{\figTopPageWidth}[3]
+{
+    \begin{figure}[!h]
         \label{fig:#1}
         \centering
         \includegraphics[width=\textwidth]{#3}

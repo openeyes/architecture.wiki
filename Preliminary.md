@@ -246,6 +246,59 @@ successful.\tabularnewline
 
 The constraints will be taken into account when defining this architecture to ensure that they are addressed through design.
 
+##Healthcare Interoperability and Standards
+
+In the healthcare domain, we are lucky to have many international efforts to promote best practice and interoperability between systems, organisations and vendors. Through the co-operation of multi-disciplinary groups we have widely adopted standards which define the actors in healthcare, how they interact and the data they exchange, with profiles and extensions for local differences.
+
+This architecture will draw on the following standards, using definitions of data, interactions, actors and components, where they add the most value:
+
+* **Integrating the Healthcare Enterprise** -- the IHE is a not-for-profit organisation that creates interoperability standards and technical guidelines which healthcare vendors can implement to allow their products to interoperate. The following are of high relevance to this architecture:
+    * **IHE Technical Frameworks** -- The IHE defines frameworks for the following areas of healthcare: Anatomic Pathology; Cardiology; Dental; Endoscopy; Eye Care; IT Infrastructure; Laboratory; Patient Care Coordination; Patient Care Device; Pharmacy; Quality, Research and Public Health; Radiation Oncology; Radiology. All of these have relevance to this architecture and leveraging the embodied knowledge and learnings of these frameworks adds significant value to this architecture.
+    * **HL7 v2 messaging** -- a healthcare messaging standard published by HL7 for the interchange of data between healthcare systems. It was originally created in 1989 and still forms an important part of all healthcare interactions. This architecture must be able to interoperate with system by expressing its data as HL7 v2 messages and accepting inbound messages in this format as well, preserving the semantics of the data.
+    * **HL7 v3 messaging** -- a healthcare standard published by HL7 in 2005 describing the processes, tools, actors, rules and artefacts required to exchange data between healthcare systems. It provides the object oriented Reference Information Model (RIM) to model healthcare data. Although not as widely adopted as HL7 v2 for messaging, a large amount of clinical data is represented using the RIM, therefore this architecture needs to ensure it can exchange content with other systems expressed using the RIM, preserving semantics.
+    * **HL7 FHIR** -- an interoperability standard that is positioned to strike a balance between the ease of use of HL7 v2 and the rich models of HL7 v3 using current methods for providing healthcare interoperability interfaces such as an HTTP-based REST API and a messaging mode. This architecture leverages the next evolution in HL7 messaging as well as providing an HL7 FHIR REST API interface for exchanging data.
+    * **Clinical Document Architecture** -- a standard which defines the encoding and structure of clinical documents published by HL7 as an ANSI and ISO standard (ISO 27932:2009). The current version, v2, is based on the HL7 Reference Information Model and uses HL7 Version 3 Data Types. HL7 has indicated that CDA v3 will be based on HL7 FHIR. Repositories of templates for Clinical Documents are provided through initivates such as the Model-Driven Health Tools projects. This architecture can leverage the knowledge embodied in this templates and increase its ability to interoperate with other systems that describe clinical documents in this way.
+    * **HL7 XDS** -- a standards-based specification for managing the sharing of documents between healthcare organisations from general practitioners to hospitals to national infrastructure. It is a complimentary with the concept of a Vendor Neutral Archive, allowing the organisation to own and manage all of their data. This architecture will adopt the same approach where data is liberated and storage repositories are decoupled.
+* **DICOM Standard** -- DICOM is an international standard published by NEMA, a US Federal Organisation, for medical images and associated data as well as methods for querying and transferring data between systems. Almost all medical imaging devices provide a DICOM compliant interface to transfer data to a PACS (often supplied by the equipment manufacturer). This architecture must be interoperable with DICOM imaging devices and their associated imaging archives, as diagnostic imaging plays a critical role in eye care as much as it does in almost every other healthcare specialty.
+* **OpenEHR** -- is an international open standard that describes the management, storage, retrieval and structure of health care data. Clinical archetypes have been developed in a collaborative effort by healthcare architects and clinicians. This architecture will leverage many concepts from OpenEHR and borrowing from the clinical knowledge embodied in the public archetype repository.
+* **NHS Interoperability Toolkit** -- a set of specifications, frameworks and implementation guides to support interoperability between local systems and across social care communities. ITK accreditation is intended to promote standardisation in the marketplace, improving interoperability between accredited systems. This architecture will make use of specifications, frameworks and implementation guides in ITK.
+
+As the healthcare domain is large and complex, it requires a rich and detailed ontology to describe it accurately and comprehensively. The following sets of terminology exist to describe conditions, procedures, devices and medication:
+
+* **SNOMED CT** -- a list of clinical terms and qualifiers which describe conditions, procedures, devices and medications used in clinical documentation and reporting published by the IHTSDO, an organisation made up of Australia, Cyprus, Denmark, Estonia, Canada, Iceland, Israel, Lithuania, Malta, New Zealand, Poland, Singapore, Slovakia, Slovenia, Spain, Sweden, The Netherlands, the United Kingdom, and the United States of America.
+* **ICD10** -- a code set published by the World Health Organisation which describes many diseases and health related problems. It is used by several countries as the standard code set for healthcare in all their national data, such as Australia, Canada, China, Czech republic, France, Germany, Korea, Netherlands, South Africa, Sweden, Thailand, United States of America and Dubai (UAE).
+* **READ codes** -- the standard clinical terminology system used in General Practice in the United Kingdom and mandated for use in the NHS since 1999. NHS England has committed to a strategic move to SNOMED CT, however, the majority of systems still use READ codes. There is a cross-mapping between READ codes and SNOMED CT, provided by the HSCIC.
+
+##Patterns and Industry Best Practice Design
+
+This architecture makes heavy use of design patterns and principles that have demonstrated their value in large scale systems that span enterprises and organisations.
+
+Patterns\cite{GangOfFour,CQRS,CQRS-Fowler,Fowler:2002:PEA:579257} used extensively in this architecture:
+
+* Command Query Responsibility Segregation (CQRS)
+* Aspect-oriented programming (AOP)
+* Event Sourcing
+* Anemic domain models (POJOs)
+* Factories
+* Singletons
+* Facade
+* Adapter
+* Bridge
+* Decorator
+* Flyweight
+* Proxy
+* Chain of responsibility
+* Commanding
+* Observer
+
+Aspects of Design Driven Design\cite{Evans:2003:DDT:861502} approach will be used in this architecture. For example Continuous Integration is a fundamental tool that will help ensure implemented solutions are compliant with this architecture.
+
+
+
+
+
+
+
 
 ##High Level Use-cases for OpenEyes
 
@@ -269,6 +322,10 @@ As a doctor assessing a patient for treatment I want to enter data fields and re
 \todo{todo}
 
 ###Use in professional training
+
+\todo{todo}
+
+###Interoperability in a complex healthcare environment
 
 \todo{todo}
 

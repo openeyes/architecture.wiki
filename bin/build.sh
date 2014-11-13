@@ -39,6 +39,8 @@ echo "---------------------------------------"
 #
 cd target
 pdflatex "OpenEyes Architecture Definition Document"
+bibtex "OpenEyes Architecture Definition Document"
+pdflatex "OpenEyes Architecture Definition Document"
 pdflatex "OpenEyes Architecture Definition Document"
 
 echo "---------------------------------------"

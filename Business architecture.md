@@ -440,10 +440,63 @@ As a user I want to record prescribing, dispensing and administration of drugs s
 
 Admission NEEDS CLARIFYING
 
+##Development Use Cases
+
+This section describes use-cases for development, including requirements gathering, software development and release.
+
+###Scrum
+
+* Roles
+    * Product Owner
+    * Scrum Master
+    * Development Team
+
+####Story Writing
+
+####Backlog Refinement
+
+####Long Term Backlog Planning
+
+####Sprints
+
+* Sprint planning
+* Sprint stand-ups
+* Sprint review
+* Velocity calculation
+
+###Code Review
+
+\todo{Peer review of code}
+
+* Peer review
+* Encorporating changes
+* Flagging issues
+
+###Testing
+
+* Development Testing
+* Automated Testing
+    * Behavioural Testing
+    * Integration Testing\
+* User Acceptance Testing
+
+###Release Management
+
+\todo{Release management}
+
+* Version numbering
+* Release Process
+    * Code promotion
+        * Tagging
+        * Communications: internal and customers
+* Release Artefacts
+    * Release notes 
+    * Release packages
+    * Release locations
+
 ##Deployment Use Cases
 
 This section contains a list of the high level use cases from the viewpoint of an organisation deploying OpenEyes.
-
 
 \todo{Deployment Use Cases}
 

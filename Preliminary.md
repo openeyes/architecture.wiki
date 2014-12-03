@@ -12,10 +12,12 @@ The following is a list of principles that will guide the definition of this arc
 \renewcommand*{\arraystretch}{1.4}
 \begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
 \hline
+
 \textbf{Principle} & \textbf{Description} &
 \textbf{Implications}\tabularnewline
 \hline
 \endhead
+
 Free, open source software & OpenEyes will be licensed as free, open
 source software (FOSS) making use of other FOSS components & Usage of
 free components is dependent on OpenEyes having a compatible free
@@ -23,66 +25,40 @@ license. Revenue can only be extracted from service ecology not
 licenses.\tabularnewline
 \hline
 
-Loosely coupled & All components of the enterprise and the software must
-be loosely coupled & Teams must work independently on loosely dependent
-components to avoid ``stepping on each other's toes''. Developers cannot
-work ``across the full stack'' and must stay in their
-teams.\tabularnewline
+User-friendly & & \tabularnewline
 \hline
 
-Flexible and responsive & OpenEyes should be flexible enough to respond
-to use in many different settings from acute hospitals, to community
-clinics to operating on cheap hardware in developing countries &
-Flexibility is naturally traded off against simplicity. In order to
-support this principle the naive simplest solution will have to be
-replace with a more complex, but well engineered and flexible
-alternative.\tabularnewline
+Intelligence & & \tabularnewline
 \hline
 
-Longevity and resilience & This new architecture should be long living
-and resilient to changes in process and use. The enterprise and software
-should be robust and secure. & Short-term, tactical solutions are not
-compatible with this principle. All solution components must have long
-term supportability and should be part of the architecture for the
-medium to long term. Consideration should be given to governance and
-security to ensure the safety of the enterprise and OpenEyes's users and
-patients.\tabularnewline
+Simplicitiy & & \tabularnewline
 \hline
 
-Scaleable and cost-effective & This architecture should be able to
-handle high volumes of users and collaborate with many contributors and
-organisations, as well as scaling down to smaller deployments and scale
-up to large deployments & The technology architecture needs to support
-high traffic volumes and the enterprise needs to support many customers'
-business requirements and support requirements.\tabularnewline
+Modularity & & \tabularnewline
 \hline
 
-Standards-based interoperability best practice & OpenEyes needs to be
-able to receive and process inbound information as well as provide
-outbound information to other systems using existing and future
-interoperability standards and frameworks
-
-Best practice covers the best fit for interoperating with other systems
-in the most sensible way & Healthcare has a large diversity of systems
-with many proprietary APIs, however there are a limited set of
-interoperability standards curated by international organisations (e.g.
-HL7 and DICOM) and these are critical to making OpenEyes play as well
-with other systems as possible. Proprietary interfaces can also be
-supported.\tabularnewline
+Security & & \tabularnewline
 \hline
 
-Well engineered and crafted & All aspects of the enterprise and software
-should strive to be well engineered and crafted, with an ethos of
-continuous improvement and review. & Quick fix solutions are not
-compatible with this principle and it will mean that sometimes what may
-seem simple could take longer than anticipated by stakeholders to
-implement in a well designed and crafted fashion. Compromising this
-principle has consequences in the enterprise and the
-software.\tabularnewline
+Standards & & \tabularnewline
+\hline
+
 \hline
 \end{longtable}
 
 \end{footnotesize}
+
+As a minimum, good software should carry out the functions it was designed to do reliably and efficiently. In the past, the importance of the user interface has often been underestimated. However, the time pressure of a busy clinical environment means that an efficient, fast, and user-friendly interface is not just desirable, but absolutely essential to the acceptability of the system to clinicians. Rapid turnover of clinical staff, particularly junior doctors, means that the ability to use the system efficiently must be acquired in a very short time.
+
+The system should also be ‘intelligent’ and efficient in the sense that it should only be necessary to provide it with a piece of information once. A simple example would be entering personal details. If the title is given as ‘Mrs’, then it should not be necessary to also enter the sex of the patient!
+
+Many pieces of software are over-complicated for the purpose at hand. This often arises for historical reasons, or because of erratic development, but a plethora of functions can confuse the user, and slow down the system, as well as increasing the risk of bugs or system failures. Simple software is easier to understand and to use, as well as easier to modify and maintain.
+
+Modularity in construction of the software allows addition of new features without interfering with existing ones, permitting modification and updating of the system without major outages. If new or modified functions are required, these can be ‘bolted on’ rapidly. This is vitally important in current times, where frequent changes in treatments or the healthcare environment mean that the system should be both flexible and responsive to change.
+
+Security is an ever-present concern, particularly in the light of recent high profile data losses. Protecting patient data, and ensuring confidentiality are essential.
+
+Changes in healthcare delivery will require the ability to access records in multiple locations, so location independency, and the use of agreed standards for software and protocols will help to make OpenEyes as future proof as possible.
 
 ##Stakeholders
 

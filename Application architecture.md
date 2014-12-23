@@ -59,6 +59,87 @@ All front-end web applications for OpenEyes will be created as AngularJS apps wh
 
 \todo{AngularJS Front-end Apps}
 
+####OpenEyes EPR Front-end App
+
+The OpenEyes EPR front-end application provides users with an easy-to-use and configurable eletronic patient record for ophthalmology that is extensible through a plugin system. It has the following features:
+
+* **Clinicial**
+    * **Workflow driven** -- user-configurable workflows used to drive the capture of clinical information during all or parts of a patient's care pathway
+    * **Workflow editor** -- tool which allows authorised users to create, modify and deprecate workflows by building up steps from a canvas of clinical elements
+    * **Form editor** -- tool which allows authorised users to create, modify and deprecate custom elements and forms which can be re-used in custom workflows -- data is stored in custom documents with a versioned schema definition
+    * **Standard ophthalmic elements** -- a variety of standard ophthalmic elements for general purpose diagnoses and treatment, for example, visual acuity and refraction elements
+    * **EyeDraw elements** -- standard ophthalmic elements for drawing diagrams as part of a healthcare record, specialist EyeDraw doodles are available as plugins
+* **Data**
+    * **Data schemas** -- tool which allows the definition of underlying clinical documents using JSON schema which can be easily mapped to OpenEHR archetypes and HL7 CDA documents and validated
+* **Interoperability**
+    * **DICOM Query/Retrieve** -- query a remote DICOM SCP for imagery for referencing in imaging elements (images will not be stored in OpenEyes but referenced via WADO or XDS-i where possible)
+    * **DICOM Viewer** -- view DICOM images in the browser using the O3 Enterprise open source DICOM viewer
+    * **IHE PIX PDQ for Patient Demographics** -- query a remote IHE PDQ source for patients and import them into OpenEyes
+* **Users**
+    * **Internationalisation** -- multiple language support for core application components using i18n
+    * **User profile** -- users can manage their own profile information, including password changes and resets (if configured -- may not be possible with a centrally managed LDAP directory)
+    * **Password self-service** -- in a local LDAP instance, password resets can be managed by users
+    * **Support tickets** -- support tickets can be raised directly in the application by a proxy interface to a remote ticketing system, initially only JIRA will be supported, but extension to other or custom systems is easy to implement with a simple interface
+    * **Inline help** -- inline help links will take users to an online User Guide and Knowledge Base
+* **Administration**
+    * **LDAP support** -- all user and group information will be stored in an LDAP directory which can be enterprise-wide or a local light-weight directory for a standalone deployment
+    * **Users from LDAP** -- user information is synchronised with an LDAP directory (e.g. Windows Active Directory)
+    * **Role management in LDAP groups** -- user's role assignment can be managed either externally from an LDAP directory or via the application (by a user with sufficient priviledges) by modifying group membership in LDAP
+    * **Log viewing** -- logs can be viewed in the application administration area as well as distributed to a centralised logging service
+    * **Single-Sign On** -- single sign-on providers for OAuth and CAS
+* **Technology**
+    * **Modern browser support** -- the application will be tested on IE10, IE11, Chrome 35+ and Safari 6+, support for HTML 5 in old versions of IE will not be accommodated
+    * **Tablet support** -- the application will be formatted and tested (via browser emulation) for medium and large sized tablets, using the application on mobile phones will be possible but may not render in a clinically safe way and is hence discouraged
+    * **PDF printing** -- all views can be printed as PDFs for inclusion in paper records if necessary
+* **Modularity**
+    * **Plugins** -- additional plugins can be added to the stack by system administrators, providing additional functionality which can be limited to users by their role
+    * **A-B Testing** -- functionality can be configured to be available to limited users by role to test additional features or to stagger roll-out, this is made possible through multiple major versions of functionality being able to be deployed side-by-side
+    * **Customisation** -- custom components can be added as plugins to the system and many features can be changed only by configuration
+
+####OpenEyes Correspondence Front-end App
+
+An integrated correspondence front-end application allows users to generate correspondence for eletronic or paper distribution from clinical content. The correspondence application is connected to the OpenEyes EPR as a source of clinical data, however, it could be connected to other sources such as a VNA via XDS.
+
+The features of the correspondence application are:
+
+* **Letter writing**
+    * **Letter writing UI** -- an editor for generating correspondence with short-cut macros for fast, efficient content creation from clinical data and custom formatting capabilities to override templates
+    * **Discharge summary** -- a summary of a patient's encounter with a healthcare organisation including data extracts from the EPR
+    * **Findings report** -- a clinical document containing findings to be read by other healthcare professionals
+    * **Referral** -- a referral letter to another clinician as the result of an examination
+    * **Diagnostic order** -- a request for diagnostics to be carried out to assist in diagnosis
+    * **Periodic reminder letters** -- reminder letters for patients, such a period review examinations for Glaucoma
+    * **Appointment letters** -- an appointment letter with details sent to the patient
+* **Interoperability**
+    * **PDF creation** -- export correspondence as a PDF which can be printed
+    * **HL7 CDA** -- export to an HL7 CDA XML document which can be exchanged with another healthcare system including coded data which can be computed
+    * **Document Management System integration** -- export to an Enterprise Content Management (ECM) system or document management system for centralised storage
+* **Customisation**
+    * **Templates** -- custom templates with formatting, headers, footers, fonts and images
+    * **Multi-institutional Support** -- custom templates for each institution
+    * **Single-use templates** -- a template for single use
+    * **Multi-language templates** -- for multi-lingual contries, a single letter can be printed in multiple languages
+
+####OpenEyes Scheduling App
+
+An integrated application to manage scheduling of resources such as locations, equipment and clinicians. This is useful for deployments where there is no external booking system or Patient Admission System to management appointments and other resources. Features of this application include:
+
+* **Resource management**
+    * **Resource slots** -- lits of slots for clinicians, locations and machines
+    * **Appointment booking** -- appointment booking against one or more resources
+    * **Automatic scheduling** -- automatic appointment booking based on resource requirements
+    * **Waiting lists** -- configurable waiting lists for patients based on requirements and procedure types
+    * **Self-service appointments** -- abilitiy for patients to manage their own appointments and re-book
+* **Reporting**
+    * **Work list** -- display and print a work list for a resource by a filter period (day, week, month, custom)
+    * **Resource planner** -- display and print bookings per resource
+* **Reminders**
+    * **SMS reminders** -- reminders by text message are sent to patients
+    * **E-mail reminders** -- e-mail reminders are sent to patients
+* **Administration**
+    * **Resource types** -- configurable resource types and inheritence hierarchy
+    * **Resource constraints** -- add constraints to resource, such as unavailability or maintenance windows
+
 ###HTTP API
 
 The HTTP API provides a consistent universal way for all applications to access and interact with OpenEyes. All business logic is encapsulated in the service layer and the HTTP API is the thinest presentation of public functionality possible.
@@ -220,13 +301,34 @@ This section contains a list of services in the service tier:
 \hline
 \endhead
 
+Audit Service                              & \\
+\hline
+
 Authentication Service                     & This service authenticates the validity of a user's credentials. It can also validate system users with API keys or proxy tickets. \\
 \hline
 
 Authorisation Service                      & Verifies that an authenticated user has access to a controlled resource. \\
 \hline
 
+User and Group Management Service          & \\
+\hline
+
+User Session Service                       & \\
+\hline
+
+User Profile Service                       & \\
+\hline
+
+User Support Service                       & \\
+\hline
+
 Document Service                           & Manages the storage of data documents in the system, including writing, versioning, synchronising and extracting metadata. \\
+\hline
+
+Document Repository                        & \\
+\hline
+
+Metadata Repository                        & \\
 \hline
 
 Terminology Service                        & The terminology service provides a standardised was of querying for coded terms that can be flat lists, trees or graphs. \\
@@ -235,7 +337,16 @@ Terminology Service                        & The terminology service provides a 
 Configuration Service                      & Manages the configuration of the application. In most cases other parts of the application read from this service to obtain settings of how they should operate. If an authorised user changes the application configuration, it is done in this service. \\
 \hline
 
-Workflow Service                           & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing workflows in the system. \\
+Workflow Management Service                & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing workflows in the system. \\
+\hline
+
+Workflow Configuration Service             & \\
+\hline
+
+Element Service                            & \\
+\hline
+
+Form Editor Service                        & \\
 \hline
 
 \end{longtable}
@@ -255,8 +366,98 @@ A periodic handler should be executed to clear stale sessions from the datastore
 
 This section contains a list of the core service tier components:
 
-\todo{Service Tier Components}
-\lipsum[1-3]
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
+\hline
+\textbf{Service} & \textbf{Description} \\
+\hline
+\endhead
+
+Component                                    & \\
+\hline
+
+Service                                      & \\
+\hline
+
+Command                                      & \\
+\hline
+
+Dispatcher                                   & \\
+\hline
+
+Command Handler                              & \\
+\hline
+
+Command History Queue                        & \\
+\hline
+
+Finder                                       & \\
+\hline
+
+Repository                                   & \\
+\hline
+
+Event Publisher                              & \\
+\hline
+
+Event Consumer                               & \\
+\hline
+
+\end{longtable}
+\end{footnotesize}
+
+
+\figTopPageWidth{App:CoreComponents}{Application Tier: Core Components}{ADD_Application_Tier.pdf}
+
+\lipsum[2]
+
+\figTopPageWidth{App:CoreComponents}{Application Tier: Core Components Message Sequence Chart for Patient Components}{ADD_Application_Tier_Msg_Seq.pdf}
+
+\lipsum[3]
+
+#####Using XDS with VNA as Primary Store
+
+\todo{VNA, XDS, primary data store}
+\lipsum[1-2]
+
+\figTopPageWidth{App:CoreComponentsWithXDS}{Application Tier: Core Components with IHE XDS as Primary Integration Store}{ADD_Application_Tier_with_XDS.pdf}
+
+
+#####Component
+\lipsum[1]
+
+#####Service
+\lipsum[1]
+
+#####Command
+\lipsum[1]
+
+#####Dispatcher
+\lipsum[1]
+\figTopPageWidth{App:Dispatcher}{Application Component: Dispatcher}{ADD_Dispatcher.pdf}
+
+#####Command Handler
+\lipsum[1]
+
+#####Command History Queue
+\lipsum[1]
+
+#####Finder
+\lipsum[1]
+
+#####Repository
+\lipsum[1]
+
+#####Event Publisher
+\lipsum[1]
+
+#####Event Consumer
+\lipsum[1]
+
+#####Event Publisher
+\lipsum[1]
+\figTopPageWidth{App:EventPublisher}{Application Component: Event Publisher}{ADD_EventPublisher.pdf}
 
 ###Integration Tier
 
@@ -426,6 +627,48 @@ Interacting with Spine for Choose and Book, Patient Demographic Services updates
 When possible, direct integration with Spine should be avoided and integration with systems such as PAS or an MPI should be done in preference.
 
 Although Spine integration is possible in this architecture, it is currently not in scope, as the implementation effort will be very large yielding disproportionately small business value. Changes in Spine 2 might change this and make simpler interactions possible, predicating a change of scope in this architecture.
+
+###Deployment Components
+
+This section contains a list of deployment components necessary to provision the application:
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
+\hline
+\textbf{Service} & \textbf{Description} \\
+\hline
+\endhead
+
+Development Environment Setup Scripts                    & \\
+\hline
+
+Development Environment Tear-down Scripts                & \\
+\hline
+
+Continuous Integration Environment Setup Scripts         & \\
+\hline
+
+Continuous Integration Environment Tear-down Scripts     & \\
+\hline
+
+Production Environment Setup Scripts                     & \\
+\hline
+
+Production Data Configuration Script                     & \\
+\hline
+
+Production Data Transform and Load Script                & \\
+\hline
+
+Production Environment Tear-down Scripts                 & \\
+\hline
+
+Data Migration Scripts                                   & \\
+\hline
+
+\end{longtable}
+\end{footnotesize}
 
 ##Tablet and Mobile Apps
 

@@ -386,27 +386,50 @@ This section contains a list of the high level use cases for OpenEyes from a cli
 
 ###Long term condition management
 
-As a doctor in a follow-up clinic, I want Open Eyes to present the patient's chronic long-term health data in a way that optimises efficiency	 	 
+A large number of ophthalmology conditions require monitoring over time, such as Aged Macular Degeneration and Glaucoma. The following user story describes the need for long term condition management using OpenEyes:
+
+> As a clinician in a follow-up clinic, I want Open Eyes to present the patient's chronic long-term health data in a way that optimises efficiency	 	 
+Long term condition management requires the following elements:
+
+* Periodic examination and treatment
+    * Medication adjustment based on key indicators
+    * Review for key indicators at regular or adhoc intervals
+        * Key indicator monitoring
+        * Trend anaylsis
+* Second opinion requests
+* Arrangement of follow-up appointments for next review period
+    * Patient reminders by SMS or e-mail
+
+It is vital that patients regularly attend follow-up appointments to ensure that any changes are caught early.
 
 ###Clinical use
 
-Referrals NEEDS CLARIFYING	 	 
+The following user stories relate to clinical use of OpenEyes: 	 
 
-Protocol NEEDS CLARIFYING	 	 
+> As a user of pre-op assessment I want to be able to select, plan, carry out and records all pre-op assessment activity so that the patient's surgical pathway is smooth	 	 
 
-As a user of pre-op assessment I want to be able to select, plan, carry out and records all pre-op assessment activity so that the patient's surgical pathway is smooth	 	 
+> As a user I want to attach alerts to patient events so that I can track the completion and result of those events	 	 
 
-As a user I want to attach alerts to patient events so that I can track the completion and result of those events	 	 
-
-As a user I want to access diagnostic results and images from within the Open Eyes application so that I can efficiently progress clinical decision making
+> As a user I want to access diagnostic results and images from within the Open Eyes application so that I can efficiently progress clinical decision making
 
 ###Correspondence, letters and message
 
-As a user I want to create suitable clinical correspondence efficiently in order to communicate effectively with the patient, colleagues, referrers and third parties	 	 
+A key part of OpenEyes, correspondence in the form of e-mails, electronic documents and paper letters needs to be generated containing data extracted from a patient's medical record.
+
+The following user stories describe the correspondence functionality required:
+
+> As a user I want to create suitable clinical correspondence efficiently in order to communicate effectively with the patient, colleagues, referrers and third parties	 
+
+\figPageWidth{HLUC:Correspondence}{High Level Use Case -- Correspondence}{clinical_workflow_correspondence.pdf}
+
+> As a user I want to discuss patient's records with colleagues so that I can obtain second opinions or advice to improve the care they receive.
+
 
 ###Virtual clinics
 
-As a user I want to use Virtual Clinic functionality to efficiently review patients referred to me electronically for a second opinion from colleagues in other specialities and from tech-led clinics	 	 
+A virtual clinic can be created by spatially distributing the examination and diagnoses of conditions. Local programmes can examine patients and results analysed by remotely located clinicians in batches. This batch review allows a group of specialists to review many potential cases *en masse* allowing them to support a much large number of patients.
+
+> As a user I want to use Virtual Clinic functionality to efficiently review patients referred to me electronically for a second opinion from colleagues in other specialities and from tech-led clinics	 	 
 
 ###Use in a hospital setting
 
@@ -414,31 +437,67 @@ As a user I want to use Virtual Clinic functionality to efficiently review patie
 
 ####Booking and Resource Planning
 
-As a user I want to plan, book, complete, consent and record surgical procedures on inpatients so that the inpatient surgical pathway can be captured from end-to-end	 	 
+Many aspects of treatment require the management of resources such as clinicians, machines and locations. The following user stories encapsulate this:
 
-Resource planning - order fulfilment NEEDS CLARIFYING	 	 
+> As a user I want to plan, book, complete, consent and record surgical procedures on in-patients so that the in-patient surgical pathway can be captured from end-to-end	 	 
 
-####In-Patients
+####Day Cases
 
-As a user I want to distinguish the inpatient surgical pathway and outpatient-based surgical procedures so that the end-to-end patient pathways may be recorded	 	 
+Many ophthalmology patients are treated and discharged on the same day -- these are considered day cases and are described by the following user story:
+
+> As a user I want to distinguish the in-patient surgical pathway and out-patient-based surgical procedures so that the end-to-end patient pathways may be recorded	 	 
+
+\figPageWidth{HLUC:DayCases}{High Level Use Case -- Day Cases}{clinical_workflow_day_cases.pdf}
 
 ####Out-Patients
 
-As a user in the outpatient clinic I want to record any outpatient clinic procedures that have been carried out on a patient so that data may be used to bill commissioners for these procedures	 	 
+Long term conditions are often managed by treatments in out-patient clinics by procedures such as injecting drugs such as Lucentis into a patient's eye to manage Aged Macular Degeneration. The following user stories describe out-patient procedures of this kind:
+
+> As a user in the out-patient clinic I want to record any out-patient clinic procedures that have been carried out on a patient so that data may be used to bill commissioners for these procedures	 	 
+
+\figPageWidth{HLUC:Outpatients}{High Level Use Case -- Outpatients}{clinical_workflow_outpatients_current.pdf}
 
 ####A&E
 
-As a user in A&E I want to triage, plan, review, prioritise all patients and record examination, treatment and outcome data so that the A&E pathway is recorded electronically end-to-end	 	 
+Although not common, some patients enter secondary and acute eye care through the Accident and Emergency department. They need to be assessed by a triage nurse and A&E doctor. The following user story describes the process:
+
+> As a user in A&E I want to triage, plan, review, prioritise all patients and record examination, treatment and outcome data so that the A&E pathway is recorded electronically end-to-end	 
+
+\figPageWidth{HLUC:AnE}{High Level Use Case -- Accident and Emergency}{clinical_workflow_a_and_e.pdf}
 
 ####Orders
 
-Orders NEEDS CLARIFYING	 	 
+Throughout a patient's journey, orders will be placed by clinicians as part of the plan to examine or treat the patient. These include medication orders, as well as medication prescribing, dispensing and administration. The user stories below describe this:
 
-As a user I want to record prescribing, dispensing and administration of drugs so that the patient prescription journey may be recorded and audited	 	 
+> As a user I want to record prescribing, dispensing and administration of drugs so that the patient prescription journey may be recorded and audited	 
+
+> As a clinician, I want to order diagnostics, imaging and treatment to be performed on a patient so that I can best treat a patient's condition
+
+> As a technician, I want to respond to an order for diagnostics and imaging, returning results so that clinicians can best treat a patient's condition
+
+> As a clinician, I want to see orders left by my colleagues relating to a patient in my care so that I can deliver the planned treatment to a patient
+
 
 ####Administrative Activities
 
-Admission NEEDS CLARIFYING
+Patients are managed through their stay in a hospital from, through the following:
+
+* Check-in
+* Examination
+* Diagnosis
+* Treament
+* Follow-up
+* Discharge
+
+The following user stories describe administrative activities:
+
+> As a clerk, I want to check in the patient, so that they can be scheduled in a clinic to be examined or treated
+
+> As a clerk, I want to discharge a patient, so that there is record they have left the organisation's care
+
+> As a clerk, I want to transfer a patient, so that they can receieve treatment from the correct unit of my organisation
+
+> As a clerk, I want to record a 'did not attend', so that a patient can be encouraged to attend appointments especially if their condition requires that they are regularly monitored and reviewed
 
 ##Development Use Cases
 
@@ -493,21 +552,211 @@ This section describes use-cases for development, including requirements gatheri
     * Release notes 
     * Release packages
     * Release locations
+    
+\figPageWidth{DeploymentLifecycle}{Deployment Lifecycle}{ADD_Deployment_Lifecycle.pdf}
 
 ##Deployment Use Cases
 
 This section contains a list of the high level use cases from the viewpoint of an organisation deploying OpenEyes.
 
-\todo{Deployment Use Cases}
+###Deploy new instance of OpenEyes
+
+An organisation will choose to install OpenEyes for a variety of reasons, such as:
+
+* Record information electronically instead of on paper
+* Record detailed ophthalmic medical record information that is not possible to capture in a current EPR
+* Use OpenEyes to improve processes and follow best practice for delivering eye care
+
+Deploying OpenEyes will require the following:
+
+* Business readiness assessment to understand the impact of deploying OpenEyes
+* Preparing for the deployment of OpenEyes including project planning
+* Procuring OpenEyes services if required, such as maintenance agreements
+* Deployment of an instance of OpenEyes, either cloud hosted or locally in the organisation's data centre
+* Configure OpenEyes with local information
+* Enable users of OpenEyes to authenticate against the correct organisation directory service
+* Configure user roles
+* Initial configuration of local data
+* Initial data load and/or data migration
+* Provide user training
+* Notify users of service changes
+* Live service operation
+
+Once deployed, a process of continuous monitoring and improvement should be operated to ensure OpenEyes is used to its best potential and adds value.
+
+###Scale existing OpenEyes to meet increased user demand
+
+If the number of users of OpenEyes increases in such a way that performance decreases, additional infrastructure will need to be added to the OpenEyes stack to improve performance.
+
+The following steps will occur:
+
+* Analyse the root cause of performance problems through passive logs and active monitoring
+* Establish additional resources required to improve performance
+* Procure additional resources from service provider (may be additional virtual compute resource or physical hardware)
+* Back up all data
+* Perform disaster recovery exercise
+* Notify service users of maintenance and downtime
+* Enter maintenance window and place service maintenance notices in place
+* Make infrastructure changes
+* Perform system integrity testing to validate normal functioning
+* Resume services
+* Notify users of maintenance window end
+
+In the case of failure, changes can be backed out and disaster recovery processes followed.
+
+In general, as most components are stateless, it should be possible to add and remove compute resources on-the-fly without downtime. Resources could even be added dynamically by automated monitoring services that adjust the compute resources to match the demand.
+
+###Decommission existing instance of OpenEyes
+
+OpenEyes may no longer be required by an organisation for a number of reasons, such as, the closing of an ophthalmology unit or replacing OpenEyes with another system.
+
+The following steps will be followed to remove OpenEyes:
+
+* Notify users of service termination
+* Back up all data
+* Perform disaster recovery exercise
+* Enter maintenance window and place service maintenance notices in place permanently
+* Wait until all user session terminate
+* Migrate data to a data warehouse or other systems
+* Confirm data migration integrity
+* Safe disposal of data
+* Tear stack infrastructure down
+* Hardware decommissioning
+* Notify users of service termination completion
+
+There will be local differences when actually implemented, but these steps will be followed at a minimum.
+
+###Upgrade existing instance of OpenEyes to a new version
+
+When a new feature of OpenEyes is available, an existing stack will need to be upgraded.
+
+The following steps will occur:
+
+* Determine new features required
+* Perform business readiness assessment to ensure new features are deployable
+* Back up all data
+* Perform disaster recovery exercise
+* Notify service users of maintenance and downtime
+* Enter maintenance window and place service maintenance notices in place
+* Upgrade stack components
+* Migrate data when required
+* Perform system integrity testing to validate normal functioning
+* Resume services
+* Notify users of maintenance window end
+
+In the case of failure, changes can be backed out and disaster recovery processes followed.
+
+Components should be able to run side-by-side, so OpenEyes should be able accommodate in place upgrades by enabling new services (or new infrastructure if large changes) resulting in phased roll-out and no downtime.
+
+###Train new and existing staff on the use of OpenEyes
+
+The users of OpenEyes will always require training, either because they are new to an organisation or new to OpenEyes.
+
+Several types of training can be offered:
+
+* Classroom based training
+* Individual e-learning training done by users in their own time (or as a referesher)
+* Internal training
+
+Internal trainers will also require training -- 'training the trainers' -- will form a large part of training.
 
 ##Support Use Cases
 
 This section contains a list of the high level use cases from the viewpoint of an organisation supporting OpenEyes.
 
-\todo{Support Use Cases}
+###1st and 2nd Line Support
+
+Users of OpenEyes will be provided 1st and 2nd line support by their own organisation.
+
+This will require that the support teams of each organisation are well trained in resolving OpenEyes support queries. This will require the following components:
+
+* Support technician training for OpenEyes (initial and refresher)
+* OpenEyes knowledge base
+* Escalation process
+
+When an issue cannot be resolved by internal support, it will need to be escalated to third line development support.
+
+###3rd Line Support
+
+When a support query cannot be resolved by 1st or 2nd line support, it will need to be investigated by the OpenEyes development team. 
+
+The following process will be followed:
+
+* 3rd line support ticket raised in ticket system
+* Validation of issue by following recreation steps
+* Communication with end-user and 1st/2nd line support
+* Issue analysis
+* Communication with end-user and 1st/2nd line support
+* Resolution planning
+* Resource planning according to SLA
+* Communication with end-user and 1st/2nd line support
+* Resolution
+* Testing and Quality Assurance
+* Patch creation and publishing
+* Patch schedule with customer
+* Follow upgrade process
+
+###Emergency Support
+
+Emegency support is required when OpenEyes is an operation critical system and is not available. The following modified 3rd line support process will be followed:
+
+* Emergency support ticket raised in ticket system
+* Emergency response team allocated
+* Validation of issue by following recreation steps
+* Communication with end-user and 1st/2nd line support
+* Wider stakeholder communication
+* Issue analysis
+* Communication with end-user and 1st/2nd line support
+* Wider stakeholder communication
+* Resolution planning
+* Resource planning according to SLA
+* Communication with end-user and 1st/2nd line support
+* Wider stakeholder communication
+* Resolution
+* Testing and Quality Assurance
+* Patch creation and publishing
+* Patch schedule with customer
+* Follow upgrade process
+* Wider stakeholder communication
 
 ##Service Offering Use Cases
 
 This section contains a list of the high level use cases from the viewpoint of an organisation OpenEyes as a SaaS offering with associated consulting services for business process optimisation and description.
 
-\todo{Service Offering Use Cases}
+###Managed Service Procurement
+
+When a new managed service customer is confirmed, the following steps are likely to occur:
+
+* Customer needs established through scoping
+* Gap analysis performed to establish if additional components are required in OpenEyes
+* Business readiness assessment performed by customer to identifier business process gaps
+* Customer contractor performed according to (one of):
+    * appropriate procedure framework
+    * service contract
+* Optional statement of work for additional components created if required
+* Scoping contract signed, draft service contract
+* Required infrastructure allocated
+* Configuration information collected and prepared for import
+* Prepare initial data for load
+* Service contract signed
+* Service commissioning started
+
+###Managed Service Commissioning
+
+When a new managed service customer is ready to be commissioned after the agreement of contracts, the following steps are likely to occur:
+
+* Infrastructure change requests and planning
+* Infrastructure deployed
+* Follow new instance deployment
+* Infrastructure changes, e.g. firewall changes to enable access from customer organisation
+* Acceptance testing
+* Commissioning report created
+
+###Managed Service Decommissioning
+
+When a new managed service customer is ready to be decommissioned, the following steps are likely to occur:
+
+* Infrastructure change requests and planning
+* Follow instance decommissioning process
+* Infrastructure changes, e.g. firewall changes to disable access from customer organisation
+* Decommissioning report created

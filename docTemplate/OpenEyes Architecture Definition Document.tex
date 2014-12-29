@@ -307,11 +307,11 @@
 \title{\mytitle}
 \newcommand{\subtitle}{OpenEyes}
 \author{}
-\date{31 Oct 2014}
+\date{24 Dec 2014}
 \newcommand{\docNo}{OEF-ADD-00001}
 \newcommand{\docObjectId}{1}
-\newcommand{\docVersionId}{1}
-\newcommand{\docRevision}{1}
+\newcommand{\docVersionId}{1.1}
+\newcommand{\docRevision}{1.1}
 
 
 \begin{document}
@@ -335,7 +335,7 @@
 
 \begin{tabular}{@{}ll@{}}
 Doc No & \textbf{\docNo}\\
-Revision & \textbf{1}\\
+Revision & \textbf{\docRevision}\\
 Published & \textbf{\thedate} \\
 \end{tabular}
 
@@ -380,6 +380,7 @@ Compliance & $\checkmark$ \\
 \begin{tabular}{@{}ll@{}}
 Doc No & {\docNo}\\
 Published & {\thedate} \\
+Revision & \docRevision\\
 \end{tabular}
 \end{footnotesize}
 }
@@ -451,6 +452,11 @@ Published & {\thedate} \\
 
 %\printindex
 \printglossary[nonumberlist]
+
+\chapter*{Revision History}
+\input{"Revision\space History"}
+
+\vfill
 
 \vspace*{2cm}
 

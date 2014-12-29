@@ -115,6 +115,8 @@ Object Relational Mapper Framework                           &  Marshals between
 
 ###Technology Components
 
+The solution that will implement this architecture will require the following components. Each of the components can be horizontally scaled as is needed. For example, in a redundant deployment configuration, there should be at least two of each component in clusters with replication -- however, the actual deployed components and arrangement are independent of this architecture as each component is designed to independently scale horizontally.
+
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
 \begin{longtable}[c]{|p{.3\textwidth}|p{.6\textwidth}|}
@@ -157,12 +159,42 @@ Message Broker                           & A system from exchanging messages bet
 \hline
 \endhead
 
+<!-- ==================================================================================== -->
 \rowcolor{\myTitleColor!50}
 \multicolumn{5}{ |l| }{ \textbf{Application Components}} \\
 \hline
+<!-- ==================================================================================== -->
 
 Front-end Presenter Framework        & AngularJS                    & Very good  & Well proven and comprehensive web framework used at scale.   & Requires a modern browser for all features to be available. \\
 \hline
+
+Front-end Plugin Framework           & Bower                        & Very good  & Well proven and adapters for many repositories (GitHub, directory, etc) & Requires node.js to execute \\
+\hline
+
+Application Plugin Framework         & OSGi + Spring                & Very good  & Well proven industry standard  &  Complexities of OSGi bundle creation for new developers \\
+\hline
+
+Dependency Injection Framework       & Spring                       & Very good  & Well proven industry standard  & Some XML configuration required, but most can be achieved through code configuration in Spring 4 \\
+\hline
+
+Security Framework                   & Spring Security              & Very good  & Well proven industry standard, many options for SSO and authentication  & Some XML configuration required \\
+\hline
+
+                                     & Apache Shiro                 & Very good  & Well proven industry standard, many options for SSO and authentication  & Poor user interface components and some XML configuration required \\
+\hline
+
+Integration Framework                & Apache Karaf + Camel         & Very good  & Well proven, part of several commercial products and used in healthcare integration\footnote{Redhat Jboss Fuse, Mulesoft-ESB, Fabric8, Open eHealth Integration Platform}                    & No front-end management tools and not a 'traditional healthcare integration engine'\\
+\hline
+
+
+
+
+
+
+<!-- ==================================================================================== -->
+\rowcolor{\myTitleColor!50}
+\multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
+<!-- ==================================================================================== -->
 
 Load Balancer                        & HAProxy                      & Very good  & Well proven, very high throughput and tiny memory footprint.  & Requires switch in data centre to be configured correctly for automated failover. \\
 \hline
@@ -170,16 +202,9 @@ Load Balancer                        & HAProxy                      & Very good 
                                      & Hardware Load Balancer       & Fair       & Long establish and high throughput.  & Unable to test automatically. Extra hardware cost and maintenance cost. Requires physical installation. \\
 \hline
 
-
-\rowcolor{\myTitleColor!50}
-\multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
-\hline
-
 Web Server                           & NginX                        & 100\%  &                      & \\
 \hline
 
-Load Balancer                        & HAProxy                      & 100\%  &                      & \\
-\hline
 
 ...                        & ...                      & ...\%  &                      & \\
 \hline

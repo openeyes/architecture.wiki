@@ -533,25 +533,139 @@ This section describes use-cases for development, including requirements gatheri
 
 ###Testing
 
-* Development Testing
-* Automated Testing
-    * Behavioural Testing
-    * Integration Testing\
-* User Acceptance Testing
+The following testing must be performed:
+
+* **Development Testing** -- unit tests and manual tests run by developers during development, other than the existance of unit tests, there is no way to prove this testing has been thoroughly completed
+* **Automated Testing** -- automatic testing run every time new code is pushed to source code control or periodically on a batch build job
+    * **Behavioural Testing** -- scenario based testing that can operate on various tiers of the solution normally executed by the continuous integration server to verify that the intended behaviour is as has been implemented
+    * **Integration Testing** -- automated tests that run on several parts of the stack (on individual VMs or partitions) to simulate the interaction between systems and ensure that integration between then behaves as expected and is performant
+* **Load Testing** -- auomated tests that simulate the load of many users to understand how the solution performs under large loads and where points of failure are
+* **Security Testing** -- a combination of automated script tests (static analysis on the CI server) and manual tests where remote users attempt to elevate their priviledges to gain access to system they should normally not have -- automated testing should be run regularly and manual tests will be periodic for large releases
+* **User Acceptance Testing** -- finally test to determine if the acceptance criteria of the solution have been met will be performed by a team lead by the Product Owner
+
+####Test Driven Development
+
+Test Driven Development (TDD) is the approach that this architecture will take for development as it ensures that all components have a method of testing they will pass the acceptance criteria before core functionality is developed. This is achieved through a mix of behavioural tests, unit tests, integration tests and mocks.
+
+It is crtitical that sufficient time and resources are allocated to develop tests before functionality is developed.
+
+This benefits of this approach to develop are:
+
+* Acceptance criteria are mostly computable through automated testing
+* The end goal is defined before coding starts
+* Test coverage of the application will be high
+* Development of tests will expose any gaps in requirements and understanding early in development
 
 ###Release Management
 
-\todo{Release management}
+The output of development must be release for general availability in a controlled fashion. The key properties of a release are, that it can be:
 
-* Version numbering
-* Release Process
-    * Code promotion
-        * Tagging
-        * Communications: internal and customers
-* Release Artefacts
-    * Release notes 
-    * Release packages
-    * Release locations
+* Unique identified
+* Contents traced back to approved requirements
+* Created repeatably
+* Assured for quality through records of testing
+* Safe and ready for production use
+
+####Version numbering
+
+Releases will be numbered using the following convention:
+
+> MajorVersion.MinorVersion
+
+A **major version** is considered to be:
+
+* A component version where functionality has changed significantly from the previous version
+* Data created and read from the component is sufficiently different that data migration must be performed
+* The previous component had significant defects, has been deprecated and is replaced by this version
+
+A **minor version** is considered to be:
+
+* When changes are small and cosmetic in nature
+* Minor independent functionality has been added to the component that on the whole does not affect most areas of the component
+* Data is fully compatible with previous minor versions and does not need migrations
+
+The following *must be avoided* with version numbering:
+
+* Releasing any component twice with the same version number is unsafe and creates un-reproducable product
+* Incrementing major version numbers in an attempt to show progress -- major version numbers are meant to indicate significant changes
+* Using a minor version number change to hide significant changes, major versions numbers are there to be used and should be when appropriate
+
+####Code Promotion (gitflow)
+
+Code must be promoted through the following levels before it is production ready:
+
+* **Feature branch** -- a new feature that is being developed and may cause instabilities
+* **Development branch** -- merged from new feature branches, this is the latest unstable code that has not been assured for quality fully
+* **Master branch** -- the latest stable code that has been quality assured and is ready for production use
+* **Release branch** -- a formal release of the code that has been quality assured and is ready for production use
+* **Patch or hotfix branches** -- emergency patches to the master branch that must be assured for quality before being merged into both the master and development branches -- *these must be used infrequently*
+* **Support branch** -- a branch from a release branch which is used as a basis for creating a patch or hotfix
+
+Tools for managing gitflow must be used to ensure that conventions are followed, such as:
+
+* The master branch is always called **master** and the development branch is always called **develop**
+* All tag and branch names must be lowercase and use dashses (-) as a space separator
+* Branches must be named as **prefix/name** where the prefix is one of:
+    * feature
+    * release
+    * support
+    * hotfix
+    
+#####Release branch naming
+
+Release names should of the format:
+
+> release/vXXX.YYY
+
+Where *XXX* is the major version and *YYY* is the minor version.
+
+#####Support branch naming
+
+Support branch names must be prefixed by the name of the support ticket raised for the issue:
+
+> support/OE-XXXX
+
+Where *OE-XXX* is the number of the support ticket in JIRA.
+
+#####Hotfix branch naming
+
+Hotfix branches must include the hotfix ticket number from JIRA.
+
+> hotfix/OE-HOTFIX-XXXX
+
+Where *OE-HOTFIX-XXX* is the number of the hotfix ticket in JIRA.
+
+#####Hotfix branch naming (security fixes)
+
+Hotfix branches to address security issues only must include the hotfix ticket number from JIRA.
+
+> hotfix/OE-SEC-XXXX
+
+Where *OE-SEC-XXX* is the number of the security hotfix ticket in JIRA.
+
+####Communications: internal and customers
+
+When a new release or hotfix is created a bulletin should be created and distributed to known users of the system to inform them of changes.
+
+These should be distributed by:
+
+* E-mail
+* Twitter
+* Release blog
+
+####Release Artefacts
+
+The following release artefacts need to be created as part of a release:
+
+* **Release notes** -- automatically generated release notes based on the JIRA tickets that constituted the release, their purpose is to communicate what has changed
+* **Test report** -- a report summarising all automated and manual testing
+* **Release packages** -- the release packages for general availability and download by users
+
+The following locations should be used for releases:
+
+* GitHub release area for release packages
+* Continuous integration server for individual artefacts
+* JIRA for release notes and test reports
     
 \figPageWidth{DeploymentLifecycle}{Deployment Lifecycle}{ADD_Deployment_Lifecycle.pdf}
 

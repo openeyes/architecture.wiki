@@ -88,7 +88,7 @@ The OpenEyes EPR front-end application provides users with an easy-to-use and co
     * **Log viewing** -- logs can be viewed in the application administration area as well as distributed to a centralised logging service
     * **Single-Sign On** -- single sign-on providers for OAuth and CAS
 * **Technology**
-    * **Modern browser support** -- the application will be tested on IE10, IE11, Chrome 35+ and Safari 6+, support for HTML 5 in old versions of IE will not be accommodated
+    * **Modern browser support** -- the application will be tested on IE9, IE10, IE11, Chrome 31+, Firefox 31+, Opera 24+ and Safari 5.1+, support for HTML 5 in old versions of IE will not be accommodated
     * **Tablet support** -- the application will be formatted and tested (via browser emulation) for medium and large sized tablets, using the application on mobile phones will be possible but may not render in a clinically safe way and is hence discouraged
     * **PDF printing** -- all views can be printed as PDFs for inclusion in paper records if necessary
 * **Modularity**

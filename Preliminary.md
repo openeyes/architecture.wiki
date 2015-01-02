@@ -18,47 +18,66 @@ The following is a list of principles that will guide the definition of this arc
 \hline
 \endhead
 
-Free, open source software & OpenEyes will be licensed as free, open
-source software (FOSS) making use of other FOSS components & Usage of
-free components is dependent on OpenEyes having a compatible free
-license. Revenue can only be extracted from service ecology not
-licenses.\tabularnewline
+Free, open source software
+& 
+OpenEyes will be licensed as free, open source software (FOSS) making use of other FOSS components
+& 
+Usage of free components is dependent on OpenEyes having a compatible free license. Revenue can only be extracted from service ecology not licenses.
+\tabularnewline
 \hline
 
-User-friendly & & \tabularnewline
+User-friendly
+&
+OpenEyes must have a fast, efficient and intuitive interface. In the past, the importance of the user interface has often been underestimated.
+&
+The time pressure of a busy clinical environment means that an efficient, fast, and user-friendly interface is not just desirable, but absolutely essential to the acceptability of the system to clinicians. Rapid turnover of clinical staff, particularly junior doctors, means that the ability to use the system efficiently must be acquired in a very short time. 
+\tabularnewline
 \hline
 
-Intelligence & & \tabularnewline
+Intelligence
+&
+Built in knowledge of ophthalmology, no duplication of data entry
+&
+The system should also be 'intelligent' and efficient in the sense that it should only be necessary to provide it with a piece of information once. A simple example would be entering personal details. If the title is given as 'Mrs', then it should not be necessary to also enter the sex of the patient! 
+\tabularnewline
 \hline
 
-Simplicitiy & & \tabularnewline
+Simplicitiy
+&
+Easy to understand, easy to use, and easy to maintain
+&
+Many pieces of software are over-complicated for the purpose at hand. This often arises for historical reasons, or because of erratic development, but a plethora of functions can confuse the user, and slow down the system, as well as increasing the risk of bugs or system failures. Simple software is easier to understand and to use, as well as easier to modify and maintain. 
+\tabularnewline
 \hline
 
-Modularity & & \tabularnewline
+Modularity
+&
+Ability to add or modify modules quickly and easily
+&
+Modularity in construction of the software allows addition of new features without interfering with existing ones, permitting modification and updating of the system without major outages. If new or modified functions are required, these can be 'bolted on' rapidly. This is vitally important in current times, where frequent changes in treatments or the healthcare environment mean that the system should be both flexible and responsive to change. 
+\tabularnewline
 \hline
 
-Security & & \tabularnewline
+Security
+&
+Security of data, protection of confidentiality
+&
+Security is an ever-present concern, particularly in the light of recent high profile data losses. Protecting patient data, and ensuring confidentiality are essential.
+\tabularnewline
 \hline
 
-Standards & & \tabularnewline
+Standards
+&
+Use of agreed and open standards wherever possible
+&
+Changes in healthcare delivery will require the ability to access records in multiple locations, so location independency, and the use of agreed standards for software and protocols will help to make OpenEyes as future proof as possible. 
+\tabularnewline
 \hline
 
 \hline
 \end{longtable}
 
 \end{footnotesize}
-
-As a minimum, good software should carry out the functions it was designed to do reliably and efficiently. In the past, the importance of the user interface has often been underestimated. However, the time pressure of a busy clinical environment means that an efficient, fast, and user-friendly interface is not just desirable, but absolutely essential to the acceptability of the system to clinicians. Rapid turnover of clinical staff, particularly junior doctors, means that the ability to use the system efficiently must be acquired in a very short time.
-
-The system should also be ‘intelligent’ and efficient in the sense that it should only be necessary to provide it with a piece of information once. A simple example would be entering personal details. If the title is given as ‘Mrs’, then it should not be necessary to also enter the sex of the patient!
-
-Many pieces of software are over-complicated for the purpose at hand. This often arises for historical reasons, or because of erratic development, but a plethora of functions can confuse the user, and slow down the system, as well as increasing the risk of bugs or system failures. Simple software is easier to understand and to use, as well as easier to modify and maintain.
-
-Modularity in construction of the software allows addition of new features without interfering with existing ones, permitting modification and updating of the system without major outages. If new or modified functions are required, these can be ‘bolted on’ rapidly. This is vitally important in current times, where frequent changes in treatments or the healthcare environment mean that the system should be both flexible and responsive to change.
-
-Security is an ever-present concern, particularly in the light of recent high profile data losses. Protecting patient data, and ensuring confidentiality are essential.
-
-Changes in healthcare delivery will require the ability to access records in multiple locations, so location independency, and the use of agreed standards for software and protocols will help to make OpenEyes as future proof as possible.
 
 ##Stakeholders
 
@@ -221,28 +240,83 @@ The constraints will be taken into account when defining this architecture to en
 
 This section contains a list of high level use cases for this architecture:
 
-
 ###Use as an electronic medical record in a hospital
 
-\todo{todo}
+The following high level user story decribes the use of OpenEyes in a general secondary care or acute setting:
 
-As a doctor assessing a patient for treatment I want to enter data fields and receive decision support where possible so that I can follow the organisation's treatment protocols	 	 
+> As a clinician assessing a patient for treatment I want to enter data fields and receive decision support where possible so that I can follow the organisation's treatment protocols to deliver high quality care to the patient
 
+The general flow of usage will be:
 
-###Vertical integration: use across primary care and secondary care
+* **Administrative** -- general details about the patient will be taken
 
-\todo{todo}
+* **History** -- a nurse or clinician will collect the patient's history or review what is on record already
 
+* **Assessment** -- the clinician will diagnose the patient and plan treatment or clinical management if required
 
-###Use in the developing world on cheap hardware while offline
+* **Treatment** -- if it is possible, the patient will be treated on the same day, or may have to return in the future
 
-\todo{todo}
+* **Follow-up Schedule** -- the clinician will determine when the patient needs to return for a follow up appointment
+
+* **Post-treatment** -- after treatment, the patient may be given a prescription for medications to be dispensed by the pharmacy
+
+* **Discharge** -- the patient will be discharged from the institution's care only to return for a follow-up or a subsequent appointment in the case of long-term condition management
+
+* **Correspondence** -- the clinician will send information back to the patient's GP containing details of the treatment given
+
+A clinician will be recording a variety of data about the patient in the examination:
+
+* History: previous conditions, treatments, medication, family history, social history
+* Pre-operative assessment information: adverse reactions (allergies, risks), current medication, key indicators
+* Diagnoses
+* Proposed treatment
+* Minor treatment given post examination
+* Prescriptions: standard medication sets and individual prescriptions
+* General notes
+
+During treatment, such as surgical procedures, the following will be recorded:
+
+* Operation notes
+* Prescriptions: standard medication sets and individual prescriptions
+* General notes
+* Outcomes: complications, follow-ups
+
+Depending on the type of treatment, several of each type of event will need to be recorded to form a complete record.
 
 ###Use in professional training
 
-\todo{todo}
+OpenEyes plays a role in professional development in two ways:
+
+* It is a record of all procedures performed, the outcome, diagnoses and complications
+* The workflow in OpenEyes encourages best practice and following embedded business logic
+
+The following reports will naturally follow from this:
+
+* Procedures performed by diagnoses, type, outcome, complication filtered by time period and patient demographics
+* Examinations performed by diagnoses, episode, care plan filtered by time period and patient demographics
+
+The could be used for professional body reporting as well as log books for junior doctors.
+
+Training bodies such as Orbis will use OpenEyes as a way of entrenching best practice in the organisations the train. The software will guide treatment by enforcing that certain types of data are recorded at various parts of the care pathway. This will prompt the clinicians to follow protocol.
 
 ###Interoperability in a complex healthcare environment
 
-\todo{todo}
+In a complex healthcare environment, OpenEyes will receive information such as patient demographics from other systems which own this data, as well as passing data to other systems that is owned in OpenEyes.
 
+Common input data will be:
+
+* Patient demographics: names, date of birth
+* Patient history: adverse reactions, allergies, risks, previous conditions, previous treatments, previous and current medication
+* Diagnostic imaging: previous images captured as part of diagnoses
+* Referral letters
+* Discharge summaries
+
+Common output data from OpenEyes will be:
+
+* Discharge records
+* Correspondence: treatment summaries and discharge information
+* Prescriptions
+* Examination reports
+* Operation notes
+
+These should be exchanged with other healthcare systems using interoperable and coded information using information standards such as the HL7 Clinical Document Architecture (CDA), OpenEHR archetypes and HL7 FHIR resources with data coded using SNOMED CT and OPCS.

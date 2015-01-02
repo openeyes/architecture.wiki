@@ -13,7 +13,7 @@ This architecture is a living and working document, that must adjust to the need
 
 If you are impatient, \Appendixref{ArchitectureForTheImpatient} contains a summary of this architecture, its selected solution components and an implementation roadmap.
 
-\figWholePageSideways{SummaryADD}{High Level Architecture}{ADD_Summary.pdf}
+\figWholePageSideways{SummaryADD}{High Level Architecture}{ADD_Baseline_Summary.pdf}
 
 
 

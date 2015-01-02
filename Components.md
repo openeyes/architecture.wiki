@@ -7,7 +7,9 @@ This section defines the components required to support the architecture defined
 The architecture will consist of the following components broken down by category:
 
 * **Business Components** -- actors, roles and organisations needed to deliver the architecture
+
 * **Application Components** -- idealised software and hardware components needed to realise the architecture
+
 * **Technology Components** -- idealised hardware components needed to deploy the solution
 
 ###Business Components
@@ -93,16 +95,7 @@ Load Balancer                           &  Distributes the request load between 
 Web Server                           & Serves the application to the user executing business logic to handle calls to web application actions. \\
 \hline
 
-Document Repository                           & Stores document data and provides a query mechanism for retrieving it. Fields deep in the tree of the document should be indexable. \\
-\hline
-
-Metadata Repository                           & Stores document metadata and provides a query mechanism for retrieving it. Fields deep in the tree of the document should be indexable. \\
-\hline
-
-Relational Data Store                           & Stores relational data and provides SQL to retrieve data. \\
-\hline
-
-Message Broker                           & A system from exchanging messages between components and systems. \\
+Relational Database                  & Stores data and provides a query mechanism for retrieving it. Replication and backup mechanisms are provided. \\
 \hline
 
 \end{longtable}
@@ -122,13 +115,28 @@ Message Broker                           & A system from exchanging messages bet
 \multicolumn{5}{ |l| }{ \textbf{Application Components}} \\
 \hline
 
-Front-end Presenter Framework        & AngularJS                    & Very good  & Well proven and comprehensive web framework used at scale.   & Requires a modern browser for all features to be available. \\
+Front-end Javascript Framework        & JQuery                    & Very good  & Well proven and comprehensive web framework used at scale.   & Requires a modern browser for all features to be available. \\
 \hline
 
-Load Balancer                        & HAProxy                      & Very good  & Well proven, very high throughput and tiny memory footprint.  & Requires switch in data centre to be configured correctly for automated failover. \\
+Language        & PHP                    & Good  & Fast scripting language with many libraries. & Not strongly typed or compiled. \\
 \hline
 
-                                     & Hardware Load Balancer       & Fair       & Long establish and high throughput.  & Unable to test automatically. Extra hardware cost and maintenance cost. Requires physical installation. \\
+Web Framework Framework        & Yii                    & Good  & Simple web framework which provides all necessary components.   & Uses ActiveRecord pattern, which has eventual limits in maintainability. \\
+\hline
+
+EyeDraw Clinical Drawing Framework & EyeDraw & Very good & Designed for OpenEyes and distributed as part of it. & HTML5 Canvas requires a modern web browser. \\
+\hline
+
+REST API                  & HL7 FHIR REST API     & Very good & Standards-based health interopability via an HTTP REST API. & Current in DSTU (draft standard for trial usage), however destined to replace HL7v2 and HL7v3 in the medium to long term. \\
+\hline
+
+PDF Library                    & wkhtmltopdf           & Good & Renders HTML as PDF using the QT Webkit rendering engine. & Command line tools. \\
+\hline
+
+Image Manipulation Library     & ImageMagick           & Good & Wide ranging image manipulation tools such as crop and resize. & Command line tools with PHP library wrapper. \\
+\hline
+
+Object Relational Mapper Framework & Yii               & Good & Provides good wrapper around SQL including escaping and sanitising input data. & ActiveRecord pattern limitations. \\
 \hline
 
 
@@ -136,20 +144,32 @@ Load Balancer                        & HAProxy                      & Very good 
 \multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
 \hline
 
-Web Server                           & NginX                        & 100\%  &                      & \\
+Web Server                           & Apache2                        & 100\%  &  Well proven, secure, industry standard web server.                    & Requires regular updates as frequently picked as an attack vector. \\
 \hline
 
-Load Balancer                        & HAProxy                      & 100\%  &                      & \\
+Load Balancer                        & HAProxy                          & 100\%  & Well proven, very high throughput and tiny memory footprint.  & Requires switch in data centre to be configured correctly for automated failover. \\
 \hline
 
-...                        & ...                      & ...\%  &                      & \\
+                                     & Hardware Load Balancer       & 80\%       & Long establish and high throughput.  & Unable to test automatically. Extra hardware cost and maintenance cost. Requires physical installation. \\
+\hline
+
+Relational Database                  & MySQL                        & 100\%  &  Well proven, free open source SQL database.   & Historically poor transactional support in comparison to Oracle or PostgreSQL.  \\
+\hline
+
+Integration Container                & Apache Karaf                 & 90\%   & Provides all integration components a container and framework, forms the basis of many commercial integration products. & JVM technology, integration components will not be PHP-based. Disadvantages of managing a mixed language environment. \\
+\hline
+
+\rowcolor{\myTitleColor!50}
+\multicolumn{5}{ |l| }{ \textbf{Integration Components}} \\
+\hline
+
+Integration Framework &              OpenEyes Interoperability Toolkit (OINK)      & 100\%  &  Created as part of OpenEyes for interoperability. & Requires a JVM, integration components cannot easily be PHP. \\
 \hline
 
 
 \end{longtable}
 \end{footnotesize}
 
-\todo{todo}
 
 ###Development Environment
 
@@ -161,11 +181,8 @@ It needs to be quick and easy to develop on this platform, so:
 
 These requirements can be fulfilled by:
 
-* Using embedded Jetty as the container to run the stack -- consequence is that OSGi components need to be able to run in a regular container and an OSGi container
-* Changes to classes can be reloaded by using a build tool such as SBT or by using JRebel -- **restarting the container every time there is a change is *massively* wasteful and *must never be done* by developers!**
-* When using Apache Camel, unit tests can set up a Camel context without including an entire Karaf setup
-
-Unit tests and mocks should form a core part of development to ensure that components can work in isolation and can be well test without an entire system.
+* Running a local instance of Apache where changes are reflected immediately
+* Running a virtual machine with mapped directories for source to reflect changes immediately
 
 ###Test Environment
 
@@ -186,10 +203,7 @@ It is possible for test environments to be very similar to live environments for
 The stack can be set up as follows:
 
 * Provision the environment using Vagrant
-* Partitioning such as *docker* or *vserver* can be used to deploy the environment in the same way as in production:
-    * Each tier will have its own partition
-    * Networking between tiers can be configured with Vagrant
-* Deploy packages and the environment using Puppet \todo{decide if Puppet builds the prod environment}
+* Deploy packages and the environment using Puppet
 * Test artefacts can be moved into place by mapped resources from the host to the guest
 
 The test controller can run either from the host or from a test controller guest.
@@ -211,27 +225,11 @@ A large deployment's scope will be determined by the following:
     * Latency in synchronising between locations
     * Distribution of users between locations
 
-The following deployments will not be acceptable:
-
-* Must not require manual failover
-* Slow communication between data centres
-
 The differences between the large deployment on many nodes and a single box deployment are:
 
 * Network configuration between nodes
 * Load balancing configuration between nodes
 * Replication between data store components
-* While a request from the HTTP API or integration tier is being handled, the service tier node that handles it will handle the **entire request**
-* The dispatcher can be configured to communicate with the service tier using an ESB
-
-The aspects that are the same are:
-
-* Each node of a tier cluster is configured in the same way as if it were a single node tier:
-    * Every component in the service tier is stateless, requiring no state to be synchronised between components. When scaled up, the same component on two nodes, also does not required synchronisation. Therefore, nodes do not require to synchronise anything between them.
-    * The dispatcher manages the transfer of information from the HTTP API or integration components and the service layer.
-    * Data write commands are handled by any repository node, as the repositories are configured to replicate data to a minimum number of nodes while blocking
-    
-Large scale deployments should not require vast differences from a single box deployment (other than load balancing, replication and automatic failover). If the individual nodes are very different from their single box deployment counterparts, then this architecture has failed to adhere to the principles of loosely coupled components that are well craft and well engineered.
 
 ##Recommended Deployment Solution Components
 
@@ -247,48 +245,38 @@ The following components are recommended for production deployment:
 
 \rowcolor{\myTitleColor!50}
 \multicolumn{5}{ |l| }{ \textbf{Application Components}} \\
-Web Server                           & nginx                   & BSD-like               & Yes           & -\\
+
+
+Language           & PHP                   & BSD-s             & Yes      & Version 5\\
+\hline
+
+Web Framework      & Yii                   & BSD               & No      & Version 1\\
 \hline
 
 \rowcolor{\myTitleColor!50}
 \multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
-Load Balancer                           & HAProxy                   & GPL               & Yes           & -\\
+Web Server                           & Apache 2                   & Apache               & Yes           & -\\
 \hline
-...                          & ...                   & ...               & ...           & ...\\
+
+Database Server                      & MariaDB                   & GPLv2               & Yes           & Drop-in replacement for MySQL\\
+\hline
+
+Integration Container                & Apache Karaf + Camel      & Apache               & Yes      & JVM\\
 \hline
 
 \end{longtable}
 \end{footnotesize}
 
-###Medium to Large Deployment (including SaaS)
-
-In a deployment that is larger than a single box, the following should be used:
-
-* **HAProxy** -- there should be at least a pair of these and the majority of the configuration will be here, as HAProxy will spread the load between nodes in the web, service and integration tiers (independently) -- it is vital that fencing is configured correctly to force switch over between HAProxies should one fail.
-* **Apache Karaf** -- container to run the HTTP API and service layer in two or more nodes
-* **Separate integration nodes** -- expensive integration services should be deployed in a separate cluster, for example, rescaling of DICOM images for previews
-* **JMS** -- the integration tier should communicate with the service layer tier using JMS to form an ESB
-* **Data replication** -- when committing a document to a repository, it must replicate to at least one other node before returning, metadata can update asynchronously
-
-All connections between components and tiers should run over encrypted links, especially between data centres. TLS should be enabled where possible and certificates distributed securely between nodes.
-
-###Cheap Hardware
-
-On cheap hardware, only the components required should be deployed in order to reduce the memory footprint. It will be assumed that a Linux distribution is used.
-
-The following components will be deployed:
-
-* **OpenLDAP** -- slapd should be used as it has a tiny memory footprint
-* **Jetty** -- the container should be Jetty, unless integration is required, in which case, a stripped down Apache Karaf can be used, but all unnecessary services and components must be removed
-* ...
-
 ###Deployment Distribution
 
-The following virtual machine images should be distributed\footnote{Along with appropriate license acknowledgements for each component used -- which must be generated by the build system automatically}:
+OpenEyes can be downloaded from GitHub by:
 
-* **Development image** -- a pre-made development environment, ready for a developer to download and start using
-* **Single box image** -- all components deployed to a single virtual machine, ready for configuration and use
-* **Cheap hardware image** -- only the bare minimum components with stripped down components, ready for configuration and use
+* Installing the core OpenEyes PHP application from a defined release version (e.g. v1.7)
+* Install dependencies using GIT sub-modules (e.g. Yii)
+* Installing any modules into the *protected* directory by cloning the same version (e.g. v1.7) for each required module
 
-Each of the above images will contain a configuration script that must be run before first use to set up the images. A second script can be used to reset the images to their original state (with associated warnings of all data will be lost on use).
+The modules must be configured in *protected/config/local/common.php* before migrations are run.
 
+Data migrations are run to create the required database tables and/or migrate any existing data.
+
+Instructions for installation are included in the source code on GitHub.

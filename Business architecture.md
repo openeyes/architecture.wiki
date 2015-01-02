@@ -6,9 +6,26 @@ This section defines the business aspects of the architecture. The purpose of th
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the business architecture:
 
-* Deliver improved patient care
-* Deliver efficient and good value-for-money patient care
-* Improve the efficiency of organisations using OpenEyes
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+Deliver improved patient care & Patient care is central to OpenEyes as it facilitates best practice and complete record keeping. & Outcomes, patient feedback \\
+\hline
+
+Deliver efficient and good value-for-money patient care & The cost of delivery of OpenEyes is additional cost to the treating organisation. & Cost of using OpenEyes per treatment \\
+\hline
+
+Improve the efficiency of organisations using OpenEyes & OpenEyes improves efficiency by reducing the time to record patient record information. & Clinic volumes (relative to gold standard when paper records were used) \\
+
+\hline
+\end{longtable}
+\end{footnotesize}
 
 ##Actors
 
@@ -222,7 +239,7 @@ Trainer                                 & Trains end-users to use software compo
 \end{longtable}
 \end{footnotesize}
 
-###Mangement Actors
+###Management Actors
 
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
@@ -345,17 +362,22 @@ Organisation Data Centre   & Blue Square, Weybridge, UK         & A data centre 
 
 
 
-##Actors, Roles and Location Matrices
-
-The following figure shows the relationship between actors, roles and locations:
-
-\todo{Actor-Role-Location Matrix}
-
 ##Clinical Use Cases
 
 This section contains a list of the high level use cases for OpenEyes from a clinical viewpoint.
 
 ###Long term condition management
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{2}
+\begin{tabular}{|lL{0.8\textwidth}|}
+\hline
+UML Swimlane & \Figref{HLUC:FollowUp} \\
+Actors & \pillActor{Clinician} \pillActor{Clerk} \pillActor{Reception Clerk} \pillActorSystem{OpenEyes} \pillActorSystem{PAS} \\
+Locations & \pillLocation{Primary Care Clinic} \pillLocation{Secondary Care Clinic} \pillLocation{Community Clinic} \pillLocation{Acute Care Hospital} \pillLocation{Mobile Clinic}\\
+\hline
+\end{tabular}
+\end{footnotesize}
 
 A large number of ophthalmology conditions require monitoring over time, such as Aged Macular Degeneration and Glaucoma. The following user story describes the need for long term condition management using OpenEyes:
 
@@ -366,12 +388,14 @@ Long term condition management requires the following elements:
     * Medication adjustment based on key indicators
     * Review for key indicators at regular or adhoc intervals
         * Key indicator monitoring
-        * Trend anaylsis
+        * Trend analysis
 * Second opinion requests
 * Arrangement of follow-up appointments for next review period
     * Patient reminders by SMS or e-mail
 
 It is vital that patients regularly attend follow-up appointments to ensure that any changes are caught early.
+
+\figPageWidth{HLUC:FollowUp}{High Level Use Case -- Follow-ups}{ADD_HLUC_Follow-up.pdf}
 
 ###Clinical use
 
@@ -385,13 +409,25 @@ The following user stories relate to clinical use of OpenEyes:
 
 ###Correspondence, letters and message
 
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{2}
+\begin{tabular}{|lL{0.8\textwidth}|}
+\hline
+UML Swimlane & \Figref{HLUC:Correspondence} \\
+Actors & \pillActor{Clinician} \pillActor{Correspondence Writer} \pillActor{Administrative Clerk} \pillActorSystem{OpenEyes} \pillActorSystem{E-mail Gateway} \\
+Locations & \pillLocation{Primary Care Clinic} \pillLocation{Secondary Care Clinic} \pillLocation{Community Clinic} \pillLocation{Acute Care Hospital} \pillLocation{Mobile Clinic} \pillLocation{District Clinic}\\
+\hline
+\end{tabular}
+\end{footnotesize}
+
+
 A key part of OpenEyes, correspondence in the form of e-mails, electronic documents and paper letters needs to be generated containing data extracted from a patient's medical record.
 
 The following user stories describe the correspondence functionality required:
 
 > As a user I want to create suitable clinical correspondence efficiently in order to communicate effectively with the patient, colleagues, referrers and third parties	 
 
-\figPageWidth{HLUC:Correspondence}{High Level Use Case -- Correspondence}{clinical_workflow_correspondence.pdf}
+\figPageWidth{HLUC:Correspondence}{High Level Use Case -- Correspondence}{ADD_HLUC_Correspondence.pdf}
 
 > As a user I want to discuss patient's records with colleagues so that I can obtain second opinions or advice to improve the care they receive.
 
@@ -402,45 +438,85 @@ A virtual clinic can be created by spatially distributing the examination and di
 
 > As a user I want to use Virtual Clinic functionality to efficiently review patients referred to me electronically for a second opinion from colleagues in other specialities and from tech-led clinics	 	 
 
-###Use in a hospital setting
-
-\todo{todo}
-
-####Booking and Resource Planning
+###Booking and Resource Planning
 
 Many aspects of treatment require the management of resources such as clinicians, machines and locations. The following user stories encapsulate this:
 
 > As a user I want to plan, book, complete, consent and record surgical procedures on in-patients so that the in-patient surgical pathway can be captured from end-to-end	 	 
 
-####Day Cases
+###Day Cases
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{2}
+\begin{tabular}{|ll|}
+\hline
+UML Swimlane & \Figref{HLUC:DayCases} \\
+Actors & \pillActor{Patient} \pillActor{Clinician} \pillActor{Clerk} \pillActorSystem{OpenEyes} \pillActorSystem{PAS} \\
+Locations & \pillLocation{Secondary Care Clinic} \pillLocation{Acute Care Hospital} \pillLocation{MEH Theatre 9}\\
+\hline
+\end{tabular}
+\end{footnotesize}
 
 Many ophthalmology patients are treated and discharged on the same day -- these are considered day cases and are described by the following user story:
 
 > As a user I want to distinguish the in-patient surgical pathway and out-patient-based surgical procedures so that the end-to-end patient pathways may be recorded	 	 
 
-\figPageWidth{HLUC:DayCases}{High Level Use Case -- Day Cases}{clinical_workflow_day_cases.pdf}
+\figPageWidth{HLUC:DayCases}{High Level Use Case -- Day Cases}{ADD_HLUC_Day_Cases.pdf}
 
-####Out-Patients
+###Out-patients
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{2}
+\begin{tabular}{|ll|}
+\hline
+UML Swimlane & \Figref{HLUC:Outpatients} \\
+Actors & \pillActor{Patient} \pillActor{Clinician} \pillActor{Clerk} \pillActor{Reception Clerk} \pillActorSystem{OpenEyes} \pillActorSystem{PAS} \pillActorSystem{Billing System}\\
+Locations & \pillLocation{Secondary Care Clinic} \pillLocation{Acute Care Hospital} \\
+\hline
+\end{tabular}
+\end{footnotesize}
 
 Long term conditions are often managed by treatments in out-patient clinics by procedures such as injecting drugs such as Lucentis into a patient's eye to manage Aged Macular Degeneration. The following user stories describe out-patient procedures of this kind:
 
 > As a user in the out-patient clinic I want to record any out-patient clinic procedures that have been carried out on a patient so that data may be used to bill commissioners for these procedures	 	 
 
-\figPageWidth{HLUC:Outpatients}{High Level Use Case -- Outpatients}{clinical_workflow_outpatients_current.pdf}
+\figPageWidth{HLUC:Outpatients}{High Level Use Case -- Out-patients}{ADD_HLUC_Out-patient.pdf}
 
-####A&E
+###A&E
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{2}
+\begin{tabular}{|ll|}
+\hline
+UML Swimlane & \Figref{HLUC:AnE} \\
+Actors & \pillActor{Patient} \pillActor{Clinician} \pillActor{Nurse} \pillActorSystem{OpenEyes} \pillActorSystem{PAS}\\
+Locations & \pillLocation{Secondary Care Clinic} \pillLocation{Acute Care Hospital} \\
+\hline
+\end{tabular}
+\end{footnotesize}
 
 Although not common, some patients enter secondary and acute eye care through the Accident and Emergency department. They need to be assessed by a triage nurse and A&E doctor. The following user story describes the process:
 
 > As a user in A&E I want to triage, plan, review, prioritise all patients and record examination, treatment and outcome data so that the A&E pathway is recorded electronically end-to-end	 
 
-\figPageWidth{HLUC:AnE}{High Level Use Case -- Accident and Emergency}{clinical_workflow_a_and_e.pdf}
+\figPageWidth{HLUC:AnE}{High Level Use Case -- Accident and Emergency}{ADD_HLUC_Accident_and_Emergency.pdf}
 
-####Orders
+###Orders
 
 Throughout a patient's journey, orders will be placed by clinicians as part of the plan to examine or treat the patient. These include medication orders, as well as medication prescribing, dispensing and administration. The user stories below describe this:
 
 > As a user I want to record prescribing, dispensing and administration of drugs so that the patient prescription journey may be recorded and audited	 
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{2}
+\begin{tabular}{|ll|}
+\hline
+UML Swimlane & \Figref{HLUC:Rx} \\
+Actors & \pillActor{Clinician} \pillActor{Prescriber} \pillActor{System Administrator} \pillActorSystem{OpenEyes} \pillActorSystem{Pharmacy System} \\
+Locations & \pillLocation{Primary Care Clinic} \pillLocation{Secondary Care Clinic} \pillLocation{Community Clinic} \pillLocation{Acute Care Hospital}\\
+\hline
+\end{tabular}
+\end{footnotesize}
 
 > As a clinician, I want to order diagnostics, imaging and treatment to be performed on a patient so that I can best treat a patient's condition
 
@@ -448,15 +524,16 @@ Throughout a patient's journey, orders will be placed by clinicians as part of t
 
 > As a clinician, I want to see orders left by my colleagues relating to a patient in my care so that I can deliver the planned treatment to a patient
 
+\figPageWidth{HLUC:Rx}{High Level Use Case -- Prescribing}{ADD_HLUC_Prescriptions.pdf}
 
-####Administrative Activities
+###Administrative Activities
 
 Patients are managed through their stay in a hospital from, through the following:
 
 * Check-in
 * Examination
 * Diagnosis
-* Treament
+* Treatment
 * Follow-up
 * Discharge
 
@@ -466,7 +543,7 @@ The following user stories describe administrative activities:
 
 > As a clerk, I want to discharge a patient, so that there is record they have left the organisation's care
 
-> As a clerk, I want to transfer a patient, so that they can receieve treatment from the correct unit of my organisation
+> As a clerk, I want to transfer a patient, so that they can receive treatment from the correct unit of my organisation
 
 > As a clerk, I want to record a 'did not attend', so that a patient can be encouraged to attend appointments especially if their condition requires that they are regularly monitored and reviewed
 
@@ -484,13 +561,13 @@ All development will use *scrum* methodologies which have been proven in industr
 
 Scrum or *agile development* is often misused:
 
-* the methodology *does not mean* that work is done faster or more losely without following defined and rigorous process
+* the methodology *does not mean* that work is done faster or more loosely without following defined and rigorous process
 * *not all changes* will be accommodated, priorities can only be adjusted
 * *high engagement is required* from both the supplier and the custom -- lack of engagement will result in failure
 
 ###Scrum
 
-The scrum methodlogy described in this section will be followed.
+The scrum methodology described in this section will be followed.
 
 The general flow of scrum is as follows:
 
@@ -505,9 +582,9 @@ The general flow of scrum is as follows:
 
 Scrum has the following roles:
 
-* **Product Owner** -- defines the overall scope and priorities for the project. The Product Owner can delegate to other memebers of the scrum team to assist where necessary. The primary responsibilities are to write epics and user stories describing the product, control the priority of the backlog and periodically refine the backlog.
+* **Product Owner** -- defines the overall scope and priorities for the project. The Product Owner can delegate to other members of the scrum team to assist where necessary. The primary responsibilities are to write epics and user stories describing the product, control the priority of the backlog and periodically refine the backlog.
 
-* **Scrum Master** -- motivates and manages the development team on a day-to-day basis. The Scrum master runs daily standups and manages the status of user stories and tasks. The Scrum master also runs sprint planning, as well as the sprint review and showcase meetings.
+* **Scrum Master** -- motivates and manages the development team on a day-to-day basis. The Scrum master runs daily stand-ups and manages the status of user stories and tasks. The Scrum master also runs sprint planning, as well as the sprint review and showcase meetings.
 
 * **Development Team** -- the development team do the work required to complete the sprint backlog for each sprint. They will be made up of a combination of software developers, testers and user experience specialists.
 
@@ -519,7 +596,7 @@ The Product Owner writes stories that describe the functioning of the product in
 
 > As a *ROLE or ROLES*,
 
-> I want to *DESCRIPTION OF BEHAVIOUR*.
+> I want to *DESCRIPTION OF BEHAVIOUR*,
 
 > So that *DESCRIPTION OF ADDED VALUE*
     
@@ -545,7 +622,7 @@ The backlog must be refined by the following activities:
 * Complexity assessment with story points, breaking complex user stories into epics and smaller user stories
 * Priority assessment, ordering the backlog in order of business priority
 
-This backlog refinement process must occur in the middle of each sprint and provides a mechanism for long term plannig.
+This backlog refinement process must occur in the middle of each sprint and provides a mechanism for long term planning.
 
 ####Long Term Backlog Planning
 
@@ -571,7 +648,7 @@ Sprints will consist of the following activities:
 
 ###Code Review
 
-All code developed needs to be reviewed by at least one other developer to ensure that it is fit-for-purpose and conforms with the project's coding standards. It is unwise to let any developer *mark their own homework*. Ensuring that more than one person has knowledge of the code base reduces overall risk as the impact of losing developers doesn't result in a knowledge vaccuum.
+All code developed needs to be reviewed by at least one other developer to ensure that it is fit-for-purpose and conforms with the project's coding standards. It is unwise to let any developer *mark their own homework*. Ensuring that more than one person has knowledge of the code base reduces overall risk as the impact of losing developers doesn't result in a knowledge vacuum.
 
 Code review also limits that rate at which code changes are incorporated into the code base. Changes should not be merged into the main development code branch without code review. Following this will prevent quick fixes and adhoc code changes from being included into the code base either by accident or by stealth.
 
@@ -581,15 +658,15 @@ Any issues found during the code review must be logged as issue tickets for reso
 
 The following testing must be performed:
 
-* **Development Testing** -- unit tests and manual tests run by developers during development, other than the existance of unit tests, there is no way to prove this testing has been thoroughly completed
+* **Development Testing** -- unit tests and manual tests run by developers during development, other than the existence of unit tests, there is no way to prove this testing has been thoroughly completed
 
 * **Automated Testing** -- automatic testing run every time new code is pushed to source code control or periodically on a batch build job
     * **Behavioural Testing** -- scenario based testing that can operate on various tiers of the solution normally executed by the continuous integration server to verify that the intended behaviour is as has been implemented
     * **Integration Testing** -- automated tests that run on several parts of the stack (on individual VMs or partitions) to simulate the interaction between systems and ensure that integration between then behaves as expected and is performant
 
-* **Load Testing** -- auomated tests that simulate the load of many users to understand how the solution performs under large loads and where points of failure are
+* **Load Testing** -- automated tests that simulate the load of many users to understand how the solution performs under large loads and where points of failure are
 
-* **Security Testing** -- a combination of automated script tests (static analysis on the CI server) and manual tests where remote users attempt to elevate their priviledges to gain access to system they should normally not have -- automated testing should be run regularly and manual tests will be periodic for large releases
+* **Security Testing** -- a combination of automated script tests (static analysis on the CI server) and manual tests where remote users attempt to elevate their privileges to gain access to system they should normally not have -- automated testing should be run regularly and manual tests will be periodic for large releases
 
 * **User Acceptance Testing** -- finally test to determine if the acceptance criteria of the solution have been met will be performed by a team lead by the Product Owner
 
@@ -623,7 +700,7 @@ A **minor version** is considered to be:
 
 The following *must be avoided* with version numbering:
 
-* Releasing any component twice with the same version number is unsafe and creates un-reproducable product
+* Releasing any component twice with the same version number is unsafe and creates un-reproducible product
 * Incrementing major version numbers in an attempt to show progress -- major version numbers are meant to indicate significant changes
 * Using a minor version number change to hide significant changes, major versions numbers are there to be used and should be when appropriate
 
@@ -639,19 +716,25 @@ Code must be promoted through the following levels before it is production ready
 
 * **Release branch** -- a formal release of the code that has been quality assured and is ready for production use
 
-* **Patch or hotfix branches** -- emergency patches to the master branch that must be assured for quality before being merged into both the master and development branches -- *these must be used infrequently*
+* **Patch or hot-fix branches** -- emergency patches to the master branch that must be assured for quality before being merged into both the master and development branches -- *these must be used infrequently*
 
-* **Support branch** -- a branch from a release branch which is used as a basis for creating a patch or hotfix
+* **Support branch** -- a branch from a release branch which is used as a basis for creating a patch or hot-fix
 
 Tools for managing gitflow must be used to ensure that conventions are followed, such as:
 
 * The master branch is always called **master** and the development branch is always called **develop**
 
-* All tag and branch names must be lowercase and use dashses (-) as a space separator
+* All tag and branch names must be lowercase and use dashes (-) as a space separator
 
 * Branches must be named as **prefix/name** where the prefix is one of:
     * feature
     * release
     * support
     * hotfix
+
+###Community Working Groups
+
+Clinician involvement in OpenEyes is an essential part of what makes OpenEyes unique. The OpenEyes Foundation plays a central role in intermediating between the clinical working groups and the OpenEyes development team. The flow of ideas and requirements from the clinical working groups is shown in \figref{BA:WGApproach} -- also shown is the balance of internal Moorfields requirements, external customer requirements and clinician input.
+
+\figPageWidth{BA:WGApproach}{Business Architecture -- Clinical working groups}{ADD_Baseline_Approach.pdf}
 

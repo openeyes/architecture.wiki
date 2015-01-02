@@ -42,7 +42,7 @@ The system should also be 'intelligent' and efficient in the sense that it shoul
 \tabularnewline
 \hline
 
-Simplicitiy
+Simplicity
 &
 Easy to understand, easy to use, and easy to maintain
 &
@@ -70,7 +70,7 @@ Standards
 &
 Use of agreed and open standards wherever possible
 &
-Changes in healthcare delivery will require the ability to access records in multiple locations, so location independency, and the use of agreed standards for software and protocols will help to make OpenEyes as future proof as possible. 
+Changes in healthcare delivery will require the ability to access records in multiple locations, so location independency, and the use of agreed standards for software and protocols will help to make OpenEyes as future proof as possible. 
 \tabularnewline
 \hline
 
@@ -126,19 +126,7 @@ Orbis International              & International organisation that trains clinic
 
 The goals of this architecture are listed below. Each goal has a defined measure which can be used to quantitatively measure the success of this architecture.
 
-* Business
-    * Deliver improved patient care
-    * Deliver efficient and good value-for-money patient care
-    * Improve the efficiency of organisations using OpenEyes
-* Application
-    * TODO
-* Data
-    * TODO
-* Technology
-    * Scalable and performant
-    * Resilient to failure and recoverable from disasters
-    * Deployable in different configurations from development environments, to single box deployment to multiple box failover deployments
-    * Deployable on cheap hardware for offline use in developing nations
+### Business Goals
 
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
@@ -148,53 +136,80 @@ The goals of this architecture are listed below. Each goal has a defined measure
 \textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
 \hline
 \endhead
-Maintain velocity and improve quality & Develop new clinical
-functionality in OpenEyes with high quality. & Changes in code??
 
-Bugs reported??\tabularnewline
+Deliver improved patient care & Patient care is central to OpenEyes as it facilitates best practice and complete record keeping. & Outcomes, patient feedback \\
 \hline
 
-Configurability and flexibility & New clinical functionality could
-require few code changes and mostly configuration changes.
-
-Meet different customer group needs. & New features don't result in
-large code changes - measure number of changes in code caused by a new
-feature
-
-Number of forks? Feature branches? Customer satisfaction? Ease of
-deployment?\tabularnewline
+Deliver efficient and good value-for-money patient care & The cost of delivery of OpenEyes is additional cost to the treating organisation. & Cost of using OpenEyes per treatment \\
 \hline
 
-Add value & The new architecture should immediately add value by making
-OpenEyes more mature, adaptable and stable.
-
-OpenEyes must be in a better place, not a worse place after transitions.
-& Maturity index, composite of:
-
-Changes to code
-
-Test coverage
-
-Business value
-
-Story points
-
-or:
-
-Capability Maturity Model \footnote{\href{http://en.wikipedia.org/wiki/Capability_Maturity_Model}{\emph{http://en.wikipedia.org/wiki/Capability\_Maturity\_Model}}}\tabularnewline
+Improve the efficiency of organisations using OpenEyes & OpenEyes improves efficiency by reducing the time to record patient record information. & Clinic volumes (relative to gold standard when paper records were used) \\
 
 \hline
-Managing risk & Managing risk across the programme of migrations will
-help ensure success and warn stakeholders early if action or remedial
-steps are necessary. & Risk rating for all activity streams, projects
-and programmes.
+\end{longtable}
+\end{footnotesize}
 
-Composite risk scores for the enterprise.\tabularnewline
+### Application Goals
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+Comprehensive functionality & OpenEyes must be able to support comprehensive functionality for ophthalmology. & Implemented functionality metric (0 = basic text notes, 1 = basic text record for coded diagnoses or procedure, 2 = rich element types including EyeDraw where appropriate) \\
+\hline
+
+Completed modules & OpenEyes provides sub-specialty support through modules. & Number of modules implemented \\
+\hline
+
+Module coverage & The richness of elements in modules can vary. & User experience metric out of ten - zero being poor experience, ten being a rich and fully feature experience. \\
 \hline
 \end{longtable}
 \end{footnotesize}
 
 
+### Data Goals
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+Comprehensive dataset & OpenEyes collects information from events into datasets which can be used for reporting. These must be comprehensive. & Dataset richness (0 = poor, 10 = fully featured) \\
+\hline
+
+Standards compliance & OpenEyes will use existing healthcare standards. & Number of coded, standards-based datasets captured. \\
+\hline
+\end{longtable}
+\end{footnotesize}
+
+
+### Technology Goals
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+Scalable and performant & OpenEyes must scale and be performant at large user loads. & Load test metrics such as users per second or requests per second or seconds per request. \\
+\hline
+
+Resilient to failure and recoverable from disasters & OpenEyes must be resilient to failure. & Number of serious data failures and unrecoverable data events. \\
+\hline
+\end{longtable}
+\end{footnotesize}
 
 ##Constraints
 
@@ -242,7 +257,7 @@ This section contains a list of high level use cases for this architecture:
 
 ###Use as an electronic medical record in a hospital
 
-The following high level user story decribes the use of OpenEyes in a general secondary care or acute setting:
+The following high level user story describes the use of OpenEyes in a general secondary care or acute setting:
 
 > As a clinician assessing a patient for treatment I want to enter data fields and receive decision support where possible so that I can follow the organisation's treatment protocols to deliver high quality care to the patient
 

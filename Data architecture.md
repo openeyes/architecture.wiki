@@ -13,7 +13,22 @@ clinical examination, pre-assessment, operation, post-operative visit and letter
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the data architecture:
 
-* TODO
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+Comprehensive dataset & OpenEyes collects information from events into datasets which can be used for reporting. These must be comprehensive. & Dataset richness (0 = poor, 10 = fully featured) \\
+\hline
+
+Standards compliance & OpenEyes will use existing healthcare standards. & Number of coded, standards-based datasets captured. \\
+\hline
+\end{longtable}
+\end{footnotesize}
 
 ##Data Structure
 
@@ -200,6 +215,42 @@ The following diagram (\figref{DA:EyeDraw}) shows the components of EyeDraw whil
 
 The user can select a doodle by clicking on it with the mouse. Selected doodles can be manipulated in various ways according to their properties. They can also be deleted, moved to the front or to the back, or be locked by clicking one of the icons in the *Doodle control toolbar*. New doodles can be added to the diagram using the *New doodle toolbar*. In display mode, the editing components are removed, and only the doodles are displayed. 
 
+##Data Entities
+
+\Figref{DA:Entities} shows the basic entities in OpenEyes:
+
+* Patient, demographics, allergies, medications, history
+* GP, GP Practice
+* Contacts
+* Event types, element types
+* Episodes, events, elements
+* Static data
+* Patient tickets (virtual clinic)
+* Specialties, firms
+* Roles
+
+\figPageWidth{DA:Entities}{Data Architecture -- Entities}{ADD_Baseline_Entity_Diagram.pdf}
+
+##Contacts
+
+There are many places in OpenEyes where contact information needs to be stored, such as:
+
+* Names, titles, qualifications
+* Addresses: home, work, etc...
+* Telephone numbers
+
+OpenEyes has a complex data structure to store contact information for, shown in \figref{DA:Contacts}:
+
+* Patients
+* GPs
+* Users
+* Surgeons
+* Next-of-kin
+* Related persons
+
+\figPageWidth{DA:Contacts}{Data Architecture -- Contacts}{ADD_Baseline_Contactopus.pdf}
+
+This data model is overly complex and could do with rationalisation and simplification.
 
 
 

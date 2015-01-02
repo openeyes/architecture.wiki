@@ -220,6 +220,27 @@
 }
 
 %----------------------------------------------------------------
+% Use cases
+%----------------------------------------------------------------
+
+\newcommand{\pillActor}[1]
+{
+	\pill{black!50}{\textbf{#1}}
+}
+
+\newcommand{\pillActorSystem}[1]
+{
+	\pill{black!75}{\textbf{#1}}
+}
+
+\newcommand{\pillLocation}[1]
+{
+	\pill{\myTitleColor}{\textbf{#1}}
+}
+
+
+
+%----------------------------------------------------------------
 % References
 %----------------------------------------------------------------
 \renewcommand{\bibname}{References}
@@ -231,30 +252,30 @@
 \newcommand{\figPageWidth}[3]
 {
     \begin{figure}[!h]
-        \label{fig:#1}
         \centering
         \includegraphics[width=\textwidth]{#3}
         \caption{#2}
+        \label{fig:#1}
     \end{figure}
 }
 
 \newcommand{\figTopPageWidth}[3]
 {
     \begin{figure}[!h]
-        \label{fig:#1}
         \centering
         \includegraphics[width=\textwidth]{#3}
         \caption{#2}
+        \label{fig:#1}
     \end{figure}
 }
 
 \newcommand{\figWholePageSideways}[3]
 {
     \begin{sidewaysfigure}[ht]
-        \label{fig:#1}
         \centering
         \includegraphics[width=\textwidth]{#3}
         \caption{#2}
+        \label{fig:#1}
     \end{sidewaysfigure}
 }
 
@@ -307,8 +328,8 @@
 \title{\mytitle}
 \newcommand{\subtitle}{OpenEyes v1.7}
 \author{}
-\date{28 Nov 2014}
-\newcommand{\docNo}{OEF-ADD-00002}
+\date{2 Jan 2015}
+\newcommand{\docNo}{OEF-ADD-BL-00001}
 \newcommand{\docObjectId}{1}
 \newcommand{\docVersionId}{1}
 \newcommand{\docRevision}{1}

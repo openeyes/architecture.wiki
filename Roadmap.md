@@ -5,7 +5,7 @@ This section defines the planned roadmap for the delivery of this architecture. 
 ##e-Patient Functionality Replacement
 
 The migration of booking data from ePatient and PAS is a critical component of the transition of the operation 
-booking function o OpenEyes. Previous data migrations have shown the consequences of errors in this 
+booking function to OpenEyes. Previous data migrations have shown the consequences of errors in this 
 process. For example process failures in the transfer of data from the St George’s PAS system in 2003 resulted 
 in chaotic outpatient bookings, for a period of 12 months following the transfer. In order to avoid errors arising 
 from simultaneous use of two systems, it has been decided to carry out a single migration with users switching 
@@ -13,16 +13,16 @@ from ePatient to OpenEyes on a set date. Therefore there is only one chance to g
 
 Migrate the following information from ePatient:
 
-* firms
-* specialties
-* services
-* users
-* sequences
-* threatre
-* site
-* ward
-* procedure
-* letters
+* Firms
+* Specialties
+* Services
+* Users
+* Sequences
+* Theatre
+* Site
+* Ward
+* Procedure
+* Letters
 
 ##Core Modules
 
@@ -36,7 +36,7 @@ The following modules form the core of OpenEyes:
 * Post-operative Assessment 
 * Operation Note
 * Prescribing (Medication Administration)
-* Anesthesia Record
+* Anaesthesia Record
 * Post-operative Patient Instructions
 * Nursing Notes 
 * Surgical Case Review

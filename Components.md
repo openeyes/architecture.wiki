@@ -127,7 +127,7 @@ Web Framework Framework        & Yii                    & Good  & Simple web fra
 EyeDraw Clinical Drawing Framework & EyeDraw & Very good & Designed for OpenEyes and distributed as part of it. & HTML5 Canvas requires a modern web browser. \\
 \hline
 
-REST API                  & HL7 FHIR REST API     & Very good & Standards-based health interopability via an HTTP REST API. & Current in DSTU (draft standard for trial usage), however destined to replace HL7v2 and HL7v3 in the medium to long term. \\
+REST API                  & HL7 FHIR REST API     & Very good & Standards-based health interoperability via an HTTP REST API. & Current in DSTU (draft standard for trial usage), however destined to replace HL7v2 and HL7v3 in the medium to long term. \\
 \hline
 
 PDF Library                    & wkhtmltopdf           & Good & Renders HTML as PDF using the QT Webkit rendering engine. & Command line tools. \\
@@ -175,9 +175,9 @@ Integration Framework &              OpenEyes Interoperability Toolkit (OINK)   
 
 It needs to be quick and easy to develop on this platform, so:
 
-* Container required to run components must be lightweight and quick to restart
+* Web server required to run components must be lightweight and quick to restart
 * Changes should reflect quickly
-* Changes should rarely require the container to be restarted
+* Changes should rarely require the web server to be restarted
 
 These requirements can be fulfilled by:
 
@@ -247,7 +247,7 @@ The following components are recommended for production deployment:
 \multicolumn{5}{ |l| }{ \textbf{Application Components}} \\
 
 
-Language           & PHP                   & BSD-s             & Yes      & Version 5\\
+Language           & PHP                   & BSD-like             & Yes      & Version 5\\
 \hline
 
 Web Framework      & Yii                   & BSD               & No      & Version 1\\

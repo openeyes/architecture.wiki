@@ -6,10 +6,22 @@ This section defines the technology aspects of the architecture. It includes des
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the technology architecture:
 
-* Scalable and performant
-* Resilient to failure and recoverable from disasters
-* Deployable in different configurations from development environments, to single box deployment to multiple box failover deployments
-* Deployable on cheap hardware for offline use in developing nations
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+Scalable and performant & OpenEyes must scale and be performant at large user loads. & Load test metrics such as users per second or requests per second or seconds per request. \\
+\hline
+
+Resilient to failure and recoverable from disasters & OpenEyes must be resilient to failure. & Number of serious data failures and unrecoverable data events. \\
+\hline
+\end{longtable}
+\end{footnotesize}
 
 ##End User Hardware
 
@@ -129,3 +141,9 @@ Live replication and automatic failover form the basis of disaster recovery. Dai
 Each node (or single instance) can be backed up using standard file backup methods. If the stack is virtualised, it is possible to snapshot the entire instance on a periodic basis and before/after upgrades, patches and hot fixes.
 
 Partial failover will largely depend on the deployment scenario. In a cheap hardware or single instance configuration there is no instant failover and manual recovery or failover will need to be performed. In a SaaS configuration, failover can be automatic with data loss limited to any data that was not committed during a failed end-user POST operation.
+
+##Production Deployment at Moorfields Eye Hospital
+
+The diagram (\figref{TA:MEH}) shows how OpenEyes has been deployed at Moorfields Eye Hospital for production use.
+
+\figWholePageSideways{TA:MEH}{Technology Architecture -- Production deployment at Moorfields Eye Hospital}{ADD_Baseline_Deployment.pdf}

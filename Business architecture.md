@@ -124,8 +124,6 @@ Barcode scanner                          & Use of scanning barcodes including 2D
 Letter printing system                   & An automated system for printing letters and placing them in envelopes for mailing. Often provided as a service.\\
 \hline
 
-Wrist band printer                       & Prints patient identification wrist bands on admission into a hospital \\
-\hline
 \end{longtable}
 \end{footnotesize}
 
@@ -261,25 +259,13 @@ Patient                  & Can only view their data                             
 Prescriber               & Cannot dispense                                                    & Can view patient information and can only create prescriptions, but cannot dispense or record administrations of medication. Can view patient health record information, but only for patients with prescriptions. \\
 \hline
 
-Dispenser                & Cannot prescribe                                                   & Can dispense prescribed medication and view associated patient medical data. Cannot edit any data other than to record that medication has been dispensed. \\
-\hline
-
 Clinician                & Full clinical access, no config access                             & Can view all patient data. Does not have prescriber rights by default and can never dispense. Does not have surgical access by default. \\
 \hline
 
-Surgeon                  & Full clinical access with approvals, no config access              & A clinician who can perform surgery and record details of procedures performed. \\
+Surgeon                  & Full clinical access, no config access                             & A clinician who can perform surgery and record details of procedures performed. \\
 \hline
 
-Trainee Doctor           & Full clinical access, no approvals or config access                & Has less rights than a surgeon, but more than a clinician. \\
-\hline
-
-Nurse                    & Limited clinical access, no approvals or config access             & Has recorder rights. \\
-\hline
-
-Reporting                & Access to reporting, statutory reporting, access to clinical data  & Has read-only access to all patient data, except VIP data.\\
-\hline
-
-VIP                      & Allows access to records marked as VIPs                            & Necessary to limit general access to records of members of government or heads of state, without having to obfuscate their identity. \\
+Nurse                    & Limited clinical access, no config access                          & Has recorder rights. \\
 \hline
 
 Reception Clerk          & Limited to work list views, no clinical access                     & Can only see work lists and basic demographics, does not have access to clinical data. \\
@@ -291,22 +277,7 @@ Administrative Clerk     & Limited to work list views, no clinical access       
 Correspondence Writer    & Read-only clinical access                                          & Has read-only access to all patient data to create correspondence that includes condition information. \\
 \hline
 
-Correspondence Approver  & Read-only clinical access, can approve correspondence              & Has read-only access to all patient data and can approve pending correspondence for external distribution. \\
-\hline
-
-Correspondence Admin     & Read-only clinical access, full correspondence control             & Has full access to correspondence, but only read-only access to all patient data. \\
-\hline
-
-Clinical Power User      & Limited configuration control                                      & Can configure limited potions of the system to modify it for local working practice, such as defining local workflows. \\
-\hline
-
-Support User             & No clinical data access                                            & Has system access, but no access to clinical data. \\
-\hline
-
 Clinical Support User    & Has clinical data access                                           & Has access to clinical data to provide support, such as a data fixes. \\
-\hline
-
-Local Sys Admin          & No clinical data access                                            & Local system administrator who has access to configuration and user information, but no clinical data access. \\
 \hline
 
 Sys Admin                & Full system access including access to clinical data               & Can access everything in the system, including clinical data. \\ 
@@ -505,9 +476,3 @@ This section contains a list of the high level use cases from the viewpoint of a
 This section contains a list of the high level use cases from the viewpoint of an organisation supporting OpenEyes.
 
 \todo{Support Use Cases}
-
-##Service Offering Use Cases
-
-This section contains a list of the high level use cases from the viewpoint of an organisation OpenEyes as a SaaS offering with associated consulting services for business process optimisation and description.
-
-\todo{Service Offering Use Cases}

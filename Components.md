@@ -49,55 +49,19 @@ Training team                           & The training team will work with users
 \hline
 \endhead
 
-Front-end Presenter Framework                           & A framework that render data to the user and marshals user interaction with the backend components using templated views. It is used to create the front-end application. \\
-\hline
-
-Clinical Drawing Framework                           & A library that provides components for the clinician to draw diagrams like they would on paper medical records. \\
+EyeDraw Clinical Drawing Framework                           & A library that provides components for the clinician to draw diagrams like they would on paper medical records. \\
 \hline
 
 Web Framework                           & A framework for handling web requests and delegates authentication. The structure of the web application is defined using this framework. \\
 \hline
 
-HTTP API                           & The HTTP API is created with the web framework and is the only method that front-end applications have to communicate with backend components. The API must be self-describing and provide user readable documentation. A code generation should also be used with it to create an API client and a variety of languages. \\
-\hline
-
-HTTP API Documentation                           & The documentation from the HTTP API must be automatically generated and should not be hand-written. It must also contain definitions of the data passed to generic methods, for example, strongly typed definitions of document content. \\
-\hline
-
-Data Scheme Definitions                           & The structure of documents stored in the system must be defined in a schema that can be used to validate the content of a document. Only correctly structured documents that comply with the schema will be stored. Business rules will then be applied after schema validation by the service layer to further profile the data in the document by placing additional constraints on its underlying structure. \\
-\hline
-
-Application Container                           & The application server that runs components such as the HTTP API. Components must be dynamically loaded and unloaded at runtime by the container. The container must also provide hooks for monitoring and logging. \\
+Web Server                           & The web server that runs the web application. \\
 \hline
 
 Integration Container                           & The application server that runs integration components such as a DICOM server. Components must be dynamically loaded and unloaded at runtime by the container. The container must also provide hooks for monitoring and logging. \\
 \hline
 
-Enterprise Integration Framework                           & This framework provides pre-canned implementations of common Enterprise Integration Patterns. They can be used out-of-the-box and assembled together to perform integration tasks. \\
-\hline
-
-HL7v2 Integration Library                           & This library provides classes to parse and create HL7v2 data. It also validates HL7v2 messages for correctness and provides a TCP socket to receive inbound messages as well as a client to connect to a remote HL7v2 server to send a message. \\
-\hline
-
-DICOM Framework                           & The DICOM library provides classes to parse and create DICOM data. It also contains a dictionary of standard tags and common proprietary private tags. DICOM SCP functionality is also provided to receive inbound DICOM data and DICOM SCU provides classes to query for remote DICOM data. \\
-\hline
-
-HL7 FHIR Library                           & The FHIR library will provide classes to parse and create FHIR resources. These can be used to create a FHIR server. \\
-\hline
-
-Messaging Framework                           & The messaging framework allows messages to be exchanged between queues on a message broker. These can be used for communication between distributed components or other systems supporting the messaging framework. It also allows the solution to communicate with other enterprise systems via an Enterprise Service Bus. \\
-\hline
-
-XML Library                           & Used for parsing and creating XML data, useful in HL7v2, HL7v3, FHIR and SOAP messages \\
-\hline
-
-JSON Library                           & Used for parsing and creating JSON data, common in FHIR and REST APIs. \\
-\hline
-
-Security Framework                           & This framework handles authentication and authorisation. It also provides a client for a LDAP directory for authentication, queries and management. The framework should also have hooks to create audit logging handlers. \\
-\hline
-
-Logging Framework                           & This framework provides logging to a variety of sources, including files, syslogd, SNMP and SQL databases. \\
+HL7 FHIR API                           & The HL7 FHIR API that will act as the main integration point with OpenEyes. \\
 \hline
 
 PDF Library                           & Used for rendering print views to PDF. \\
@@ -126,10 +90,7 @@ Object Relational Mapper Framework                           &  Marshals between
 Load Balancer                           &  Distributes the request load between nodes in a cluster for parallel processing. Detects failure and gracefully shifts the load between nodes to maximise throughput. \\
 \hline
 
-Web Server                           & Serves static web data and reverse proxies application components such as the HTTP API. \\
-\hline
-
-Application Server                           & Loads application components into the JVM and executes them.\\
+Web Server                           & Serves the application to the user executing business logic to handle calls to web application actions. \\
 \hline
 
 Document Repository                           & Stores document data and provides a query mechanism for retrieving it. Fields deep in the tree of the document should be indexable. \\

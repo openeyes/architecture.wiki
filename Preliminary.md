@@ -131,6 +131,8 @@ Orbis International              & International organisation that trains clinic
 
 The goals of this architecture are listed below. Each goal has a defined measure which can be used to quantitatively measure the success of this architecture.
 
+\todo{Make goals SMART}
+
 * Business
     * Deliver improved patient care
     * Deliver efficient and good value-for-money patient care
@@ -253,20 +255,31 @@ In the healthcare domain, we are lucky to have many international efforts to pro
 This architecture will draw on the following standards, using definitions of data, interactions, actors and components, where they add the most value:
 
 * **Integrating the Healthcare Enterprise** -- the IHE is a not-for-profit organisation that creates interoperability standards and technical guidelines which healthcare vendors can implement to allow their products to interoperate. The following are of high relevance to this architecture:
+
     * **IHE Technical Frameworks** -- The IHE defines frameworks for the following areas of healthcare: Anatomic Pathology; Cardiology; Dental; Endoscopy; Eye Care; IT Infrastructure; Laboratory; Patient Care Coordination; Patient Care Device; Pharmacy; Quality, Research and Public Health; Radiation Oncology; Radiology. All of these have relevance to this architecture and leveraging the embodied knowledge and learnings of these frameworks adds significant value to this architecture.
+    
     * **HL7 v2 messaging\cite{HL7v2, HL7v2UK}** -- a healthcare messaging standard published by HL7 for the interchange of data between healthcare systems. It was originally created in 1989 and still forms an important part of all healthcare interactions. This architecture must be able to interoperate with system by expressing its data as HL7 v2 messages and accepting inbound messages in this format as well, preserving the semantics of the data.
+    
     * **HL7 v3 messaging\cite{HL7v3}** -- a healthcare standard published by HL7 in 2005 describing the processes, tools, actors, rules and artefacts required to exchange data between healthcare systems. It provides the object oriented Reference Information Model (RIM) to model healthcare data. Although not as widely adopted as HL7 v2 for messaging, a large amount of clinical data is represented using the RIM, therefore this architecture needs to ensure it can exchange content with other systems expressed using the RIM, preserving semantics.
+    
     * **HL7 FHIR\cite{HL7FHIR}** -- an interoperability standard that is positioned to strike a balance between the ease of use of HL7 v2 and the rich models of HL7 v3 using current methods for providing healthcare interoperability interfaces such as an HTTP-based REST API and a messaging mode. This architecture leverages the next evolution in HL7 messaging as well as providing an HL7 FHIR REST API interface for exchanging data.
+    
     * **Clinical Document Architecture\cite{HL7CDA}** -- a standard which defines the encoding and structure of clinical documents published by HL7 as an ANSI and ISO standard (ISO 27932:2009). The current version, v2, is based on the HL7 Reference Information Model and uses HL7 Version 3 Data Types. HL7 has indicated that CDA v3 will be based on HL7 FHIR. Repositories of templates for Clinical Documents are provided through initivates such as the Model-Driven Health Tools projects. This architecture can leverage the knowledge embodied in this templates and increase its ability to interoperate with other systems that describe clinical documents in this way.
-    * **IHE XDS\cite{XDS}** -- a standards-based specification for managing the sharing of documents between healthcare organisations from general practitioners to hospitals to national infrastructure. It is a complimentary with the concept of a Vendor Neutral Archive, allowing the organisation to own and manage all of their data. This architecture will adopt the same approach where data is liberated and storage repositories are decoupled.
+    
+    * **IHE XDS\cite{IHEXDS}** -- a standards-based specification for managing the sharing of documents between healthcare organisations from general practitioners to hospitals to national infrastructure. It is a complimentary with the concept of a Vendor Neutral Archive, allowing the organisation to own and manage all of their data. This architecture will adopt the same approach where data is liberated and storage repositories are decoupled.
+    
 * **DICOM Standard** -- DICOM is an international standard published by NEMA, a US Federal Organisation, for medical images and associated data as well as methods for querying and transferring data between systems. Almost all medical imaging devices provide a DICOM compliant interface to transfer data to a PACS (often supplied by the equipment manufacturer). This architecture must be interoperable with DICOM imaging devices and their associated imaging archives, as diagnostic imaging plays a critical role in eye care as much as it does in almost every other healthcare specialty.
+
 * **OpenEHR** -- is an international open standard that describes the management, storage, retrieval and structure of health care data. Clinical archetypes have been developed in a collaborative effort by healthcare architects and clinicians. This architecture will leverage many concepts from OpenEHR and borrowing from the clinical knowledge embodied in the public archetype repository.
+
 * **NHS Interoperability Toolkit** -- a set of specifications, frameworks and implementation guides to support interoperability between local systems and across social care communities. ITK accreditation is intended to promote standardisation in the marketplace, improving interoperability between accredited systems. This architecture will make use of specifications, frameworks and implementation guides in ITK.
 
 As the healthcare domain is large and complex, it requires a rich and detailed ontology to describe it accurately and comprehensively. The following sets of terminology exist to describe conditions, procedures, devices and medication:
 
 * **SNOMED CT** -- a list of clinical terms and qualifiers which describe conditions, procedures, devices and medications used in clinical documentation and reporting published by the IHTSDO, an organisation made up of Australia, Cyprus, Denmark, Estonia, Canada, Iceland, Israel, Lithuania, Malta, New Zealand, Poland, Singapore, Slovakia, Slovenia, Spain, Sweden, The Netherlands, the United Kingdom, and the United States of America.
+
 * **ICD10** -- a code set published by the World Health Organisation which describes many diseases and health related problems. It is used by several countries as the standard code set for healthcare in all their national data, such as Australia, Canada, China, Czech republic, France, Germany, Korea, Netherlands, South Africa, Sweden, Thailand, United States of America and Dubai (UAE).
+
 * **READ codes** -- the standard clinical terminology system used in General Practice in the United Kingdom and mandated for use in the NHS since 1999. NHS England has committed to a strategic move to SNOMED CT, however, the majority of systems still use READ codes. There is a cross-mapping between READ codes and SNOMED CT, provided by the HSCIC.
 
 ##Patterns and Industry Best Practice Design
@@ -313,49 +326,89 @@ The following user story describes the use of OpenEyes as an ophthalmology elect
 A patient's medical record is made up of a number of components:
 
 * **Patient General Record**
+
     * **Patient demographics** -- name, gender, date of birth, addresses, next of kin, etc
+    
     * **Patient risks** -- allergies, risks (such as CJD or MRSA), adverse reactions
+    
     * **Family history** -- conditions and relations
+    
     * **Historical and current medication** -- previous and current medications
+    
     * **Procedures** -- previous treatments and surgery
+    
     * **Historical and on-going conditions** -- previous and current medical conditions
+    
     * **Previous diagnoses** -- historical list of diagnoses
+    
     * **Social information** -- marital status, driving status, CVI    
+    
 * **Medications**
+
     * **Prescriptions** -- previous and current prescriptions for medications
+    
     * **Dispenses** -- previously dispensed medications
+    
     * **Administrations** -- previously administered medications
+    
     * **Immunisations** -- previous immunisation record
+    
 * **Treatment Planning**
+
     * **Care Plan** -- a plan for treating a single diagnosed condition or long term condition
+    
     * **Diagnostic Order** -- an order for diagnostic events to be record
+    
     * **Clinical Order** -- a single, recurring or standing orders for treatment
+    
 * **Diagnostics**
+
     * **Imaging Study** -- diagnostic imaging such as OCT or X-rays
+    
     * **Observation** -- a single or series of reading, such as blood pressure or interocular pressure
+    
     * **Specimen** -- the record of one or more specimens being taken for analysis
+    
 * **Documentation**
+
     * **Diagnostic Report** -- such as a diagnostic laboratory report for blood work
+    
     * **Examination Report** -- the record of an examination as part of an encounter
+    
     * **Discharge Summary** -- a summary record of the treatment received by the patient during treatment
+    
     * **Correspondence** -- a letter between a clinician and the patient or another clinician containing extracts of the medical record, for example, a diagnoses or suggested treatment
+    
 * **Administrative**
+
     * **Referral** -- a record of reasons for transferring the care of a patient from one clinician to another
+    
     * **Waiting List Entry** -- a patient may be placed on a waiting list for treatment
+    
     * **Appointment** -- an appointment (past or future) where a patient is examined or treated
+    
     * **Encounter** -- the record of an interaction between a patient and the healthcare enterprise (such a clinicians, clerks, diagnostic machinery, treatment machines and locations to name a few)
+    
     * **Order** -- A generic order for materials or treatment
+    
     * **Supply** -- The supply response to an order
+    
     * **Alert** -- An alert relating to a patient
+    
 * **Billing**
+
     * **Quotations** -- estimates of treatment costs including diagnostics, procedures and medications
+    
     * **Invoices** -- records of treatments charge for
+    
     * **Billing Units of Work** -- messages that are sent to other systems to notify them of work done which is coded and can be billed for, e.g. using LOINC codes
 
 Medical records are comprised of records in three broad categories:
 
 * **Not computable** -- a fixed document such as a scanned PDF or paper record that cannot be processed by a computer
+
 * **Partially computable** -- a semi-structered document that contains some information that can be computed, but also contains unstructered data that cannot be reliably computed
+
 * **Computable** -- a structured document with a defined structure than can be automatically processed by a computer
 
 Most medical records will be made up of a combination of these broad types of documents. OpenEyes strives to replace non-computable documents common in ophthalmology at the moment with computable, structured documents to make up a health record.
@@ -375,7 +428,9 @@ In order to provide patients with the best healthcare possible, their record nee
 In primary care, not all healthcare professionals are provided access to a patient's full medical record, therefore three types of access need to be provided:
 
 * **Write only** -- this enables healthcare professionals the ability to submit information to a patient's record without being able to see any existing records. They will only be able to see what they have submitted as a read-only view.
+
 * **Partial view** -- a limited view, with controlled read, write and update ability based on user configurable roles. This enables limited access to some clinicians.
+
 * **Full view** -- full access to the record, controlled by role, anywhere across the healthcare vertical.
 
 It must be possible to limit access to the patient's record in a complex organisational configuration, examples include national records or per region. Local regulations often limit access to patient's information outside of the organsation managing the patient's care unless the patient consents -- OpenEyes needs to manage access by role as well as controlled access based on the patient's consent. For example, a patient may consent to share their entire record for research purposes.
@@ -398,7 +453,9 @@ Cut-down versions of the stack could also be used by using mobile applications t
 OpenEyes can be used in several ways for professional training:
 
 * **Guidance for junior clinicians** -- inline help can provide help for junior doctors as well as using OpenEyes as a method of discussing cases with peers and senior clinicians on a daily basis or as a second opinion
+
 * **Protocol re-inforcement** -- the use of workflow re-inforces best practice
+
 * **On-site training** -- use of OpenEyes as part of training on-site such as programs operated by Orbis International leaving OpenEyes behind to re-inforce training post-program
 
 The combination of collaboration tools (such as instant messaging) and workflow definitions will be the primary methods of training.
@@ -419,12 +476,19 @@ The following are essential for interoperability:
 The systems that OpenEyes should interoperate with are broadly:
 
 * **Administrative systems** -- master patient indexes, booking systems, theatre management systems, resource planning systems, electronic resource planning systems, finance systems
+
 * **Healthcare systems** -- PAS, primary care systems, community systems
+
 * **Medication systems** -- pharmacy systems, drug database, decision supports, ePrescribing
+
 * **Imaging systems and devices** -- PACS, diagnostic imaging
+
 * **Documentation management** -- electronic content management systems, document mangement systems, electronic discharge
+
 * **Reporting systems** -- business intelligence systems, report generators
+
 * **Information management** -- data warehousing, centralised logging, centralised quality of service management
+
 * **Materials management** -- theatre management, barcode scanning, patient tracking
 
 There are many other systems that can be integrated. The following general integration will be used:

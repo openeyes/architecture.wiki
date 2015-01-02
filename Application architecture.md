@@ -19,20 +19,24 @@ A key feature of the application architecture is that it clearly separates the c
 
 The following section describes how the OpenEyes stack will be structured:
 
-* Application Tier
+* **Application Tier**
     * Angular JS apps which make use of JavaScript libraries such as EyeDraw
     * Mobile and tablet applications - either wrappers around AngularJS apps or native apps
     * Desktop applications - thick clients that use the HTTP API
-* Service Tier
+
+* **Service Tier**
     * The HTTP API is the gateway to all front-end applications
     * A service layer which encapsulates the business logic of OpenEyes
-* Integration Tier
+
+* **Integration Tier**
     * An integration layer which provides endpoints for integration
     * Integration components which provide implementations which allow 3rd party systems to interact with OpenEyes in a defined, controlled and secure manner
-* Data Tier
+
+* **Data Tier**
     * Described in the Data Architecture, this tier represents, validates and stores all data in the system
     * Data integration allows the system to store data in many ways and provide data feeds to other systems
-* Security
+
+* **Security**
     * Security is handled around the boundaries of the application and integration tiers to ensure that only authenticated and authorised users can interact with the system
     * All components inside the security boundary will be assumed to be with a DMZ where the user is identified and has a computable set of roles
     
@@ -64,36 +68,67 @@ All front-end web applications for OpenEyes will be created as AngularJS apps wh
 The OpenEyes EPR front-end application provides users with an easy-to-use and configurable eletronic patient record for ophthalmology that is extensible through a plugin system. It has the following features:
 
 * **Clinicial**
+
     * **Workflow driven** -- user-configurable workflows used to drive the capture of clinical information during all or parts of a patient's care pathway
+
     * **Workflow editor** -- tool which allows authorised users to create, modify and deprecate workflows by building up steps from a canvas of clinical elements
+    
     * **Form editor** -- tool which allows authorised users to create, modify and deprecate custom elements and forms which can be re-used in custom workflows -- data is stored in custom documents with a versioned schema definition
+    
     * **Standard ophthalmic elements** -- a variety of standard ophthalmic elements for general purpose diagnoses and treatment, for example, visual acuity and refraction elements
+    
     * **EyeDraw elements** -- standard ophthalmic elements for drawing diagrams as part of a healthcare record, specialist EyeDraw doodles are available as plugins
+    
 * **Data**
+
     * **Data schemas** -- tool which allows the definition of underlying clinical documents using JSON schema which can be easily mapped to OpenEHR archetypes and HL7 CDA documents and validated
+    
 * **Interoperability**
+
     * **DICOM Query/Retrieve** -- query a remote DICOM SCP for imagery for referencing in imaging elements (images will not be stored in OpenEyes but referenced via WADO or XDS-i where possible)
+    
     * **DICOM Viewer** -- view DICOM images in the browser using the O3 Enterprise open source DICOM viewer
+    
     * **IHE PIX PDQ for Patient Demographics** -- query a remote IHE PDQ source for patients and import them into OpenEyes
+    
 * **Users**
+
     * **Internationalisation** -- multiple language support for core application components using i18n
+    
     * **User profile** -- users can manage their own profile information, including password changes and resets (if configured -- may not be possible with a centrally managed LDAP directory)
+    
     * **Password self-service** -- in a local LDAP instance, password resets can be managed by users
+    
     * **Support tickets** -- support tickets can be raised directly in the application by a proxy interface to a remote ticketing system, initially only JIRA will be supported, but extension to other or custom systems is easy to implement with a simple interface
+    
     * **Inline help** -- inline help links will take users to an online User Guide and Knowledge Base
+    
 * **Administration**
+
     * **LDAP support** -- all user and group information will be stored in an LDAP directory which can be enterprise-wide or a local light-weight directory for a standalone deployment
+    
     * **Users from LDAP** -- user information is synchronised with an LDAP directory (e.g. Windows Active Directory)
+    
     * **Role management in LDAP groups** -- user's role assignment can be managed either externally from an LDAP directory or via the application (by a user with sufficient priviledges) by modifying group membership in LDAP
+    
     * **Log viewing** -- logs can be viewed in the application administration area as well as distributed to a centralised logging service
+    
     * **Single-Sign On** -- single sign-on providers for OAuth and CAS
+    
 * **Technology**
+
     * **Modern browser support** -- the application will be tested on IE9, IE10, IE11, Chrome 31+, Firefox 31+, Opera 24+ and Safari 5.1+, support for HTML 5 in old versions of IE will not be accommodated
+    
     * **Tablet support** -- the application will be formatted and tested (via browser emulation) for medium and large sized tablets, using the application on mobile phones will be possible but may not render in a clinically safe way and is hence discouraged
+    
     * **PDF printing** -- all views can be printed as PDFs for inclusion in paper records if necessary
+    
 * **Modularity**
+
     * **Plugins** -- additional plugins can be added to the stack by system administrators, providing additional functionality which can be limited to users by their role
+    
     * **A-B Testing** -- functionality can be configured to be available to limited users by role to test additional features or to stagger roll-out, this is made possible through multiple major versions of functionality being able to be deployed side-by-side
+    
     * **Customisation** -- custom components can be added as plugins to the system and many features can be changed only by configuration
 
 ####OpenEyes Correspondence Front-end App
@@ -103,21 +138,37 @@ An integrated correspondence front-end application allows users to generate corr
 The features of the correspondence application are:
 
 * **Letter writing**
+
     * **Letter writing UI** -- an editor for generating correspondence with short-cut macros for fast, efficient content creation from clinical data and custom formatting capabilities to override templates
+    
     * **Discharge summary** -- a summary of a patient's encounter with a healthcare organisation including data extracts from the EPR
+    
     * **Findings report** -- a clinical document containing findings to be read by other healthcare professionals
+    
     * **Referral** -- a referral letter to another clinician as the result of an examination
+    
     * **Diagnostic order** -- a request for diagnostics to be carried out to assist in diagnosis
+    
     * **Periodic reminder letters** -- reminder letters for patients, such a period review examinations for Glaucoma
+    
     * **Appointment letters** -- an appointment letter with details sent to the patient
+    
 * **Interoperability**
+
     * **PDF creation** -- export correspondence as a PDF which can be printed
+    
     * **HL7 CDA** -- export to an HL7 CDA XML document which can be exchanged with another healthcare system including coded data which can be computed
+    
     * **Document Management System integration** -- export to an Enterprise Content Management (ECM) system or document management system for centralised storage
+    
 * **Customisation**
+
     * **Templates** -- custom templates with formatting, headers, footers, fonts and images
+    
     * **Multi-institutional Support** -- custom templates for each institution
+    
     * **Single-use templates** -- a template for single use
+    
     * **Multi-language templates** -- for multi-lingual contries, a single letter can be printed in multiple languages
 
 ####OpenEyes Scheduling App
@@ -125,19 +176,33 @@ The features of the correspondence application are:
 An integrated application to manage scheduling of resources such as locations, equipment and clinicians. This is useful for deployments where there is no external booking system or Patient Admission System to management appointments and other resources. Features of this application include:
 
 * **Resource management**
+
     * **Resource slots** -- lits of slots for clinicians, locations and machines
+    
     * **Appointment booking** -- appointment booking against one or more resources
+    
     * **Automatic scheduling** -- automatic appointment booking based on resource requirements
+    
     * **Waiting lists** -- configurable waiting lists for patients based on requirements and procedure types
+    
     * **Self-service appointments** -- abilitiy for patients to manage their own appointments and re-book
+    
 * **Reporting**
+
     * **Work list** -- display and print a work list for a resource by a filter period (day, week, month, custom)
+    
     * **Resource planner** -- display and print bookings per resource
+    
 * **Reminders**
+
     * **SMS reminders** -- reminders by text message are sent to patients
+    
     * **E-mail reminders** -- e-mail reminders are sent to patients
+    
 * **Administration**
+
     * **Resource types** -- configurable resource types and inheritence hierarchy
+    
     * **Resource constraints** -- add constraints to resource, such as unavailability or maintenance windows
 
 ###HTTP API
@@ -278,15 +343,21 @@ The service tier contains all the business logic of the application and acts as 
 Where possible, service tier components should have the following properties:
 
 * **Stateless** -- be able to executed many times in parallel by many users without affecting each other. Stateless components allow easy scaling as there is no complex dependency between components and their state. If state has to be stored, it should be stored against the user session.
+
 * **Loosely Coupled** -- service tier components should be self contained and should not have heavy dependency on other components.
+
 * **Use of Dependency Injection** -- dependency injection must be used to manage the injection of one service tier component into another.
+
 * **Able to fail gracefully** -- methods on classes in the service should be able to fail gracefully -- this greatly simplifies the transaction wrappers around complex interactions and means that components do not need to have a complex interdependency for rolling back on failure.
 
 Patterns that must be followed in all service tier components are as follows:
 
 * **Command Query Responsibility Segregation** -- the mechanisms for reading and writing data to repositories must be separated. This creates a set of Finders for queries (reads) and Dispatchers and Command Handlers for writes.
+
 * **Commanding Pattern** -- commands will form the basis of the syncing system by preserving a history of write commands to replay into each member of a synchronisation operation.
+
 * **Publish-Subscribe Pattern** -- components should publish events on which can be handled by many subscribers in other parts of the application to perform dependent applications. Each handler must be able to fail gracefully and should not prevent other handlers from being executed.
+
 * **Filter Chain** -- when a series of sequential operations are required to operate in order, a filter chain should be used to compose the set of operations that must all succeed for the entire chain to have been executed successfully.
 
 #### Services
@@ -357,7 +428,9 @@ Form Editor Service                        & \\
 The user's session allow state information to be shared between components over a long time period. The information in the session context will have the following properties:
 
 * **Temporary and limited life** --- the session should be treated as volatile and could be forcibly closed or deleted at any point.
+
 * **Persisted in datastore** -- the session must be stored in a permanent datastore between requests. This is to ensure that is can be shared between nodes in a clustered deployment. The overhead of storage and retrieval to permanent storage is in the order of 10 - 50ms and should have no meaningful affect on performance as compared to the complexity of other in-memory clustered session sharing schemes and synchronisation.
+
 * **Key value store** -- the structure of the user session context will be a key value store.
 
 A periodic handler should be executed to clear stale sessions from the datastore.
@@ -425,37 +498,48 @@ Event Consumer                               & \\
 
 
 #####Component
+\todo{Add description}
 \lipsum[1]
 
 #####Service
+\todo{Add description}
 \lipsum[1]
 
 #####Command
+\todo{Add description}
 \lipsum[1]
 
 #####Dispatcher
+\todo{Add description}
 \lipsum[1]
 \figTopPageWidth{App:Dispatcher}{Application Component: Dispatcher}{ADD_Dispatcher.pdf}
 
 #####Command Handler
+\todo{Add description}
 \lipsum[1]
 
 #####Command History Queue
+\todo{Add description}
 \lipsum[1]
 
 #####Finder
+\todo{Add description}
 \lipsum[1]
 
 #####Repository
+\todo{Add description}
 \lipsum[1]
 
 #####Event Publisher
+\todo{Add description}
 \lipsum[1]
 
 #####Event Consumer
+\todo{Add description}
 \lipsum[1]
 
 #####Event Publisher
+\todo{Add description}
 \lipsum[1]
 \figTopPageWidth{App:EventPublisher}{Application Component: Event Publisher}{ADD_EventPublisher.pdf}
 
@@ -464,13 +548,17 @@ Event Consumer                               & \\
 The integration tier contains components that provide integration in two directions:
 
 * **Inbound integration** -- allows 3rd party systems to connect and exchange data
+
 * **Outbound integration** -- provides an integration point which can push data to external systems such as event notifications, data messages or commands
 
 The components in the integration tier should have the following properties:
 
 * **Pluggable** -- components should be able to be added and removed from the system at runtime
+
 * **Versioned** -- components should be versioned to allow legacy integration to run side-by-side with new integration components
+
 * **Stateless** -- integration components should be stateless with very rare exceptions to ensure that the system scales well under high load and can execute integration tasks in parallel without data corruption
+
 * **Composable** -- where possible, integration components should be chained together to perform more complex integration tasks
 
 When deployed, the integration tier should be sufficiently decoupled to exist on a different cluster of nodes. This ensures that integration is well decoupled from the application and can scale at a different rate to the core application cluster.
@@ -527,6 +615,7 @@ DICOM is a long established integration standard for imaging and all medical dev
 OpenEyes need to implement the following DICOM support:
 
 * **DICOM SCP** -- this allows OpenEyes to receive and consume DICOM data sent to it from other systems
+
 * **DICOM SCU** -- this allows OpenEyes to query other DICOM data stores to retrieve data
 
 A DICOM dictionary is also useful in gaining access to known attributes by name rather than identifier. Some manufacturers also provide a list of their private attributes to aid client users in implementing parsers.
@@ -554,8 +643,11 @@ This type of integration should always be a last resort as file handling is brit
 There is a clear need to be able to support common messaging to communicate with other parts of the organisation OpenEyes is deployed in. This could include messaging frameworks such as:
 
 * **JMS** -- Java Message Service
+
 * **AMQP** -- Used by Apache ActiveMQ and RabbitMQ
+
 * **MSMQ** -- Microsoft Message Queue
+
 * **WS-Reliable Messaging** -- Guaranteed message delivery
 
 It is anticipated that these integration will exchange messages with systems such as:
@@ -593,7 +685,9 @@ The system needs to support the following scanning features:
 The system will need to support three modes of printing:
 
 * **Client-side Printing** -- printing will be initiated by the user of a front-end application, such as the web application or tablet application. This might require that the view is rendered for printing either using CSS or as a PDF.
+
 * **Server-side Printing** -- a backend process will require printing with no user interaction. For example, batch letters or prescriptions. The backend will need to print to a network printer.
+
 * **Print to File** -- render a PDF for download, which could also be used for document exchange as an embedded PDF.
 
 In the first two modes, there is an intermediate step where the view is rendered to PDF first. Keeping the rendering pipeline arranged in this way means that print views are consistent across the application.
@@ -677,7 +771,9 @@ Tablet and mobile apps are easily supported in this architecture as they will us
 Several flavours of app can be created as follows:
 
 * **Native application** -- created in Objective C for iOS or Java for Android, these applications are specific to each mobile OS
+
 * **AngularJS with Wrapper** -- the mobile application is actually an AngularJS application packed in a wrapper
+
 * **Mobile Frameworks** -- using a framework such as PhoneGap to create a cross mobile platform app
 
 ###Native Applications
@@ -713,6 +809,7 @@ Any desktop application can make use of the HTTP API like web or mobile applicat
 There are three obvious flavours, amongst others, of desktop application that could be produced:
 
 * **Thick Client** -- on a Windows platform, this could be a WPF .NET application deployed using ClickOnce technology
+
 * **Bundled Browser** -- a custom distribution of Chrome could embed the AngularJS application and appear as a cross platform "application" complete with an installer
 
 ###Thick Clients
@@ -732,11 +829,17 @@ There is also the possibility to include custom native client libraries as bundl
 The application stack can be tested in the following ways:
 
 * **Behavioural testing** -- scenario based testing on the front-end to validate business use-cases are implemented as expected
+
 * **Integration testing** -- several systems are connected together and automated tests validate that data flows correctly between systems
+
 * **Unit testing** -- components of the system are tested in isolated and mocks are provided for external parts of the system to verify that components work correctly
+
 * **Manual verification** -- a manual set of test scripts can be used to verify the flow of various parts of the system, however this cannot have complete coverage or be exhaustive in practice
+
 * **User acceptance testing** -- users of the system will validate their requirements against acceptance criteria to determine if the implemented system is as agreed before implementation commenced and hence fit-for-purpose
+
 * **Static security testing** -- static security testing scripts can test a model deployment for known vulnerabilities using known attacks -- this type of security testing is by no means enough to say the application or deployment are secure
+
 * **Penetration testing** -- a human tester will use a variety of creative methods to gain unauthorised access to various parts of the system, including using social engineering
 
 Automated testing can ensure that:

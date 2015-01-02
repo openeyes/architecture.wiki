@@ -64,8 +64,11 @@ Camera hardware will vary from device to device, but is likely to be at least 5 
 OpenEyes is anticipated to be deployed in the following ways:
 
 * **Single Instance Deployment** -- installed on a single box (possibly virtualised) and accessed over a LAN
+
 * **Multi-tenanted Deployment** -- many customers share the same instance hosted on several clustered boxes (likely to be virtualised)
+
 * **Cheap Hardware Deployment** -- on cheap hardware such as Raspberry Pi or other ARM-baed or Intel Atom-based platform
+
 * **SaaS Deployment** -- this is for a commercial offering of OpenEyes as a service, similar to other offerings such as Office365 or Salesforce.com
 
 ###Single Instance Deployment

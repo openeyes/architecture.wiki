@@ -536,11 +536,17 @@ This section describes use-cases for development, including requirements gatheri
 The following testing must be performed:
 
 * **Development Testing** -- unit tests and manual tests run by developers during development, other than the existance of unit tests, there is no way to prove this testing has been thoroughly completed
+
 * **Automated Testing** -- automatic testing run every time new code is pushed to source code control or periodically on a batch build job
+
     * **Behavioural Testing** -- scenario based testing that can operate on various tiers of the solution normally executed by the continuous integration server to verify that the intended behaviour is as has been implemented
+    
     * **Integration Testing** -- automated tests that run on several parts of the stack (on individual VMs or partitions) to simulate the interaction between systems and ensure that integration between then behaves as expected and is performant
+    
 * **Load Testing** -- auomated tests that simulate the load of many users to understand how the solution performs under large loads and where points of failure are
+
 * **Security Testing** -- a combination of automated script tests (static analysis on the CI server) and manual tests where remote users attempt to elevate their priviledges to gain access to system they should normally not have -- automated testing should be run regularly and manual tests will be periodic for large releases
+
 * **User Acceptance Testing** -- finally test to determine if the acceptance criteria of the solution have been met will be performed by a team lead by the Product Owner
 
 ####Test Driven Development
@@ -595,10 +601,15 @@ The following *must be avoided* with version numbering:
 Code must be promoted through the following levels before it is production ready:
 
 * **Feature branch** -- a new feature that is being developed and may cause instabilities
+
 * **Development branch** -- merged from new feature branches, this is the latest unstable code that has not been assured for quality fully
+
 * **Master branch** -- the latest stable code that has been quality assured and is ready for production use
+
 * **Release branch** -- a formal release of the code that has been quality assured and is ready for production use
+
 * **Patch or hotfix branches** -- emergency patches to the master branch that must be assured for quality before being merged into both the master and development branches -- *these must be used infrequently*
+
 * **Support branch** -- a branch from a release branch which is used as a basis for creating a patch or hotfix
 
 Tools for managing gitflow must be used to ensure that conventions are followed, such as:
@@ -658,7 +669,9 @@ These should be distributed by:
 The following release artefacts need to be created as part of a release:
 
 * **Release notes** -- automatically generated release notes based on the JIRA tickets that constituted the release, their purpose is to communicate what has changed
+
 * **Test report** -- a report summarising all automated and manual testing
+
 * **Release packages** -- the release packages for general availability and download by users
 
 The following locations should be used for releases:

@@ -12,5 +12,8 @@
 24 Dec 2014 & 1.1 & Draft & Revisions and improvements\\
 \hline
 
+2 Jan 2015 & 1.2 & Draft & Revisions and improvements\\
+\hline
+
 \end{longtable}
 \end{footnotesize}

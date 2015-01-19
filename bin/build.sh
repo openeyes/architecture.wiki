@@ -38,10 +38,13 @@ echo "---------------------------------------"
 # Create PDF document from converted LaTeX sources
 #
 cd target
-pdflatex "OpenEyes Architecture Definition Document"
-bibtex "OpenEyes Architecture Definition Document"
-pdflatex "OpenEyes Architecture Definition Document"
-pdflatex "OpenEyes Architecture Definition Document"
+pdflatex OpenEyesArchitectureDefinitionDocument
+bibtex OpenEyesArchitectureDefinitionDocument
+makeglossaries OpenEyesArchitectureDefinitionDocument
+pdflatex OpenEyesArchitectureDefinitionDocument
+pdflatex OpenEyesArchitectureDefinitionDocument
+
+mv OpenEyesArchitectureDefinitionDocument.pdf "OpenEyes Architecture Definition Document.pdf"
 
 echo "---------------------------------------"
 echo "Done. Output: ../target/OpenEyes Architecture Definition Document.pdf"

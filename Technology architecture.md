@@ -6,11 +6,17 @@ This section defines the technology aspects of the architecture. It includes des
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the technology architecture:
 
-* Scalable and performant
-* Resilient to failure and recoverable from disasters
-* Deployable without the development team
-* Deployable in different configurations from development environments, to single box deployment to multiple box failover deployments
-* Deployable on cheap hardware for offline use in developing nations
+\begin{footnotesize}
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+\input{goals-technology-architecture}
+
+\end{longtable}
+\end{footnotesize}
 
 ##End User Hardware
 
@@ -57,7 +63,17 @@ Camera hardware will vary from device to device, but is likely to be at least 5 
 
 ##Performance
 
-\todo{todo}
+Peformance bottlenecks are anticipated in the following areas:
+
+* **High request load on HTTP API** -- in very large systems, such as multi-tenanted SaaS deployment, there could be a very large load from users as there are many tens of thousands of simulatenous users
+
+* **Heavy processing load for integration** -- Certain types of integrations require chatty conversations between systems or must process large amounts of data, such as MRI scans or OCT image stacks
+
+* **Large cost of regenerating metadata** -- When metadata is regenerated, all documents in a partition (or by patient) need to be replayed through the system, generating a spike in the load
+
+Most of these problems are solveable by scaling out (horizontally) the portions of the stack by adding more nodes for components that become saturated. This relies on those components being stateless for scaling to be efficient. Using an efficient low memory-footprint load balancer, such as HAProxy, traffic can be split between several nodes.
+
+Certain operations are processor time intensive and there are only twos solutions to improve this: use nodes with more cores and memory to make processing quicker or optimise these operations to make them more efficient by using better algorithms and when possible parallelising processing.
 
 ##Stack Deployment
 
@@ -133,9 +149,17 @@ Upgrades will behave in the same way as patches. In rare cases, the entire stack
 
 ##Disaster Recovery
 
-Live replication and automatic failover form the basis of disaster recovery.
+Live replication and automatic failover form the basis of disaster recovery, along with period repository snapshots. Infrastructure snapshots will ensure the production envirnoment can be rebuilt.
 
-\todo{Improve content}
+NoSQL datastores can be replicated only by deploying mutiple shards and configuring the master shard to atomically replicate all commits to at least one other shard. MongoDB and Couchbase both support sharding and replication in this way.
+
+The SQL database can be replicated using standard database replication tools by configuring a slave database with online replication.
+
+All storage should be on redundant and distributed hardware such as a SAN. This includes locations for snapshots and data store dumps.
+
+Should failure occur at a node level, another node can be created using deployment scripts and recipes to create another node to be added to the cluster to more evenly balance the load on that component cluster.
+
+If there is a more serious failure, intra-day snapshots will be the last consistent point at which the entire stack can be restored to. This will likely result in data loss. It may be possible, although not guaranteed, to replay the data committed beyond the snapshot.
 
 ##Data Import and Initial Loading
 
@@ -145,3 +169,5 @@ There is a need for:
 * Initial data load and import from other systems
 
 Both can be supported through data integration once the stack is built.
+
+Importing data from other systems will most likely require data transformation to ensure that data is compatible with the target platform's data structures.

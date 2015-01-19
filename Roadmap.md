@@ -297,7 +297,29 @@ v. **DICOM image viewer element** -- Front-end element display DICOM imagery usi
 
 The following additional clinical functionality must be delivered on top of the MVP to ensure that all clinical functions can be performed with the solution and hence delivering a very good level of business value for an ophthalmology organisation using OpenEyes:
 
-\todo{Minimum Clinical Functionality}
+###Vision Function (Visual Acuity)
+
+i. **Vision Function Data Schema Elements** -- data schema required to store the details of a Vision Function examination
+
+ii. **Drawing Elements** -- elements required to record details of a Vision Function examination using EyeDraw
+
+iii. **Examination Edit Elements** -- elements required to record details of a Vision Function examination using forms
+
+iv. **Examination Display Elements** -- elements to display previously recorded Vision Function examination elements
+
+v. **Examination Print Elements** -- elements for printing client and server-side for Vision Function examination elements
+
+###Refraction
+
+i. **Refraction Data Schema Elements** -- data schema required to store the details of a Refraction examination
+
+ii. **Drawing Elements** -- elements required to record details of a Refraction examination using EyeDraw
+
+iii. **Examination Edit Elements** -- elements required to record details of a Refraction examination using forms
+
+iv. **Examination Display Elements** -- elements to display previously recorded Refraction examination elements
+
+v. **Examination Print Elements** -- elements for printing client and server-side for Refraction examination elements
 
 ###Cataract
 
@@ -347,19 +369,105 @@ vi. **Examination model workflow definition** -- an example workflow definition 
 
 vii. **Procedure model workflow definition** -- an example workflow definition for a Wet AMD treatment procedure
 
-\todo{Other clinical MVP}
+###Strabismus
+
+i. **Strabismus Data Schema Elements** -- data schema required to store the details of a Strabismus examination
+
+ii. **Drawing Elements** -- elements required to record details of a Strabismus examination using EyeDraw
+
+iii. **Examination Edit Elements** -- elements required to record details of a Strabismus examination using forms
+
+iv. **Examination Display Elements** -- elements to display previously recorded Strabismus examination elements
+
+v. **Examination Print Elements** -- elements for printing client and server-side for Strabismus examination elements
+
+vi. **Examination model workflow definition** -- an example workflow definition for a Strabismus examination
+
+vii. **Procedure model workflow definition** -- an example workflow definition for a Strabismus treatment procedure
+
+###Cornea
+
+i. **Cornea Data Schema Elements** -- data schema required to store the details of Corneal conditions
+
+ii. **Drawing Elements** -- elements required to record details of Corneal conditions using EyeDraw
+
+iii. **Examination Edit Elements** -- elements required to record details of Corneal conditions in an examination using forms
+
+iv. **Examination Display Elements** -- elements to display previously recorded Corneal conditions in examination elements
+
+v. **Examination Print Elements** -- elements for printing client and server-side for Corneal condition examination elements
 
 ##SaaS Offering
 
 The following additional components are required to deliver OpenEyes as a SaaS offering:
 
-\todo{SaaS offering}
+i. **Production deployment scripts** -- scripts to build and deploy new production environments
+
+ii. **Multi-tenanted administration area** -- an administration area to manage multi-tenanted systems
+
+iii. **Tenant self-service administration area** -- a limited administration area used by tenants to manage their own silo of the system
 
 ##Full Ophthalmic Clinical Functionality
 
 The following additional components complete the set of ophthalmic functionality as it stands today:
 
-\todo{Full Ophthalmic Clinical Functionality}
+* Sub-specialties
+
+    * Vitreo-retinal
+    * Adnexal
+    * Cornea/External Disease
+    * Refractive
+    * Paediatrics
+    * Strabismus
+    * Neuro-ophthalmology
+    * Accident & Emergency
+    * Uveitis
+    * Optometry
+    * Inherited Eye Disease
+    
+* Data schemas, workflows and elements to store, render and edit:
+
+    * **An ophthalmic clinical examination** -- a basic eye examination that includes history, anterior segment, posterior pole, visual acuity and refraction -- additional elements can be added where required from a tree of options to record information such as Adnexal comorbidities.
+    
+    * **A refraction** -- an examination that only records refraction information, potentially from an auto-refraction device.
+    
+    * **An orthoptic assessment**
+    
+    * **A clinical diagnosis** -- records a clinical diagnoses with the ability to add optional elements to substantiate the diagnonses.
+    
+    * **Fluorescein angiogram**
+    
+    * **Indocyanine green angiogram**
+    
+    * **Ocular Coherence Tomogram** -- import an OCT image series from a DICOM source for each eye, displaying the retinal image as well as the cube of slices for each eye, allowing the user to 'scrub' through the images with a scroll bar.
+    
+    * **A visual field** -- import a visual field report from a DICOM source for each eye, extracting metadata where possible into fields for average field field.
+    
+    * **Ultrasound examination** -- import the ultrasound series from a DICOM.
+    
+    * **A plain radiograph**
+    
+    * **Computerised Tomography** -- import the CT series from a DICOM source that may be in an external radiology unit.
+    
+    * **Magnetic Resonance Imaging** -- import the MRI series from a DICOM source that may be in an external radiology unit.
+    
+    * **Any blood investigation** -- record the results of blood work either manually from a lab report or by importing them from an HL7v2 OBX message or linking to a CDA and extracting the results from the appropriate section by LOINC code.
+    
+    * **A prescription for drugs** -- create a prescription by selecting drugs, doses and forms from a drug database (accessible via the terminology server), with a step to create a paper prescription.
+    
+    * **Pre-operative assessment** -- execute a multi-step user defined form to capture information before an operative procedure -- this will varying for every user of the system, extending a model pre-op assessment form.
+    
+    * **Anaesthetic assessment** -- execute a multi-step user defined form to capture information before an operative procedure -- this will varying for every user of the system, extending a model anaesthetic assessment.
+    
+    * **AMD application for funding** -- execute a single-step workflow where a user applies to a NHS CCG to use a drug in therapy, such as Lucentis, which is expensive and requires prior approval.
+    
+    * **AMD injection** -- record the details of injections given for Aged Macular Degeneration.
+    
+    * **Other intravitreal injection** -- record the details of one or more intravitreal injections given as part of treatment.
+    
+    * **Laser photocoagulaton**
+    
+    * **CVI form or registration** -- an application to change a patient's CVI status or register them for the first time. An eletronic version of the application will be sent to a central registry.
 
 As novel treatment techniques are developed, additional functionality will be required. However, the rate of change here is anticipated to be low.
 
@@ -370,4 +478,6 @@ OpenEyes has aspirations to move beyond ophthalmology. However, only once OpenEy
 * Ear, nose and throat
 * Cardiology
 
-\todo{Beyond Ophthalmology}
+Additional specialties will be available, under which episodes speci1c to that specialty can be created. Inside those episodes, new event types relating to that specialty will be available, including general event types (such as correspondence).
+
+EyeDraw doodles for each specialty can be developed independently and will only be available in the event types for each specialty.

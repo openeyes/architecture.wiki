@@ -6,9 +6,18 @@ This section defines the application aspects of the architecture. It includes de
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the application architecture:
 
-* Loosely coupled
-* Flexible and accommodates change
-* Can be worked on by a scalable team
+\begin{footnotesize}
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+\input{goals-application-architecture}
+
+\end{longtable}
+\end{footnotesize}
+
 
 ##Separation of Concerns
 
@@ -54,14 +63,274 @@ User and role management is clearly a function of the enterprise using OpenEyes 
 
 The following section describes how the OpenEyes web application will be structured. The web application separated as follows:
 
+###Plugins
 
-\todo{Web Application}
+The plugin system will be used to add modules of functionality to the system. These will be defined as follows:
+
+\begin{lstlisting}
+    class Plugin {
+    
+        UUID id                     // unique identifier
+
+        String namespace            // plugin namespace e.g. "uk.org.openeyes"
+        String pluginId             // computable plugin name e.g. "strabismus"
+        String fullyQualifiedName() { return namespace + "." + pluginId }
+
+        LocalizedValue name         // name
+        LocalizedValue description  // description
+        PluginAuthor author         // who created this plugin
+        Version version             // version
+
+        Manifest getManifest()      // returns the manifest of the JAR file
+        String getManifestAttribute(String attributeName)
+
+        String categoryPath         // category e.g. "clinical.ophthalmology.strabismus"
+        List<String> tags           // English tags for the plugin
+        
+    }
+\end{lstlisting}
+
+All jar files should be signed using an appropriate X.509 certificate so that their authenticity can be verified and that the content hasn't been tampered with (by comparing then encrypted hash). Information about signing jar files can be found here:
+
+* Signing JARs -- \url{http://docs.oracle.com/javase/tutorial/deployment/jar/signing.html}
+
+Build tools such as Maven\footnote{\url{http://maven.apache.org/plugins/maven-jarsigner-plugin/}} and SBT\footnote{\url{http://www.scala-sbt.org/sbt-pgp/usage.html}} have plugins for signing jars.
+
+The manifest can be read from a jar file using the following code and referring to the following:
+
+* JAR manifest information -- \url{http://docs.oracle.com/javase/8/docs/technotes/guides/jar/jar.html#JARManifest}
+* JAR signer -- \url{http://docs.oracle.com/javase/8/docs/technotes/guides/security/SecurityToolsSummary.html}
+
+\begin{lstlisting}
+ 
+    public static String getManifestAttribute(String attributeName) {
+        Enumeration resEnum;
+        try {
+            resEnum = Thread.currentThread().getContextClassLoader().getResources(JarFile.MANIFEST_NAME);
+            while (resEnum.hasMoreElements()) {
+                try {
+                    URL url = (URL)resEnum.nextElement();
+                    InputStream is = url.openStream();
+                    if (is != null) {
+                        Manifest manifest = new Manifest(is);
+                        Attributes mainAttribs = manifest.getMainAttributes();
+                        return mainAttribs.getValue(attributeName);
+                    }
+                }
+                catch (Exception e) {
+                    // Silently ignore wrong manifests on classpath?
+                }
+            }
+        } catch (IOException e1) {
+            // Silently ignore wrong manifests on classpath?
+        }
+        return null; 
+    }
+\end{lstlisting}
+
+**Important:** certificates used for signing **must not be** committed to any public source code control, content management systems or collaboration tools, as this will enable anyone to sign any component with the certificate and be successfully validated by plugin users. It is important that these certificates are carefully managed. See resources such as \cite{ThawteCodeSigning} for more information on industry best practice for managing certificates.
+
+JARs should ideally be OSGi bundles so that they are easily deployable in Apache Karaf for large production deployments. This can however be overcome by using the Apache Felix plugin\footnote{\url{http://felix.apache.org/site/apache-felix-maven-bundle-plugin-bnd.html}} for Maven which is part of Karaf.
+
+All JARs must have valid manifest files in the standard location for OSGi:
+
+    src/main/resources/META-INF/MANIFEST.MF
+    
+This will ensure that the manifest file is consistent across any JAR regardless of whether it is an OSGi bundle or not.
 
 ###AngularJS Front-end Apps
 
-All front-end web applications for OpenEyes will be created as AngularJS apps which operate as presenters inside the user's browser.
+All front-end web applications for OpenEyes will be created as AngularJS\footnote{\url{angularjs.org}} apps which operate as presenters inside the user's browser.
 
-\todo{AngularJS Front-end Apps}
+AngularJS is a web framework developed by Google that uses a combination of JavaScript and custom HTML tags and attributes to create a presenter application that runs in the user's browser. It has the advantage that once the container HTML page has loaded, the only data transferred back and forward with the web server is only data and resource traffic, the view is generally no re-rendered as in a conventional web application. This means that the web application can present a pure HTTP API that handles all interactions leaving the rendering to the browser using AngularJS.
+
+Existing HTML technologies play well with AngularJS, such as JQuery, Bootstrap and other simple HTML pages.
+
+AngularJS applications can also be wrapped in mobile frameworks such as PhoneGap which allow them to easily appear like 'native mobile apps'. They can also be signed and bundled with Google Chrome to install like a regular desktop application on Windows and Mac OS X platforms.
+
+Front-end applications can also be easily test with a combination of unit tests and behavioural tests. These can be done in isolation of the backend with mocked data, allowing the front-end developers to make progress in parallel to back-end teams.
+
+This flexibility allows many possibilities for creating front-end presenter applications for OpenEyes.
+
+There is a large volume of documentation on AngularJS on the web, \url{www.angularjs.org} is a good starting point.
+
+####Front-end App Structure
+
+A front-end application will consist of the following components:
+
+* **Container page** -- the landing page, or tag, from which the presenter application starts
+* **Secondary pages** -- other pages are encourage in the application for distinctly separate functionality, to which the user can navigate as per usual
+* **Context** -- the context holds all data for the application and marshalls updates between views and the backend components
+* **Bindings** -- a template system binds context data to views for read-only and forms (write)
+* **Directives** -- custom HTML tags (directives) can be created to represent re-usable components
+* **Modules** -- functionality can be bundled using Bower, making re-use easily by publishing components to a variety of online or local repositories
+
+A plugin project will have the following file structure that is autogenerated:
+
+    /app
+        /scripts
+                /controllers
+                /directives
+                /services
+                /filters
+                app.js
+        /views
+        /styles
+        /img
+        /bower_components
+        index.html
+    /test
+        /spec
+        karma.conf.js
+    bower.json
+
+Plugins will be served in one of two ways:
+
+* Header web server (such as nginx, httpd or nodejs)
+* Container resources
+
+The final deployment strategy will determine the packaging and distribution that is most appropriate. If the front-end application is bundle with back-end components in a JAR then the above structure will be located in the folder:
+    
+    src/main/resources/WEB-INF
+
+These must then be mapped by the reverse proxy to the correct location for the application URL. For example, if the WAR file serving the resources is mounted at *myapp*, then the reverse proxy should remap this to *http://www.example.com/ <==> http://some.internal.address/myapp/app*.
+
+Careful attention must be paid to mapping static resources so that they do not collide and are in the correct place as expected by the front-end application. For example:
+
+    ...
+    <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css">
+    ...
+    <script src="bower_components/angular/angular.js"></script>
+    
+The public facing URLs must be reverse proxied to the correct places, or the AngularJS application will not load and the application will have strange rendering results.
+
+######AngularJS 2.0
+
+It is important to say a few words about AngularJS 2.0 at the time of writing, as the changes are expected by the large. The most notable change is the shift away from JavaScript to Dart, a new ECMA ES6 language. There is likely to be support to translate modules in ECMA ES5 JavaScript compatible with older browser's JavaScript engine. More information can be found here: \url{http://ng-learn.org/2014/03/AngularJS-2-Status-Preview/}.
+
+The impact on this architecture is difficult to determine now. The requirements to transistion to AngularJS 2.0 will only become apparent once the new version is generally available and the initial teething-trouble phase has passed. This architecture will need to be reviewed in Q1 2016 to establish the impact of AngularJS 2.0 and to formulate an appropriate transition plan to ensure the longevity of front-end applications written in AngularJS 1.x with consideration to any existing 3rd party front-end applications. Currently, there appears to be no reason why AngularJS 1.x and 2.x applications could not co-exist.
+
+#####Container Page
+
+The container page is a regular HTML page as follows:
+
+\begin{lstlisting}[language=HTML] 
+    <!doctype html>
+    <html lang="en" ng-app>
+    <head>
+      <meta charset="utf-8">
+      <title>My HTML File</title>
+      <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css">
+      <link rel="stylesheet" href="css/app.css">
+      <script src="bower_components/angular/angular.js"></script>
+    </head>
+    <body>
+
+      ...
+
+    </body>
+    </html>
+\end{lstlisting}
+
+The key difference is the attribute in the *html* tag that indicates the application is an AngularJS application:
+
+    <html lang="en" ng-app>
+    
+The rest of the container page is regular HTML page which can make use of features such as JavaScript, CSS and HTML5. This includes using other libraries such as JQuery.
+
+#####Clinic Elements and Directives
+
+Clinical elements will be represented by *directives* which can be used in other parts of the application. For example, the following would display the Visual Acuity element (note: in general this should be handled properly by the controller and view mechanism in AngularJS, the example is illustrative only):
+
+\begin{lstlisting}[language=HTML] 
+    <!doctype html>
+    <html lang="en" ng-app>
+    <head>
+      <meta charset="utf-8">
+      <title>My HTML File</title>
+      <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css">
+      <link rel="stylesheet" href="css/app.css">
+      <script src="bower_components/angular/angular.js"></script>
+    </head>
+    <body>
+
+      ...
+      <oe-elements-visualAcuity/>
+      ...
+
+    </body>
+    </html>
+\end{lstlisting}
+
+The following shows the definition of the Visual Acuity element's directive:
+
+\begin{lstlisting}[language=HTML,caption={/app/views/directives/oe-elements-visualAcuity.html}]
+    <div class="row">
+      <div class="col-xs-12">
+        <table class="table padded-table">
+          <tr class="header-row"><th></th><th></th><th>Value</th><th>Correction</th><th></th></tr>
+          <tr ng-repeat="r in model.rightEye.readings">
+            <td></td><td><span class="icon-right-eye"></span></td><td>{{ r.value }}</td><td>{{ r.correction }}</td><td></td>
+          </tr>
+          <tr ng-repeat="r in model.leftEye.readings">
+            <td></td><td><span class="icon-left-eye"></span></td><td>{{ r.value }}</td><td>{{ r.correction }}</td><td></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+\end{lstlisting}
+
+Note the template rendering of values from the data context, such as:
+
+    <td>{{ r.value }}</td>
+
+The form for entering a Visual Acutiy is also an element directive as follows:
+
+\begin{lstlisting}[language=HTML,caption={/app/views/directives/oe-elements-visualAcuity-form.html}]
+    <div class="eye-side-marker"></div>
+    <div class="element-content dotted-bottom">
+      <div class="form-group row" id="joyride-acuity">
+        <div class="col-xs-12">
+          <div class="checkbox-wrapper checkbox">
+            <label for="">
+              <input type="checkbox" ng-model="unableToAccess" ng-change="change()">Unable to assess
+            </label>
+          </div>
+          <div class="checkbox-wrapper checkbox">
+            <label for="">
+              <input type="checkbox" ng-model="eyeMissing" ng-change="change()">Eye missing
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="element-content" ng-class="{ eldisabled:disableScores }">
+      <div class="row label-row">
+        <div class="col-xs-2">
+          <label for="" class="label-top">Score</label>
+        </div>
+        <div class="col-xs-6">
+          <label for="" class="label-top">Correction</label>
+        </div>
+      </div>
+      <div class="form-group row" ng-repeat="am in model.readings">
+        <div class="col-xs-2">
+          <select class="form-control" ng-model="model.readings[$index].value" ng-options="m as m for m in measurements">
+            <option value="">--Please select--</option>
+          </select>
+        </div>
+        <div class="col-xs-6">
+          <select class="form-control" ng-model="model.readings[$index].correction" ng-options="c as c for c in corrections">
+            <option value="">--Please select--</option>
+          </select>
+        </div>
+        <div class="col-xs-4 col-btn-remove">
+          <button class="btn btn-remove" ng-if="$index > 0" ng-click="removeRow($index)"></button>
+        </div>
+      </div>
+      <button class="btn btn-add" type="button" ng-click="addRow()">Add another score</button>
+    </div>
+\end{lstlisting}
 
 ####OpenEyes EPR Front-end App
 
@@ -230,7 +499,7 @@ The HTTP API must be able to return a computable definition which contains docum
 
 Where data types are generic specific metadata must be included in the documentation to describe the expected data types.
 
-This is described in detail in the Data Architecture ... \todo{Reference to data architecture}.
+This is described in detail in the Data Architecture in \sectionref{DA:DocumentsAndMetadata}. This section will only describe how the data is moved around and not what the data definition is or how it is computed.
 
 ####HTTP API Client Auto-generation
 
@@ -244,8 +513,6 @@ The definition of the HTTP API should be computable so that it can be used to au
 Client code should be created for several languages as the calling application could be a web application written in Scala or an iPad application written in Objective C.
 
 ###Security
-
-\todo{Security}
 
 Security is provided at two points in the application:
 
@@ -266,6 +533,18 @@ Storage of users and roles in an external directory ensures the following:
 * Responsibility for managing users and roles lies with the enterprises IT group
 
 In the case of single box or small scale installations an embedded lightweight LDAP server will be used to store users and roles.
+
+####Aspect Oriented Programming Security Interceptors
+
+Aspect Oriented Programming (AOP) can be used to add interceptors for security that check the following for public facing component methods:
+
+* Request rate limiting per IP address to stop brute force attacks -- this must be optional via a whitelist in case all traffic from an organisation is sent through a proxy server with a single address
+
+    * Can be implemented most pragmatically using a reverse proxy. An alternative is in the application layer using AOP
+    
+* Method level security can be added by using AOP and filtering by specific methods to add custom security handlers where necessary
+
+Custom security handleres can be added in new *and* existing components using AOP from plugins. Note, creators of plugins that use AOP must be aware of other plugins adding AOP in similar places resulting in unexpected behaviour. Custom interceptors should be used sparingly for this reason.
 
 ####Authentication
 
@@ -360,9 +639,9 @@ Patterns that must be followed in all service tier components are as follows:
 
 * **Filter Chain** -- when a series of sequential operations are required to operate in order, a filter chain should be used to compose the set of operations that must all succeed for the entire chain to have been executed successfully.
 
-#### Services
+####Core Service Tier Components
 
-This section contains a list of services in the service tier:
+This section contains a list of the core service tier components:
 
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
@@ -372,56 +651,194 @@ This section contains a list of services in the service tier:
 \hline
 \endhead
 
-Audit Service                              & \\
+Component                                    & A self-contained piece of functionality that can be deployed as part of a configurable system. *Plugins* are created from one or more components packaged as a single distribution file. \\
 \hline
 
-Authentication Service                     & This service authenticates the validity of a user's credentials. It can also validate system users with API keys or proxy tickets. \\
+Service                                      & A service is a self-contained logical representation of a business activity that has a specific and repeatable outcome. It can be composed of other services and appears to consumers as a black box. An example of service is a *PatientQueryService* to search for patients by parameter. \\
 \hline
 
-Authorisation Service                      & Verifies that an authenticated user has access to a controlled resource. \\
+Command                                      & A command contains the intent and data which service components require to act on a request returning a response. An example of a command is *CreatePatient* and would contain demographics data required to complete the command, returning a response of the new patient's identifier. \\
 \hline
 
-User and Group Management Service          & \\
+Command Response                             & The response of a command handler that is returned to the caller with the result of the operation. \\
 \hline
 
-User Session Service                       & \\
+
+Dispatcher                                   & A dispatcher is the entry point to transferring Commands from the client caller to the handler(s) for that command type. Business logic that is common to handling all commands should be added to the dispatcher, such as logging, exception handling and asychronous execution. An example of a dispatcher is one which uses Spring events and event handlers to dispatch and handle messages. \\
 \hline
 
-User Profile Service                       & \\
+Command Handler                              & A method that handles a Command of a specific type in order to process the request and return a response to the caller. \\
 \hline
 
-User Support Service                       & \\
+Command History Queue                        & The dispatcher contains a queue of commands that have been executed by the dispatcher. This can be used in two ways: firstly, synchronise the operations from one system to another by replaying the commands from one system into another resulting in the same end state; secondly, rollback or undo commands. \\
 \hline
 
-Document Service                           & Manages the storage of data documents in the system, including writing, versioning, synchronising and extracting metadata. \\
+Finder                                       & Read and query operations are handled by *Finders only*. The results returned by a finder are read-only and any modifications will be lost, unless they are committed to a *Repository* by dispatching a write command.\\
 \hline
 
-Document Repository                        & \\
+Repository                                   & Create, write and delete operations are handled by *Respositories only*. The result of operations is a unique identifier and status code. All queries and read operations must be handled by a *Finder*. Repositories may contain a *protected* method to retrieve a single item by its primary key, but this method *may not be public* as responsibility for handling reads lies with *Finders*.\\
 \hline
 
-Metadata Repository                        & \\
+Event                                        & Events can be published by any part of the application in order to notify other parts of the application that a business activity has occurred. This allows components to communicate in a decoupled way. Events are complimentary to command handlers.\\
 \hline
 
-Terminology Service                        & The terminology service provides a standardised was of querying for coded terms that can be flat lists, trees or graphs. \\
+Event Publisher                              & A service component that contains a list of event consumers who will be notified when an event is published. Events should be published from Command Handlers after their work is complete and they should generally not fail if events throw exceptions, although in rare cases they may need to fail with an exception or return an error code. \\
 \hline
 
-Configuration Service                      & Manages the configuration of the application. In most cases other parts of the application read from this service to obtain settings of how they should operate. If an authorised user changes the application configuration, it is done in this service. \\
-\hline
-
-Workflow Management Service                & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing workflows in the system. \\
-\hline
-
-Workflow Configuration Service             & \\
-\hline
-
-Element Service                            & \\
-\hline
-
-Form Editor Service                        & \\
+Event Consumer                               & A method which consumes a published event. If the consumer fails, it should fail gracefully and throw an exception to be handled by the event publisher.\\
 \hline
 
 \end{longtable}
 \end{footnotesize}
+
+
+\figTopPageWidth{App:CoreComponents}{Application Tier: Core Components}{ADD_Application_Tier.pdf}
+
+\Figref{App:CoreComponents} shows the relationship between core components using the scenario of patient demographics management. The flow from the HTTP API to the repositories through the dispatcher, including a command history, are clearly shown along with associated events fired and handled.
+
+\figTopPageWidth{App:CoreComponents}{Application Tier: Core Components Message Sequence Chart for Patient Components}{ADD_Application_Tier_Msg_Seq.pdf}
+
+The interactions between components is shown the Message Sequence Chart of \figref{App:CoreComponents}. The flow is identical to that of \figref{App:CoreComponents} only shown by time.
+
+#####Component
+
+A self-contained piece of functionality that can be deployed as part of a configurable system. *Plugins* are created from one or more components packaged as a single distribution file.
+
+A component must contain the following metadata:
+
+* **Unique identifier** -- of the format *DOMAIN.COMPONENT* using Java and Maven conventions, for example *uk.org.openeyes.plugins.strabismus*
+* **Unique version** -- of the format *MAJOR.MINOR*, for example *1.62*
+* **Unique localised name** -- an array of unique names in at least one language and ideally also English, e.g. *{en-GB:Strabismus Examination Plugin, de-DE: Strabismus Prüfung Plug-in}*
+
+#####Service
+
+A service is a self-contained logical representation of a business activity that has a specific and repeatable outcome. It can be composed of other services and appears to consumers as a black box. An example of service is a *PatientQueryService* to search for patients by parameter.
+
+All business logic must be encapsulated in service components and *must not be entities or model classes*. Entity classes must be anemic.
+
+#####Command
+
+A command contains the intent and data which service components require to act on a request returning a response. An example of a command is *CreatePatient* and would contain demographics data required to complete the command, returning a response of the new patient's identifier. 
+
+If a command is purely data, such as patient demographics, the command should simply extend the data class. For example, the *CreatePatient* command class should extend the *Patient* class.
+
+Commands can also be composed of objects, for example, if a patient is being associated with a physician, the command might look as follows:
+
+    class AssociatePractitionerWithPatientCommand {
+
+        public Patient patient
+        
+        public Practitioner practitioner
+        
+    }
+
+Extension or composition are equally valid, with extension being slightly preferred as it will have cleaner syntax:
+
+    // Extended
+    ExtendedCommand foo = new ExtendedCommand
+    foo.givenName = "Joe"
+    foo.lastName = "Bloggs"
+    
+    // Composed
+    ComposedCommand bar = new ComposedCommand
+    bar.patient.givenName = "Joe"
+    bar.patient.lastName = "Bloggs"
+
+#####Dispatcher
+
+A dispatcher, shown in \figref{App:Dispatcher}, is the entry point to transferring Commands from the client caller to the handler(s) for that command type. Business logic that is common to handling all commands should be added to the dispatcher, such as logging, exception handling and asychronous execution. An example of a dispatcher is one which uses Spring events and event handlers to dispatch and handle messages.
+
+\figTopPageWidth{App:Dispatcher}{Application Component: Dispatcher}{ADD_Dispatcher.pdf}
+
+An application should generally only have one instance of a dispatcher to ensure that all commands are executed in the same way.
+
+During development, dispatchers can be mocked so that portions of the application can be worked on in isolation -- this is most important in unit testing.
+
+If necessary, a dispatcher can be implemented that places commands on message queues to be handled by other nodes in the system rather than making direct method calls. This allows the application tier to be broken apart and distributed when appropriate. Other types of RPC mechanisms could also be used, this is not limited to only message queue based transports.
+
+#####Command Handler
+
+A method that handles a Command of a specific type in order to process the request and return a response to the caller.
+
+Handlers for similar commands should be methods of the same class.
+
+Generally, command handlers should be stateless. If the state is important in processing, a context should be passed as a data member of the command, for example:
+
+    class AddPatientToCacheCommand {
+    
+        public Cache context
+    
+        public Patient patient
+        
+    }
+
+In the very exceptional cases that a command hanlder cannot be stateless (*this should be avoidable at all costs!*), then it needs to be:
+
+    * Thread-safe
+    * Lock data optimistically and recover gracefully from failure
+    * Designed to execute asynchronously to ensure it 'plays nicely' in a distributed deployment
+    
+A command handler must always return a value, that should be an object type. For example, the result of a *CreatePatientCommand* should be a *CreatePatientCommandResponse* or a *GenericCommandResponse* which only contains a status code.
+
+#####Command History Queue
+
+The dispatcher contains a queue of commands that have been executed by the dispatcher. This can be used in two ways: 
+
+1. Synchronise the operations from one system to another by replaying the commands from one system into another resulting in the same end state
+2. Rollback or undo commands, possibly as part of a long running process (or *Saga*)
+
+The queue must be *First In First Out* and should be synchronised to ensure it is thread-safe. The command queue should be durable and held on disk to avoid bloating in memory.
+
+When there are more than one application tier node, the command queue should be backed by a message queue that is shared amongst all nodes. This will ensure that commands are globally consistent across all nodes.
+
+The contents of the queue can be periodically written to a command log which would allow it to be replayed into another system. This could be done using a message queue for example.
+
+#####Finder
+
+Read and query operations are handled by *Finders only*. The results returned by a finder are read-only and any modifications will be lost, unless they are committed to a *Repository* by dispatching a write command.
+
+CQRS\cite{CQRS} requires that read operations are completly separate to write operations. This has the following benefits:
+
+* The components used for reading and writing are clearly separate and cannot be misused
+* The areas of the applications reading data are clearly indentifiable from those that write data
+* Indexes can be maintained for fast read operations, containing only data that is searchable and defined by the limited Finder interface parameters
+
+Finders are generally accessed directly and do not require to be invoked by a command. This is because they do not change the state of the application.
+
+#####Repository
+
+Create, write and delete operations are handled by *Respositories only*. The result of operations is a unique identifier and status code. All queries and read operations must be handled by a *Finder*. Repositories may contain a *protected* method to retrieve a single item by its primary key, but this method *may not be public* as responsibility for handling reads lies with *Finders*.
+
+CQRS\cite{CQRS} requires that write operations are completly separate to read operations. This has the following benefits:
+
+* Not all data written needs to be searchable
+* Data written to repositories can be treated as immutable documents that can only change by being replaced
+
+Repositories *should never be used directly* and should be used from command handler methods *only*. This is because all requests to create, commit or remove data should be logged in the Command History.
+
+#####Event Publisher
+
+A service component, shown in \figref{App:EventPublisher}, that contains a list of event consumers who will be notified when an event is published. Events should be published from Command Handlers after their work is complete and they should generally not fail if events throw exceptions, although in rare cases they may need to fail with an exception or return an error code.
+
+\figTopPageWidth{App:EventPublisher}{Application Component: Event Publisher}{ADD_EventPublisher.pdf}
+
+#####Event Consumer
+
+A method which consumes a published event. If the consumer fails, it should fail gracefully and throw an exception to be handled by the event publisher.
+
+Event consumers will execute in the order in which they were registered -- there can be no guarantee of event consumer execution order.
+
+#####Using XDS with VNA as Primary Store
+
+In some deployments, an organisation might want to store all clinical data created by OpenEyes in a Vendor Neutral Archive (VNA) to enable easy clinical data sharing across their organisation using standards-based documents.
+
+\Figref{App:CoreComponentsWithXDS} shows how the application should store data in a VNA using an implementation of Finders and Repositories that back onto a VNA via XDS web services.
+
+\figTopPageWidth{App:CoreComponentsWithXDS}{Application Tier: Core Components with IHE XDS as Primary Integration Store}{ADD_Application_Tier_with_XDS.pdf}
+
+All data would have to be stored as HL7 CDA XML documents along with extracted metadata which would be used by Finders for queries.
+
+Configuration data, static data and terminology/value sets would still be stored in OpenEyes repositories as this data is not clinical data about the patient. All documents stored in the VNA are included in the document itself and are computable by external parties without access to OpenEyes.
 
 ####User Session
 
@@ -435,9 +852,9 @@ The user's session allow state information to be shared between components over 
 
 A periodic handler should be executed to clear stale sessions from the datastore.
 
-####Core Service Tier Components
+#### Services
 
-This section contains a list of the core service tier components:
+This section contains a list of services in the service tier:
 
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
@@ -447,101 +864,749 @@ This section contains a list of the core service tier components:
 \hline
 \endhead
 
-Component                                    & \\
+Audit Service                              & Provides methods to log audit events. \\
 \hline
 
-Service                                      & \\
+Authentication Service                     & This service authenticates the validity of a user's credentials. It can also validate system users with API keys or proxy tickets. \\
 \hline
 
-Command                                      & \\
+Authorisation Service                      & Verifies that an authenticated user has access to a controlled resource. \\
 \hline
 
-Dispatcher                                   & \\
+User and Group Management Service          & Manages users, groups and group membership. \\
 \hline
 
-Command Handler                              & \\
+User Session Service                       & Manages user sessions, including forced termination. \\
 \hline
 
-Command History Queue                        & \\
+User Profile Service                       & Manages the user's profile settings and preferences. \\
 \hline
 
-Finder                                       & \\
+User Support Service                       & Allows users to submit support requests directly from the application, this includes automated system users. \\
 \hline
 
-Repository                                   & \\
+Document Service                           & Manages the storage of data documents in the system, including writing, versioning, synchronising and extracting metadata. \\
 \hline
 
-Event Publisher                              & \\
+Document Repository                        & Provides methods for storing documents as well as versioning, locking and retrieving documents. \\
 \hline
 
-Event Consumer                               & \\
+Metadata Repository                        & Provides methods for querying for metadata, as well as creating and replacing metadata. \\
+\hline
+
+Terminology Service                        & The terminology service provides a standardised was of querying for coded terms that can be flat lists, trees or graphs. \\
+\hline
+
+Configuration Service                      & Manages the configuration of the application. In most cases other parts of the application read from this service to obtain settings of how they should operate. If an authorised user changes the application configuration, it is done in this service. \\
+\hline
+
+Workflow Management Service                & Provides configured application behaviour as workflows in BPMN XML. Also used to create, modify and delete existing workflows in the system. \\
+\hline
+
+Workflow Configuration Service             & Manages the definition of workflows that are available to the user, including the definition of each step. \\
+\hline
+
+Element Service                            & Provides methods and views to render read-only and editable views of element data. \\
+\hline
+
+Form Editor Service                        & Provides methods to manage user-defined forms, as well as methods to render them on the client, including print views. \\
 \hline
 
 \end{longtable}
 \end{footnotesize}
 
 
-\figTopPageWidth{App:CoreComponents}{Application Tier: Core Components}{ADD_Application_Tier.pdf}
+#####Audit Service
 
-\lipsum[2]
+The audit service provides methods for client code to log the following:
 
-\figTopPageWidth{App:CoreComponents}{Application Tier: Core Components Message Sequence Chart for Patient Components}{ADD_Application_Tier_Msg_Seq.pdf}
+* Application events
+    * Information
+    * Warnings
+    * Errors
+    * Exceptions
+* Security events
+    * Access requests
+    * Resource access
+    * Authentication events
+        * Login
+        * Failed login attempts
+        * Logout
+        * Proxy Tickets
+    * Session events
+        * Session Timeout
+        * Session Terminated
+    * Profile
+        * Password reset requested
+        * Password changed
+        * Account suspended
+        * Account unsuspended
+    * Group membership changes
 
-\lipsum[3]
+It is essential that logs do not contain:
 
-#####Using XDS with VNA as Primary Store
+* Confidential or sensitive (e.g. VIP) information
+* Patient identifiable data
+* Security information
+    * Passwords
+    * Authentication tokens
+* Unnecessary information about the internal system
 
-\todo{VNA, XDS, primary data store}
-\lipsum[1-2]
+The audit service should have the following interface:
 
-\figTopPageWidth{App:CoreComponentsWithXDS}{Application Tier: Core Components with IHE XDS as Primary Integration Store}{ADD_Application_Tier_with_XDS.pdf}
+\begin{lstlisting}
+    interface AuditService {
+
+        void createAuditEntry(String source, LogLevel logLevel, String message)
+        void createAuditEntry(String source, LogLevel logLevel, String format, ...)
+
+    }
+\end{lstlisting}
+    
+Where:
+
+* **source** -- the source of the audit log entry, this must be the fully qualified class name and method name in the format *CLASS_NAME.METHOD_NAME* for example, *uk.org.openeyes.services.PatientService.addPatient*
+* **logLevel** -- the severity of the log entry from the following conventions\footnote{These follow log4j conventions and are common to many logging systems}:
+    * **INFO** - informational only, no action should be taken
+    * **WARN** -- warning, action is required but not immediately
+    * **ERROR** -- an error has occurred requiring action
+    * **FATAL** -- a very error has occurred and requires immediate action
+    * **DEBUG** -- fine-grained information used only for debugging and troubleshooting
+    * **TRACE** -- a lower-level than debug for intense troubleshooting
+* **message** -- a string message that is written directly to a log
+* **format** -- a format string which will format an indefinite number of parameters into a string message to log
+
+The audit service must have configuration options to:
+
+* Set the log level
+* Define logging locations, including file, syslogd, SQL database table
+* Filters for different sources
+
+There will be one configuration set for the entire system.
+
+#####Authentication Service
+
+This service provides methods to authenticate a security principal (such as a user) as their supplied credentials to establish their identity. The principal must be a user of the system or another authorised system or service.
+
+The authentication service will have the following interface:
+
+\begin{lstlisting}
+    interface AuthenticationService {
+
+        AuthenticationResult login(Authentication authentication)
+        AuthenticationResult login(String username, String password)    // Convenience method
+
+        AuthenticationResult logout(SecurityContent context)
+        AuthenticationResult logout()                                   // Convenience method
+
+        // Proxy tickets
+        ProxyTicket getTicket(SecurityContext context, ProxyTicketRequest request)
+        void destroyTicket(ProxyTicket ticket)
+    }
+\end{lstlisting}
 
 
-#####Component
-\todo{Add description}
-\lipsum[1]
+Where:
 
-#####Service
-\todo{Add description}
-\lipsum[1]
+* **Authentication** -- a class which holds a the Security Principal (e.g. username), Credentials (e.g. password) and other information (e.g. Windows Domain) required for authentication.
+* **AuthenticationResult** -- the result of an authentication operation:
+    * **Status** --  contains a value of:
+        * **SUCCESS** -- Operation succeeded
+        * **FAILURE** -- Operation failed
+    * **Message** -- a localised user displayed result of the authentication operation
+* **SecurityContext** -- the current user's security context, held as a singleton in the user's session
 
-#####Command
-\todo{Add description}
-\lipsum[1]
+#####Authorisation Service
 
-#####Dispatcher
-\todo{Add description}
-\lipsum[1]
-\figTopPageWidth{App:Dispatcher}{Application Component: Dispatcher}{ADD_Dispatcher.pdf}
+This service will determine if the current security principal has sufficient priviledges to access a resource.
 
-#####Command Handler
-\todo{Add description}
-\lipsum[1]
+It will have the following interface:
 
-#####Command History Queue
-\todo{Add description}
-\lipsum[1]
+\begin{lstlisting}
+    interface AuthorisationService {
 
-#####Finder
-\todo{Add description}
-\lipsum[1]
+        AuthorisationResult authorise(Object resource, SecurityContext context)
+        boolean tryAuthorise(Object resource, SecurityContext context)  // Convenience method
+        boolean tryAuthorise(Object resource)                           // Convenience method
 
-#####Repository
-\todo{Add description}
-\lipsum[1]
+    }
+\end{lstlisting}
 
-#####Event Publisher
-\todo{Add description}
-\lipsum[1]
 
-#####Event Consumer
-\todo{Add description}
-\lipsum[1]
+Where:
 
-#####Event Publisher
-\todo{Add description}
-\lipsum[1]
-\figTopPageWidth{App:EventPublisher}{Application Component: Event Publisher}{ADD_EventPublisher.pdf}
+* **resource** -- the resource the security principal wishes to access, this is generally a string describing the fully qualified resource, such as "uk.org.openeyes.resources.patient.create"
+* **AuthorisationResult** -- the result of an authorisation operation:
+    * **Status** --  contains a value of:
+        * **SUCCESS** -- Operation succeeded
+        * **FAILURE** -- Operation failed
+    * **Message** -- a localised user displayed result of the authentication operation
+* **SecurityContext** -- the current user's security context, held as a singleton in the user's session
+
+The authorisation service will need to ensure that the security principal has membership of the role group that is mapped to the resource name. For example, a role group called *Demographic Administrators* must be mapped in configuration settings to the *uk.org.openeyes.resources.patient.add* resource. An example configuration should look as follows:
+
+\begin{lstlisting}
+    uk.org.openeyes.resources.patient.create = "Demographic Administrators"
+    uk.org.openeyes.resources.patient.update = "Demographic Administrators"
+    uk.org.openeyes.resources.patient.delete = "System Administrators"
+    uk.org.openeyes.resources.patient.read = "Demographic Administrators", "OpenEyes Users"
+\end{lstlisting}
+
+    
+The named groups must exist as LDAP groups and may be required to be stored as fully qualified domain names, for example:
+
+\begin{lstlisting}
+    uk.org.openeyes.resources.patient.create = "o=openeyes.org.uk,ou=Hospital A,ou=Clinic 123,cn=Demographic Administrators"
+\end{lstlisting}
+
+If the group name is not fully qualified, the directory root will be used by default.
+
+#####User and Group Management Service
+
+This service manages users, groups and group membership which are stored in an external LDAP directory.
+
+**Important:** the user who is managing users, groups and group membership ***must have sufficient permissions*** to manage these objects in the external directory. This can be set in the security policies of the directory.
+
+If an organisation does not want users to be able to modifiy, then they must adjust the security policies of the directory to limit general users to only have read and query permissions on all directory objects.
+
+\begin{lstlisting}
+    interface UserManagementService {
+    
+        boolean canCurrentUserManageUsers() // true if the user can manage directory user objects
+
+        void create(User user) throws UserManagementException
+        void update(User user) throws UserManagementException
+        void delete(User user) throws UserManagementException
+
+    }
+
+    interface GroupManagementService {
+
+        boolean canCurrentUserManageGroups() // true if the user can manage directory group objects
+
+        void create(Group group) throws GroupManagementException
+        void update(Group group) throws GroupManagementException
+        void delete(Group group) throws GroupManagementException
+
+    }
+
+    interface GroupMembershipManagementService {
+
+        boolean canCurrentUserManageGroupMembership() // true if the user can manage directory membership group objects
+
+        List<User> list(Group group) throws GroupMembershipManagementException
+        List<Group> list(User user) throws GroupMembershipManagementException
+        void create(User user, Group group) throws GroupMembershipManagementException
+        void delete(User user, Group group) throws GroupMembershipManagementException
+        void clearAllMembership(Group group) throws GroupMembershipManagementException
+
+    }
+\end{lstlisting}
+
+
+#####User Session Service
+
+This service manages a user's session that is created when a user authenticates:
+
+\begin{lstlisting}
+    interface UserSessionService {
+
+        UserSession get(User user) throws UserSessionException
+        void terminate(UserSession session) throws UserSessionException
+
+    }
+\end{lstlisting}
+
+Where:
+
+* **get** -- creates a new session if one doesn't exist, otherwise returns the requested user's session. Users will only be able to request their own sessions unless they have a role of *uk.org.openeyes.roles.sessions.administrator*
+
+#####User Profile Service
+
+This service allows user's to manage their profiles, including:
+
+* Display name
+* E-mail address
+* Contact details
+* Language preferences
+* Application preferences
+
+Plugins are able to extend *UserProfile* to allow custom settings for each user namespaced by plugin.
+
+It is defined as follows:
+
+\begin{lstlisting}
+    interface UserProfileService {
+
+        UserProfile get(User user)
+        void update(UserProfile profile)
+        void clear(User user)
+        
+        String requestPasswordReset(User user)
+        void completePasswordReset(String secureToken, Credential credential)
+
+    }
+\end{lstlisting}
+
+Where:
+
+* **get** -- gets the user's profile. Users will only be able to request their own sessions unless they have a role of *uk.org.openeyes.roles.profile.administrator*
+
+* **secureToken** -- an encrypted UUID identifying the password reset request that must match in order to set a user's credentials to the supplied value in **credential**
+
+
+#####User Support Service
+
+This service allows the user to raise a support ticket in an external support ticketing system, such as JIRA, Bugzilla, HP Service Manager. It is defined as follows:
+
+\begin{lstlisting}
+    interface UserSupportService {
+
+        void create(UserSupportProvider supportProvider, Ticket ticket)
+        void update(UserSupportProvider supportProvider, Ticket ticket)
+        void delete(UserSupportProvider supportProvider, Ticket ticket)
+        List<SupportTicket> getAll(UserSupportProvider supportProvider, User user, Paging paging)
+        List<SupportTicket> getAll(UserSupportProvider supportProvider, TicketQuery query, Paging paging)
+
+    }
+    
+    class UserSupportProvider (
+    
+        UUID id                    // Provider unique id
+        String name                // Display name
+        String description         // Text description
+
+        String createURL           // URL to create a ticket
+        String updateURL           // URL to update a ticket
+        String deleteURL           // URL to delete a ticket
+        
+        String remoteProjectId     // Remote project name
+        String titleFormatString   // Issue title format string
+        
+        Credential credential      // Optional remote credentials
+    )
+\end{lstlisting}
+
+Optional remote credentials can be provided, if null, the user will asked to provide credentials.
+
+#####Document Finder
+
+This finder provides a mechanism for querying for documents using metadata. Once found, the underlying document can be retrieved from the *Document Service*.
+
+\begin{lstlisting}
+    interface GenericFinder<E, Q> {
+
+        List<E> query(Q query, Paging paging)
+    }
+
+    interface DocumentFinder extends GenericFinder<DocumentMetadata, DocumentQuery> {
+
+        List<DocumentMetadata> query(DocumentQuery query, Paging paging)
+
+    }
+\end{lstlisting}
+
+#####Document Service
+
+This service provides methods for managing documents and is defined as follows:
+
+\begin{lstlisting}
+    interface DocumentService throws SecurityException {
+    
+        // CRUD operations
+        UUID create(Document document) throws DocumentCommitException
+        void update(Document document, Version version) throws DocumentCommitException
+        void update(Document document)  // Increments version automatically
+        void delete(Document document) throws DocumentDeleteException
+        void delete(UUID documentId) throws DocumentDeleteException
+        void destroy(Document document)
+        void destroy(UUID documentId)
+        
+        
+        // Explicit exclusive document access
+        boolean lock(Document document)
+        void unlock(Document document)
+        boolean isLocked(Document document)
+        
+        // Simple retrieve
+        Document get(UUID documentId)
+        
+        // Access Control Lists
+        List<ACL> getACL(Document document)
+        List<ACL> getACL(UUID documentId)
+        void setACL(Document document, List<ACL> acl)    
+    }
+\end{lstlisting}
+
+#####Document Repository
+
+This respository stores documents in a NoSQL database providing methods to:
+
+* Create
+* Retrieve
+* Update
+* Delete (soft)
+* Destory (hard delete)
+* Get Access Control Lists
+* Set Access Control Lists
+* Exclusive access management
+
+The respository has the following definition:
+
+\begin{lstlisting}
+    interface GenericRepository<T, E> throws SecurityException {
+    
+        E get(T entityId)
+        T create(E entity)
+        void update(E entity)
+        void update(E entity, Version version)
+        void delete(E entity)
+        void delete(T entityId)
+        void destroy(E entity)
+        void destroy(T entityId)
+        
+        List<ACL> getACL(E entity)
+        List<ACL> getACL(T entityId)
+        void setACL(E entity, List<ACL> acl)    
+    }
+    
+    interface DocumentRespository extends GenericRespoitory<UUID, Document> {
+    
+        // Explicit exclusive document access
+        boolean lock(Document document)
+        void unlock(Document document)
+        boolean isLocked(Document document)
+    }   
+\end{lstlisting}
+
+#####Metadata Repository
+
+This repository stores metadata extracted from documents and derived from other metadata. It has the following definition:
+
+\begin{lstlisting}
+    interface MetadataRepository<M> extends GenericRepository<UUID, M> {
+    
+    }
+\end{lstlisting}
+
+Metadata is treated as a NoSQL unstructured document that has a concrete entity type in the application.
+
+#####Terminology Service
+
+These services provide methods from querying and managing terminology such as:
+
+* SNOMED
+* ICD9
+* ICD10
+* LOINC
+* oids
+* local terminology:
+    * clinic codes
+    * department codes
+    * billing codes
+* national termonology:
+    * UK
+        * GMC codes
+        * GP Practice codes
+        * CCG codes
+* application terminology
+    * settings
+    * messages
+* plugin terminology
+        
+The services are defined as follows:
+
+\begin{lstlisting}
+    interface TerminologyService {
+    
+        List<Term> query(TermQuery query, Paging paging)
+    
+    }
+    
+    interface TerminologyAdminService {
+    
+        List<Term> getAll(TerminologySource terms, Paging paging, boolean includeDeleted = false)
+        void create(TerminologySource terms, Term term)
+        void update(TerminologySource terms, Term term)
+        void delete(TerminologySource terms, Term term)
+        void destroy(TerminologySource terms, Term term)
+    
+        List<ACL> getACL(Term term)
+        void setACL(Term term, List<ACL> acl)    
+        void setACL(TerminologySource terms, List<ACL> acl)  // Set ACLs on all
+    }
+\end{lstlisting}
+
+#####Configuration Service
+
+The following service allows configuration settings to be read and set from inside the application:
+
+\begin{lstlisting}
+    interface ConfigurationService {
+    
+        ConfigurationEntry get(String path)
+        List<ConfigurationEntry> get(String pathFilter, Paging paging)
+        
+        void set(String path, ConfigurationEntry entry)
+        
+    }
+\end{lstlisting}
+
+The calling user must have appropriate roles for the configuration entry.
+
+#####Workflow Management Service
+
+This service manages workflow instances and their state. It is defined as follows:
+
+\begin{lstlisting}
+    interface WorkflowManagementService {
+    
+        // Retrieve a workflow
+        Workflow get(UUID workflowId)
+        List<Workflow> find(String name, Paging paging)
+        
+        // Create, pause and destroy workflow instances
+        WorkflowInstance create(Workflow workflow)
+        WorkflowStatus destroy(WorkflowInstance instance)
+        WorkflowStatus pause(WorkflowInstance instance)
+    
+        // Workflow step management
+        WorkflowStatus next(WorkflowInstance instance)
+        WorkflowStatus prev(WorkflowInstance instance)
+        WorkflowStatus abort(WorkflowInstance instance, String reason)
+    
+        // Get status by instance, workflow type or principal (user)
+        WorkflowStatus getStatus(WorkflowInstance instance)
+        List<WorkflowStatus> getAllStatuses(Workflow workflow)
+        List<WorkflowStatus> getAllStatuses(SecurityPrincipal principal, WorkflowStatusCode status = ACTIVE)
+    
+    }
+
+    class WorkflowStatus {
+    
+        Workflow workflow
+        WorkflowStep currentStep
+        
+        WorkflowStatusCode status
+        String message
+
+    }
+\end{lstlisting}
+
+Workflows are authored using the Workflow Configuration Service.
+
+
+#####Workflow Configuration Service
+
+This service manages the composition of workflows and is defined as follows:
+
+\begin{lstlisting}
+    interface WorkflowConfigurationService {
+    
+        List<Workflow> getAll(Paging paging, boolean includeDeleted = false)
+        List<Workflow> find(String name, Paging paging)        
+        
+        Workflow get(UUID workflowId)
+        Workflow get(UUID workflowId, Version version)
+        
+        void create(Workflow workflow)        
+        void update(Workflow workflow)
+        void update(Workflow workflow, Version version)
+        void delete(Workflow workflow)
+        void destroy(Workflow workflow)
+        
+        Workflow duplicate(Workflow workflow) // Same workflow with new id
+        
+        List<ACL> getACL(Workflow workflow)
+        void setACL(Workflow workflow, List<ACL> acl)    
+    }
+\end{lstlisting}
+
+Each workflow object will contain a definition of:
+
+* Unique id
+* Name
+* Description
+* List of states and allowed state transitions
+* Tree of steps
+    * Step content
+    * Branch conditions
+    * State transitions
+
+Workflow steps must be stored in a format that can be rendered as a *BPMN User Task*\footnote{\url{http://www.omg.org/spec/BPMN/} and at the time of writing \url{http://www.omg.org/spec/BPMN/2.0.2/}}, for the following reasons:
+
+* Defintion is based on an open standard
+* Workflows can be designed by Business Analysts using BPMN which can be imported into the platform as computable workflow definitions
+* Visualised as flow diagrams with swimlanes
+* Future functionality can be added that incorporates a web-based BPMN editor
+
+The IHE takes a slightly different apporach in the XDS specification\cite{IHEXDS} where workflow steps are defined as *Human Tasks* from the BPEL Standard\cite{OASIS-ws-humantask}. *WS-HumanTask* is more verbose than the BPMN *User Task*, however the content from a *User Task* can be easily stored in a *WS-HumanTask*, making workflow steps compatible with IHE Cross Domain Workflows (XDW) profile\cite{IHEXDW}.
+
+#####Element Service
+
+This service manages the definition of elements that are available in each workflow step:
+
+\begin{lstlisting}
+    interface ElementService {
+    
+        List<Element> getAll(Paging paging, boolean includeDeleted = false)
+        List<Element> get(ElementQuery query, Paging paging, boolean includeDeleted = false)
+        
+        Element get(UUID elementId)
+        Element get(UUID elementId, Version version)
+        
+        void create(Element element)
+        void update(Element element)
+        void update(Element element, Version version)
+        void delete(Element element)
+        void destroy(Element element)    
+    
+    }
+    
+    // The base class for all elements
+    abstract class Element {
+    
+        UUID id
+        String name
+        String description
+        Version version
+    
+    }    
+    
+    // An element composed of other elements
+    abstract class CompositeElement extends Element {
+    
+        OrderedTree<Element> items
+    
+    }
+    
+\end{lstlisting}
+
+Elements must extend the base *Element* class and can extend other element types or composites.
+
+Elements will contain all attributes required to render the element on the front-end application, however, they must only contain data. All rendering must be handled by the front-end application.
+
+#####Form Editor Service
+
+This service provides the user a mechanism of defining their own forms that can be used as elements in workflows or as forms elsewhere in custom plugins. It is defined as follows:
+
+\begin{lstlisting}
+    interface FormEditorService {
+    
+        List<Form> getAll(Paging paging, boolean includeDeleted = false)
+        
+        Form get(UUID formId)
+        Form get(UUID formId, Version version)
+        
+        void create(Form form)
+        void update(Form form)
+        void update(Form form, Version version)
+        void delete(Form form)
+        void destroy(Form form)    
+
+        List<FormRenderer> getRenderers(Form form)
+        List<FormRenderer> getRenderers(Form form, String outputMIMEType)
+        void registerRendered(FormRenderer renderer)
+    }
+    
+    class LocalizedValue {
+    
+        Locale locale
+        Object value
+        
+        T getValue<T>() { return (T)value; }
+    }
+
+    class Form implements FormItem {
+    
+        UUID id
+        Version version
+        Map<Locale, LocalizedValue> name
+        Map<Locale, LocalizedValue> description
+        
+        List<FormField> items
+        
+        FormMetadata metadata
+    
+    }
+    
+    class FormField implements FormItem {
+    
+        UUID id
+        Map<Locale, LocalizedValue> name
+        Map<Locale, LocalizedValue> description
+        FormFieldValue value
+        
+        List<FormField> items
+    
+    }
+    
+    class FormFieldValue {
+    
+        Map<Locale, LocalizedValue> caption
+        LocalizedValue value
+        ValueFormatter formatter = null  // Converts to and from strings for rendering
+    
+    }
+    
+    class FormMetadata {
+    
+        List<FormParticipant> participants
+        List<Subject> subjects
+        DateTime createOn
+        User createdBy
+        DateTime modifiedOn
+        User modifiedBy
+        ...
+    }
+    
+    interface FormItem {
+    
+        UUID id
+        Map<Locale, LocalizedValue> name
+        Map<Locale, LocalizedValue> description
+        FormFieldValue value
+        
+        List<FormField> items
+    
+    }
+    
+    // Renderer prototype
+    interface FormRenderer<T> {
+    
+        UUID id
+        String name
+        String description
+        String outputMIMEType
+        T render(Form form)
+    
+        protected abstract T render(Form form)
+    }
+    
+    // Renderers
+    class FormRendererAngularJS extends FormRenderer<Json> { ... }
+    class FormRendererPDF extends FormRenderer<PDF> { ... }
+    class FormRendererHTMLBootstrap extends FormRenderer<Html> { ... }
+    class FormRendererDocX extends FormRenderer<DocX> { ... }
+    class FormRendererODF extends FormRenderer<ODF> { ... }
+    class FormRendererCDA extends FormRenderer<CDA> { ... }
+    class FormRendererJSON extends FormRenderer<JSON> { ... }
+    class FormRendererCSV extends FormRenderer<CSV> { ... }
+    
+\end{lstlisting}
+
+The following form renderers should be created by default:
+
+* **AngularJS** -- renders the form data as JSON which can be used in AngularJS as an element
+* **PDF** -- renders to PDF for read-only views and formatted printing
+* **Html** -- HTML forms using form styles such as Bootstrap CSS
+* **Microsoft Word docx** -- renders read-only view to a Microsoft *docx* format for external editing and inclusion in other documents or reports
+* **Open Document Format** -- renders read-only view as an Open Document Format *odf* for external editing and inclusion in other documents or reports
+* **CDA** -- renders read-only view to a CDA document, with coded sections and attributes where available
+* **JSON** -- renders read-only data as JSON
+* **CSV** -- redners read-only values as CSV files for raw data output for import into other applications such as Microsoft Excel
+
+Additional renderers can be added as plugins and registered with the service.
 
 ###Integration Tier
 
@@ -734,32 +1799,39 @@ This section contains a list of deployment components necessary to provision the
 \hline
 \endhead
 
-Development Environment Setup Scripts                    & \\
+Development Environment Setup Scripts                    & Creates a development environment from scratch building all infrastructure components and downloading development artefacts required according to a recipe. \\
 \hline
 
-Development Environment Tear-down Scripts                & \\
+Development Environment Tear-down Scripts                & Tears down all automatically created infrastructure. \\
 \hline
 
-Continuous Integration Environment Setup Scripts         & \\
+Continuous Integration Environment Setup Scripts         & Creates a CI test environment from scratch building all infrastructure components and downloading any artefacts required according to a recipe. \\
 \hline
 
-Continuous Integration Environment Tear-down Scripts     & \\
+Continuous Integration Environment Tear-down Scripts     & Tears down all automatically created infrastructure. \\
 \hline
 
-Production Environment Setup Scripts                     & \\
+Production Environment Setup Scripts                     & Creates a production environment from scratch building all infrastructure components and downloading production artefacts required according to a recipe. \\
 \hline
 
-Production Data Configuration Script                     & \\
+Production Data Configuration Script                     & Configures the production environment using configration data. Used for initial loading and upgrades. \\
 \hline
 
-Production Data Transform and Load Script                & \\
+Production Data Transform and Load Script                & Transforms and loads data into a production environment. Used for initial loading and upgrades. \\
 \hline
 
-Production Environment Tear-down Scripts                 & \\
+Production Environment Tear-down Scripts                 & Tears down all automatically created production environment data. Note: this does not automatically preserve any production data, this must be done with a backup script.\\
 \hline
 
-Data Migration Scripts                                   & \\
+Data Backup Scripts                                      & Backs up all data in all infrastructure either for archival or migration. \\
 \hline
+
+Data Restore Scripts                                     & Restores all data from a backup, replacing all data that is currently there. \\
+\hline
+
+Data Migration Scripts                                   & Migrates data from one envirnoment to another, making use of backup and restore scripts. \\
+\hline
+
 
 \end{longtable}
 \end{footnotesize}

@@ -6,9 +6,18 @@ This section defines the business aspects of the architecture. The purpose of th
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the business architecture:
 
-* Deliver improved patient care
-* Deliver efficient and good value-for-money patient care
-* Improve the efficiency of organisations using OpenEyes
+\begin{footnotesize}
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+\input{goals-business-architecture}
+
+\end{longtable}
+\end{footnotesize}
+
 
 ##Actors
 
@@ -372,13 +381,23 @@ Organisation Data Centre   & Blue Square, Weybridge, UK         & A data centre 
 \end{longtable}
 \end{footnotesize}
 
+<!-- =========================================================================================== -->
+##License
+<!-- =========================================================================================== -->
 
+The following licenses will be used:
 
-##Actors, Roles and Location Matrices
+* All software components will be released with the GPLv3 license, with the exception of plugin code:
+    * All plugin interfaces will be released under a dual license of LGPL and MIT license to ensure that authors of plugins can protect their plugins using the license of their choosing and are not bound to license changes in OpenEyes as well as being commercially friendly for those who wish to charge for their plugins
+* All documentation, printed material, artwork and other text assets will be released with the Creative Commons Attribution-ShareAlike 4.0 Unported License
 
-The following figure shows the relationship between actors, roles and locations:
+All intellectual property and copyright for work developed will be attributed to the OpenEyes Foundation for core components.
 
-\todo{Actor-Role-Location Matrix}
+Any plugins and modules will be released under licenses chosen by authors. A dual license of LGPL and MIT licenses for any plugin interfaces and libraries requires for plugins, as well as tooling for release and buliding, will ensure this.
+
+The purpose of licensing OpenEyes as GPLv3 is to ensure that the core always remains open source. If anyone uses a modified version of OpenEyes, they are always entitled by the licensing terms to request the source code from the implementer, including modifications, which they are free to redistribute under the same license (for example, publishing to GitHub).
+
+The software can be modified and used internally as long as it is not distributed. The moment the implementation of this architecture is distributed, the user can request the code from the the implementor. This does mean that there is no obligation on modifiers of the code to place it in the public domain if they use it for their own internal purposes. However, when the attempt to distribute, either as a product or freely, there is an opportunity for the users to request the code and place it back in the public domain. This model relies on implementors being good citizens and users actively requesting source code when it is not published back into the public domain and publishing it.
 
 <!-- =========================================================================================== -->
 ##Clinical Use Cases

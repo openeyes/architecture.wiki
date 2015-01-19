@@ -6,11 +6,22 @@ This section defines the data aspects of the architecture. It includes descripti
 
 Recapping from \sectionref{preliminary:goals}, the following goals are specifically for the data architecture:
 
-* Use existing standards-based patterns where appropriate to ensure as much semantic interoperability as possible
-* Make use of existing frameworks and libraries
-* Be flexible and adaptable to change
+\begin{footnotesize}
+\begin{longtable}[c]{|p{.2\textwidth}|p{.4\textwidth}|p{.4\textwidth}|}
+\hline
+\textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
+\hline
+\endhead
+
+\input{goals-data-architecture}
+
+\end{longtable}
+\end{footnotesize}
+
 
 ##Documents and Metadata
+
+\label{DA:DocumentsAndMetadata}
 
 Healthcare data has been *document based* for as long as records of treatment have been written down. A document is the record of an encounter between a patient and one or more healthcare professionals. In most cases, one healthcare professional completes the entire record. In some use cases, a countersignature from a second healthcare professional is required.
 
@@ -58,7 +69,13 @@ Documents in this architecture will have the following properties:
     * Unique document identifier
     * Document version and instance identifier
     * Document schema and schema version
-    * Document status (active, deprecated, nullified\todo{Get full list of status values})
+    * Document status (based loosely on HL7v3 RIM *actStatus* codes):
+        * **active** -- The document is valid and active
+        * **new** -- The document has been newly created and is not active
+        * **draft** -- The document is being authored and is not active
+        * **cancelled** -- The document has been abandoned before becoming valid
+        * **nullified** -- The document was created in error and has been 'removed' and is treated as though it never existed, the document is retained for audit purposes only
+        * **obsolete** -- This document has been replaced by a new instance, with a reference to the new document
 * Content
     * Structured data that is validate by the schema defined in the header
 * Signatures
@@ -203,6 +220,506 @@ Integration is necessary to:
 * Manage data migration during upgrades and environment transitions
 
 Data integration components will form part of the service tier and will have the same properties as service tier components -- the most important being that they must stateless and able to gracefully recover from failure.
+
+###Metadata Extraction and Derived Data Mapping
+
+Metadata is extracted from documents after they have been committed to the document repository. The metadata extraction method must be aware of the document's schema and the target metadata structure.
+
+For example, Visual Acuity is captured in a variety of documents:
+
+* An IHE Eyecare C-CDA for a generic ophthalmic examination recorded in healthcare system A
+
+* A visual acuity captured using a device such as PEEK (Portable Eye Examination Kit) and posted to the HTTP REST API as a JSON document
+
+* An OpenEHR Visual Acuity archetype instance recorded in healthcare system B
+
+In this scenario, it is important for clinicians to see a graph of Visual Acuity over time, therefore the VAs from each of these documents need to be extracted and stored in a list of timestamped VAs for graphing and display.
+
+The first step is to extract the Visual Acuity from each document type. There will need to be a handler for each document type (as the schema is different) to convert the VA from the document representation into the metadata representation and commit it to the metadata repository (along with the timestamp and source document).
+
+The second step is to create the time-based list of Visual Acuities. This will involve scanning all VA metadata and updating a list of VAs held as an independent piece of metdata (of type list).
+
+In a third step, the average VA over the last 2 years could be calculated, by a moving average over the list of VAs per eye.
+
+From this scenario, it is clear that the following are important:
+
+* Metdata extractor per document type (or base type)
+
+* Salience of extractors and derived data handlers must be set correctly to achieve to correct result -- i.e. extracts must execute first, then derived data handlers, leaving a generic execution order of:
+    * Document commit -- 0 - 9999
+    * Metadata extractors -- 10000 - 99999
+    * Derived data extractors -- 100000+
+
+It is also important to note that the behaviour of the system will vary depending on the components used, as the order of processing each of the handlers will affect the metadata generated and data derived.
+
+##Document Standards
+
+This architecture will consider the following document standards:
+
+* **OpenEyes Document Schema** -- for elements and custom forms
+* **HL7 C-CDA** -- the HL7 Consolidate Clinical Document Architecture based on the HL7v3 RIM
+* **OpenEHR Archetypes** -- collaborately defined structures for storing healthcare data
+* **HL7 FHIR Documents** -- the newest HL7 standard, which will eventually replace HL7v3 RIM in the CDA standard
+
+There are many other document schemas, both public and proprietary, and they will be considered beyond the scope of this architecture. If necessary to a particular implementation, support can be implemented as a plugin.
+
+###OpenEyes Document Schema
+
+This document schema will be used to store the results of custom forms\footnote{There are document renderers and integration components that can convert the results of form submission to other standards such as CDA or OpenEHR archetypes.}.
+
+\begin{footnotesize}
+\renewcommand*{\arraystretch}{1.4}
+\begin{longtable}[c]{|p{.2\textwidth}|p{.8\textwidth}|}
+\hline
+\textbf{Term} & \textbf{Description} \tabularnewline
+\hline
+\endhead
+
+\Gls{aggregation} & \Glsdesc*{aggregation} \\
+\hline
+
+\Gls{canonical store} & \Glsdesc*{canonical store}  \\
+\hline
+
+\Gls{composition} & \Glsdesc*{composition} \\
+\hline
+
+\Gls{derivation} & \Glsdesc*{derivation} \\
+\hline
+
+\Gls{derived dataset} & \Glsdesc*{derived dataset} \\
+\hline
+
+\Gls{document} & \Glsdesc*{document} \\
+\hline
+
+\Gls{element} & \Glsdesc*{element} \\
+\hline
+
+\Gls{entity} & \Glsdesc*{entity} \\
+\hline
+
+\Gls{entry} & \Glsdesc*{entry}  \\
+\hline
+
+\Gls{fieldset} & \Glsdesc*{fieldset} \\
+\hline
+
+\Gls{fieldset definition} & \Glsdesc*{fieldset definition} \\
+\hline
+
+\Gls{projection} & \Glsdesc*{projection} \\
+\hline
+
+\Gls{section} & \Glsdesc*{section} \\
+\hline
+
+\Gls{schema} & \Glsdesc*{schema} \\
+\hline
+
+\end{longtable}
+\end{footnotesize}
+
+####Terminology
+
+The Terminology Service is a repository for terminology, that provides:
+	- Coding schemes, codes and their metadata
+    
+Codes and coding schemes will be administered through the OE admin screens. The HTTP API will provide lists of terminologies and terms:
+
+* A search filter allows auto-complete and admin support
+* Filter syntax could form basic of extensional VSDs (see below)
+
+####Value Sets (VS)
+
+The Terminology Service also provides Value Sets (VS), which are defined lists of values (coding + metadata) for use in validation and form generation on OE.
+
+- A Value Set Definition (VSD) is used to define the contents of a Value Set (VS)
+	- Intensional VSDs define the content using expressions
+		- The expression rules are dependent on the coding scheme being referenced
+		- Example: http://www.hl7.org/implement/standards/fhir/valueset.html#6.13.7.1
+	- Extensional VSDs define the content explicitly through a list of selected concepts
+    
+- VSDs will be administered through the OE admin screens
+
+- Each VSD has:
+	- ID: Unique identifier for the set
+	- Name (String): Unique human readable label for the set
+	- Metadata (TBD): Other information about the VSD
+	- Definition: Either selected concepts or expressions, depending on intensional or extensional
+    
+- An Expanded Value Set (EVS) is the result of resolving a VSD using the Terminology server
+	- It is read only
+	- We may want to include additional metadata in the EVS to support optgroup for example
+    
+- Building an extensional VSD
+	- A coding scheme, and concepts are selected from the Terminology server
+	- If a concept is required which is not available on the Terminology server then the user should be able to add the concept
+	- New coding schemes can also be created if required for local concepts
+		- Multiple "local" schemes are allowed to avoid a flat list of unrelated concepts on the Terminology server
+
+####Value Set Rules (VSR)
+
+Value Set Rules as used to define dynamic business rules not covered by schema. VSR will be administered through the administration area.
+
+VSR are stored and accessible via the Configuration Service. They apply to properties in the Data Schema (e.g. Anaesthetic Complications) as follows:
+    
+- When a rule matches, it returns an EVS
+
+- When multiple rules match, the first matching rule wins
+
+- When no rule matches the rule engine returns null
+	- This would result in just using the data schema to generate form field and validation
+    
+- Each property can have a default rule which always matches
+
+- The available parameters when defining a rule depend on the property's rule schema
+	- If a property has no explicit rule schema then it uses the default rule schema which provides access to common contextual
+	 information
+	 	- Site
+	 	- Firm
+	 	- Patient demographics
+	- Explicit rule schemas can be used to define related properties within an entry or section or more complex algorithms
+		- e.g. Valid anaesthetic Complications may depending on which Anaesthetic Type has been selected
+
+If using a rule parameter which identifies another schema property that is a coding, the UI should allow the user to pick the value(s) from the value set(s) currently defined for that property
+
+####Forms
+
+User defined forms can be constructed using:
+
+- Static schema (compiled)
+    - The data schema
+    - The form schema
+
+- Dynamic configuration
+    - The VSR
+    - Form configuration rules
+    
+- The data schema defined the overall form structure and field types. The form schema
+	- Allows default field types to be overridden with alternative widgets
+		- e.g. A dropdown may be replaced with a set of radio buttons or a textarea with a wysiwyg editor
+	- Allows field order to be overridden
+    
+- The VSR
+	- Defines the EVS used for coded fields
+    
+- Form configuration rules
+	- Provide additional configuration of widgets not relevant to business rules
+	- e.g. A diagnosis picker may allow any ophthalmic diagnosis to be selected (the VSR), but the widget my present an autocomplete field _and_ a dropdown list of "common" diagnoses. These common diagnoses my vary depending on location (such as subspecialty and firm).
+
+####Relevance to the HTTP API
+
+When documents are submitted to the API, they are validated using
+
+- **The data schema** -- validation for simple data types
+- **The VSR** -- validation of coded fields (based on EVS)
+
+Polymorphic fields are mapped to schema objects as follows:
+
+- Any polymorphic fields _must_ send the corresponding class name for that field in the document
+
+For example, a VA reading value is a "VA Value" which is abstract. If the submitted value is a Snellen value then the class name for "Snellen VA Value" must be submitted with the value. This will require a method of defining the mapping between the VA reading scale codings and the corresponding schema classes so that this info can be included in the form schema
+
+###HL7 C-CDA
+
+The IHE has published a set of C-CDA templates\cite{IHEEyecareCDA} as a supplement to the IHE Eyecare Profile\cite{IHEEyecareProfile} which define amongst others a Ocular Physical Exam (oid = 1.3.6.1.4.1.19376.1.12.1.2.5, section 6.3.2.5 of supplement document\cite{IHEEyecareCDA}), with example XML components of:
+
+\begin{lstlisting}[language=XML] 
+    <component>
+     <section>
+     <templateId root='1.3.6.1.4.1.19376.1.5.3.1.1.9.19'/>
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.6'/>
+     <id root=' ' extension=' '/>
+    <code code='10197-2' displayName='Physical finding of Eye'
+     codeSystem='2.16.840.1.113883.6.1' codeSystemName='LOINC'/>
+     <text>
+     Text as described above
+     </text>
+    <component>
+     <section>
+     :
+     <!-- Required if known Visual Acuity -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.7'/>
+     :
+     </section>
+     </component>
+     <component>
+    <section>
+     :
+     <!-- Required if known Vision Testing -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.8'/>
+     :
+    </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Refractive Measurements -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.9'/>
+     :
+     </section>
+    </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Lensometry Measurements -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.10'/>
+     :
+     </section>
+     </component>
+    <component>
+     <section>
+     :
+     <!-- Required if known Intraocular Pressure -->
+    <templateId root='1.3.6.1.4.1.19376.1.12.1.2.11'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Confrontation Visual Field -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.12'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Eye External -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.13'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Lacrimal -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.14'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Pupils -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.15'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Ocular alignment and motility -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.16'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Anterior Segment -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.17'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Posterior Segment -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.18'/>
+     :
+     </section>
+     </component>
+     <component>
+     <section>
+     :
+     <!-- Required if known Ancillary Testing -->
+     <templateId root='1.3.6.1.4.1.19376.1.12.1.2.19'/>
+     :
+     </section>
+     </component>
+
+     </section>
+    </component>
+\end{lstlisting}
+
+A visual acuity would be recorded as follows:
+
+\begin{lstlisting}[language=XML] 
+
+    <code code='260246004' displayName='Visual Acuity Finding' codeSystem='2.16.840.1.113883.6.96' codeSystemName='SNOMED CT'/>
+    <targetSiteCode code='362503005' displayName='Entire left eye' codeSystem='2.16.840.1.113883.6.96' codeSystemName='SNOMED CT'/>
+    <methodCode code='252973004' displayName='Snellen chart assessment' codeSystem='2.16.840.1.113883.6.96' codeSystemName='SNOMED CT'/>
+    <value xsi:type="PQ" value="6/6" unit="m"/> 
+
+\end{lstlisting}
+
+Information about the patient is recorded as follows:
+
+\begin{lstlisting}[language=XML] 
+	<recordTarget>
+		<patientRole>
+			<id extension="12345" root="2.16.840.1.113883.19"/>
+			<!-- Fake ID using HL7 example OID. -->
+			<id extension="111-00-1234" root="2.16.840.1.113883.4.1"/>
+			<!-- Fake Social Security Number using the actual SSN OID. -->
+			<addr use="HP">
+				<!-- HP is "primary home" from codeSystem 2.16.840.1.113883.5.1119 -->
+				<streetAddressLine>17 Daws Rd.</streetAddressLine>
+				<city>Blue Bell</city>
+				<state>MA</state>
+				<postalCode>02368</postalCode>
+				<country>US</country>
+				<!-- US is "United States" from ISO 3166-1 Country Codes: 1.0.3166.1 -->
+			</addr>
+			<telecom value="tel:(781)555-1212" use="HP"/>
+			<!-- HP is "primary home" from HL7 AddressUse 2.16.840.1.113883.5.1119 -->
+			<patient>
+				<name use="L">
+					<!-- L is "Legal" from HL7 EntityNameUse 2.16.840.1.113883.5.45 -->
+					<prefix>Mr.</prefix>
+					<given>Adam</given>
+					<given qualifier="CL">Frankie</given>
+					<!-- CL is "Call me" from HL7 EntityNamePartQualifier 2.16.840.1.113883.5.43 -->
+					<family>Everyman</family>
+				</name>
+				<administrativeGenderCode code="M" codeSystem="2.16.840.1.113883.5.1" displayName="Male"/>
+				<birthTime value="19541125"/>
+				<maritalStatusCode code="M" displayName="Married" codeSystem="2.16.840.1.113883.5.2" codeSystemName="MaritalStatusCode"/>
+				<religiousAffiliationCode code="1013" displayName="Christian (non-Catholic, non-specific)" codeSystemName="HL7 Religious Affiliation " codeSystem="2.16.840.1.113883.1.11.19185"/>
+				<raceCode code="2106-3" displayName="White" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC"/>
+				<ethnicGroupCode code="2186-5" displayName="Not Hispanic or Latino" codeSystem="2.16.840.1.113883.6.238" codeSystemName="Race &amp; Ethnicity - CDC"/>
+				<guardian>
+					<code code="GRFTH" displayName="Grandfather" codeSystem="2.16.840.1.113883.5.111" codeSystemName="HL7 Role code"/>
+					<addr use="HP">
+						<!-- HP is "primary home" from codeSystem 2.16.840.1.113883.5.1119 -->
+						<streetAddressLine>17 Daws Rd.</streetAddressLine>
+						<city>Blue Bell</city>
+						<state>MA</state>
+						<postalCode>02368</postalCode>
+						<country>US</country>
+						<!-- US is "United States" from ISO 3166-1 Country Codes: 1.0.3166.1 -->
+					</addr>
+					<telecom value="tel:(781)555-1212" use="HP"/>
+					<guardianPerson>
+						<name>
+							<given>Ralph</given>
+							<family>Relative</family>
+						</name>
+					</guardianPerson>
+				</guardian>
+				<birthplace>
+					<place>
+						<addr>
+							<state>MA</state>
+							<postalCode>02368</postalCode>
+							<country>USA</country>
+						</addr>
+					</place>
+				</birthplace>
+				<languageCommunication>
+					<languageCode code="fr-CN"/>
+					<modeCode code="RWR" displayName="Recieve Written" codeSystem="2.16.840.1.113883.5.60" codeSystemName="LanguageAbilityMode"/>
+					<preferenceInd value="true"/>
+				</languageCommunication>
+			</patient>
+\end{lstlisting}
+
+This architecture makes provision for mapping data out of CDA documents into internal metadata and derived data, as well as producing output CDA documents by using data integration and integration components.
+
+###OpenEHR Archetypes
+
+OpenEHR defines archetypes for eye care, which can be found at \url{http://www.openehr.org/ckm/#showProject_1013.8.24}, and currently contains clinical definitions for the following:
+
+* **Examination Findings - Pupils** -- Findings on physical examination of the pupils.
+
+* **Examination Findings - Ears** -- Findings observed during the physical examination of the ears.
+
+* **Intraocular pressure measurement** -- Intraocular pressure measurement of a single eye, normally using a tonometry device.
+
+* **Physical examination findings** -- Findings observed during the physical examination of a subject of care.
+
+* **Refraction assessment** -- Assessment of the refraction required to achieve optimal visual acuity.
+
+* **Refraction Details** -- Details of ocular refraction for both measurement and therapetic purposes.
+
+* **Visual acuity** -- Visual acuity is a measure of the spatial resolution of the visual processing system.
+
+* **Visual field measurement** -- Results of visual field testing / perimetry.
+
+\figWholePageSideways{DA:OpenEHRArchetypeVA}{OpenEHR Archetype for Visual Acuity}{OpenEHRArchetypeVA.pdf}
+
+The archetype that defines Visual Acuity is shown in \figref{DA:OpenEHRArchetypeVA}. This architecture makes provision for storing the OpenEHR archetype in its original document form and extracting metadata and derived data from the archetype's attributes.
+
+###HL7 FHIR Documents
+
+The HL7 FHIR document resources (*Composition*, *DocumentManifest*, *DocumentReference*) will eventually replace the HL7v3 RIM schema used in CDA templates and documents. FHIR documents, as with CDAs, are naturally human readable with coded components. As with CDA, the document is made up of *sections* with both text and coded components. FHIR Document Profiles will be used in the same way as CDA templates to define document types. An example of a *composition* is shown below:
+
+\begin{lstlisting}[language=XML] 
+    <?xml version="1.0" encoding="UTF-8"?><Composition xmlns="http://hl7.org/fhir">
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p>Consultation note for Henry Levin the 7th</p>
+        </div>
+      </text>
+        <identifier>
+          <system value="http://healthintersections.com.au/test"/>
+          <value value="1"/>
+        </identifier>
+        <date value="2012-01-04T09:10:14Z"/>
+        <type>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="11488-4"/>
+            <display value="Consult note"/>
+          </coding>
+        </type>
+        <status value="final"/>
+        <confidentiality>
+          <system value="http://ihe.net/xds/connectathon/confidentialityCodes"/>
+          <code value="1.3.6.1.4.1.21367.2006.7.101"/>
+          <display value="Clinical-Staff"/>
+        </confidentiality>
+        <subject>
+          <reference value="Patient/xcda"/>
+          <display value="Henry Levin the 7th"/>
+        </subject>
+        <author>
+          <reference value="Practitioner/xcda-author"/>
+          <display value="Robert Dolin MD"/>
+        </author>
+        <attester>
+          <mode value="legal"/>
+          <party>
+            <reference value="Practitioner/xcda-author"/>
+            <display value="Robert Dolin MD"/>
+          </party>
+        </attester>
+        <custodian>
+          <reference value="Organization/2.16.840.1.113883.19.5"/>
+          <display value="Good Health Clinic"/>
+        </custodian>
+      <section>
+        <title value="History of present illness"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="10164-2"/>
+          </coding>
+        </code>
+        <content>
+          <reference value="MedicationAdministration/example"/>
+        </content>
+      </section>
+    </Composition>
+\end{lstlisting}
+
+As with CDA and OpenEHR archetypes, this architecture supports the storage of FHIR documents as source documents, as well as extracting metadata and derived data using data integration and integration components.
+
+This area of the architecture will grow as the FHIR standard matures and more FHIR documents are profiled and released.
 
 ##Security
 

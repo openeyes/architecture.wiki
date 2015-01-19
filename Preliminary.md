@@ -131,27 +131,6 @@ Orbis International              & International organisation that trains clinic
 
 The goals of this architecture are listed below. Each goal has a defined measure which can be used to quantitatively measure the success of this architecture.
 
-\todo{Make goals SMART}
-
-* Business
-    * Deliver improved patient care
-    * Deliver efficient and good value-for-money patient care
-    * Improve the efficiency of organisations using OpenEyes
-* Application
-    * Loosely coupled
-    * Flexible and accommodates change
-    * Can be worked on by a scalable team
-* Data
-    * Use existing standards-based patterns where appropriate to ensure as much semantic interoperability as possible
-    * Make use of existing frameworks and libraries
-    * Be flexible and adaptable to change
-* Technology
-    * Scalable and performant
-    * Resilient to failure and recoverable from disasters
-    * Deployable without the development team
-    * Deployable in different configurations from development environments, to single box deployment to multiple box failover deployments
-    * Deployable on cheap hardware for offline use in developing nations
-
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
 
@@ -160,49 +139,36 @@ The goals of this architecture are listed below. Each goal has a defined measure
 \textbf{Goal} & \textbf{Description} & \textbf{Measure}\tabularnewline
 \hline
 \endhead
-Maintain velocity and improve quality & Develop new clinical
-functionality in OpenEyes with high quality. & Changes in code??
 
-Bugs reported??\tabularnewline
+%% ==================================================================================== %%
+\rowcolor{\myTitleColor!50}
+\multicolumn{3}{ |l| }{ \textbf{Business Architecture}} \\
 \hline
+%% ==================================================================================== %%
+\input{goals-business-architecture}
 
-Configurability and flexibility & New clinical functionality could
-require few code changes and mostly configuration changes.
-
-Meet different customer group needs. & New features don't result in
-large code changes - measure number of changes in code caused by a new
-feature
-
-Number of forks? Feature branches? Customer satisfaction? Ease of
-deployment?\tabularnewline
+%% ==================================================================================== %%
+\rowcolor{\myTitleColor!50}
+\multicolumn{3}{ |l| }{ \textbf{Data Architecture}} \\
 \hline
+%% ==================================================================================== %%
+\input{goals-data-architecture}
 
-Add value & The new architecture should immediately add value by making
-OpenEyes more mature, adaptable and stable.
-
-OpenEyes must be in a better place, not a worse place after transitions.
-& Maturity index, composite of:
-
-Changes to code
-
-Test coverage
-
-Business value
-
-Story points
-
-or:
-
-Capability Maturity Model \footnote{\href{http://en.wikipedia.org/wiki/Capability_Maturity_Model}{\emph{http://en.wikipedia.org/wiki/Capability\_Maturity\_Model}}}\tabularnewline
-
+%% ==================================================================================== %%
+\rowcolor{\myTitleColor!50}
+\multicolumn{3}{ |l| }{ \textbf{Application Architecture}} \\
 \hline
-Managing risk & Managing risk across the programme of migrations will
-help ensure success and warn stakeholders early if action or remedial
-steps are necessary. & Risk rating for all activity streams, projects
-and programmes.
+%% ==================================================================================== %%
+\input{goals-application-architecture}
 
-Composite risk scores for the enterprise.\tabularnewline
+%% ==================================================================================== %%
+\rowcolor{\myTitleColor!50}
+\multicolumn{3}{ |l| }{ \textbf{Technology Architecture}} \\
 \hline
+%% ==================================================================================== %%
+\input{goals-technology-architecture}
+
+
 \end{longtable}
 \end{footnotesize}
 

@@ -205,24 +205,80 @@ HTTP API Documentation Tool      & Swagger                       & Very good  & 
 \multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
 %% ==================================================================================== %%
 
+Operating System                     & Linux                        & Very good  &  & \\
+\hline
+
+                                     & Windows                      & Moderate  &  & \\
+\hline
+
+                                     & OS X                         & Good  &  & \\
+\hline
+
 Load Balancer                        & HAProxy                      & Very good  & Well proven, very high throughput and tiny memory footprint.  & Requires switch in data centre to be configured correctly for automated failover. \\
 \hline
 
                                      & Hardware Load Balancer       & Fair       & Long establish and high throughput.  & Unable to test automatically. Extra hardware cost and maintenance cost. Requires physical installation. \\
 \hline
 
-Web Server                           & NginX                        & 100\%  &                      & \\
+Web Server                           & NginX                        & Very good  &                      & \\
 \hline
 
+                                     & Apache HTTPD                 & Very good  &                      & \\
+\hline
 
-...                        & ...                      & ...\%  &                      & \\
+Web Container                        & Jetty                        & Very good  &  Light-weight and fast                    & \\
+\hline
+
+                                     & Tomcat 7                     & Very good  &  Light-weight and fast                    & \\
+\hline
+
+                                     & JBoss AS7                    & Moderate  &  Support by RedHat                   & Heavy application server with different management to Tomcat and Jetty  \\
+\hline
+
+                                     & Apache Karaf                 & Very good  & Easy OSGi component as well as support for regular WAR and JAR files       & More memory footprint due to OSGi host framework and complex to developers unfamiliar with OSGi  \\
+\hline
+
+Integration Container                & Apache Karaf                 & Very good  & Easy OSGi component as well as support for regular WAR and JAR files       & More memory footprint due to OSGi host framework and complex to developers unfamiliar with OSGi  \\
+\hline
+
+Directory Server                     & OpenLDAP                     & Good  & Light-weight and established component     & Configuration is text file based and not straight-forward for new users   \\
+\hline
+
+                                     & ApacheDS                     & Good  & Fully featured LDAP server     & Java-based with much larger memory footprint than OpenLDAP   \\
+\hline
+
+                                     & OpenDS                       & Moderate  & Fully featured LDAP server     & Java-based with much larger memory footprint than OpenLDAP. Not supported by Oracle and no active development since 2009   \\
+\hline
+
+                                     & Microsoft Active Directory   & Moderate  & Fully featured LDAP server     & Requires Windows Server and not free software   \\
+\hline
+
+NoSQL Database                        & MongoDB                     & Very good  &  & \\
+\hline
+
+                                      & CouchBase                   & Very good  &  & \\
+\hline
+
+                                      & PostgreSQL                  & Very good  &  & \\
+\hline
+
+SQL Database                          & MySQL                       & Good  &  & \\
+\hline
+
+                                      & PostgreSQL                  & Very good  &  & \\
+\hline
+
+Logging Server                        & syslogd                     & Very good  &  & \\
+\hline
+
+File Storage                          & SAN Storage                 & Very good  &  & \\
 \hline
 
 
 \end{longtable}
 \end{footnotesize}
 
-\todo{todo}
+\todo{Solution Components}
 
 ###Development Environment
 
@@ -262,7 +318,7 @@ The stack can be set up as follows:
 * Partitioning such as *docker* or *vserver* can be used to deploy the environment in the same way as in production:
     * Each tier will have its own partition
     * Networking between tiers can be configured with Vagrant
-* Deploy packages and the environment using Puppet \todo{decide if Puppet builds the prod environment}
+* Deploy packages and the environment using Puppet\footnote{An alternative is to use Chef, \url{http://www.chef.io/}.}
 * Test artefacts can be moved into place by mapped resources from the host to the guest
 
 The test controller can run either from the host or from a test controller guest.
@@ -318,20 +374,81 @@ The following components are recommended for production deployment:
 \hline
 \endhead
 
+%% ==================================================================================== %%
 \rowcolor{\myTitleColor!50}
 \multicolumn{5}{ |l| }{ \textbf{Application Components}} \\
-Web Server                           & nginx                   & BSD-like               & Yes           & -\\
+\hline
+%% ==================================================================================== %%
+
+Web Application Language             & Scala                        & ...               & ...           & ...\\
 \hline
 
+Front-end Application Language       & JavaScript                   & ...               & ...           & ...\\
+\hline
+
+Front-end Presenter Framework        & AngularJS                    & ...               & ...           & ...\\
+\hline
+
+Front-end Plugin Framework           & Bower                        & ...               & ...           & ...\\
+\hline
+
+Application Plugin Framework         & OSGi + Spring                & ...               & ...           & ...\\
+\hline
+
+Dependency Injection Framework       & Spring                       & ...               & ...           & ...\\
+\hline
+
+Security Framework                   & Spring Security              & ...               & ...           & ...\\
+\hline
+
+Integration Framework                & Apache Karaf + Camel         & ...               & ...           & ...\\
+\hline
+
+Web Framework                        & Scalatra                     & ...               & ...           & ...\\
+\hline
+
+HTTP API Documentation Tool          & Swagger                      & ...               & ...           & ...\\ 
+\hline
+
+%% ==================================================================================== %%
 \rowcolor{\myTitleColor!50}
 \multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
-Load Balancer                           & HAProxy                   & GPL               & Yes           & -\\
+%% ==================================================================================== %%
+
+Operating System                     & Linux                        & ...               & ...           & ...\\
 \hline
-...                          & ...                   & ...               & ...           & ...\\
+
+Load Balancer                        & HAProxy                      & ...               & ...           & ...\\
+\hline
+
+Web Server                           & NginX                        & ...               & ...           & ...\\
+\hline
+
+Web Container                        & Apache Karaf                 & ...               & ...           & ...\\
+\hline
+
+Integration Container                & Apache Karaf                 & ...               & ...           & ...\\
+\hline
+
+Directory Server                     & ApacheDS                     & ...               & ...           & ...\\
+\hline
+                                     
+NoSQL Database                       & MongoDB                      & ...               & ...           & ...\\
+\hline
+
+SQL Database                         & PostgreSQL                   & ...               & ...           & ...\\
+\hline
+
+Logging Server                       & syslogd                      & ...               & ...           & ...\\
+\hline
+
+File Storage                         & SAN Storage                  & ...               & ...           & ...\\
 \hline
 
 \end{longtable}
 \end{footnotesize}
+
+\todo{Complete recommended solution components}
 
 ###Medium to Large Deployment (including SaaS)
 
@@ -358,7 +475,8 @@ The following components will be deployed:
 * **OpenLDAP** -- slapd should be used as it has a tiny memory footprint
 
 * **Jetty** -- the container should be Jetty, unless integration is required, in which case, a stripped down Apache Karaf can be used, but all unnecessary services and components must be removed
-* ...
+
+If integration components are required, they could be deployed in the *lib* folder of Jetty and loaded via the classpath of the webapp deployed to Jetty. However, if they components that use Apache Camel, then it may be simpler to use Apache Karaf instead of Jetty.
 
 ###Deployment Distribution
 

@@ -237,13 +237,13 @@ In this scenario, it is important for clinicians to see a graph of Visual Acuity
 
 The first step is to extract the Visual Acuity from each document type. There will need to be a handler for each document type (as the schema is different) to convert the VA from the document representation into the metadata representation and commit it to the metadata repository (along with the timestamp and source document).
 
-The second step is to create the time-based list of Visual Acuities. This will involve scanning all VA metadata and updating a list of VAs held as an independent piece of metdata (of type list).
+The second step is to create the time-based list of Visual Acuities. This will involve scanning all VA metadata and updating a list of VAs held as an independent piece of metadata (of type list).
 
 In a third step, the average VA over the last 2 years could be calculated, by a moving average over the list of VAs per eye.
 
 From this scenario, it is clear that the following are important:
 
-* Metdata extractor per document type (or base type)
+* Metadata extractor per document type (or base type)
 
 * Salience of extractors and derived data handlers must be set correctly to achieve to correct result -- i.e. extracts must execute first, then derived data handlers, leaving a generic execution order of:
     * Document commit -- 0 - 9999
@@ -398,7 +398,7 @@ User defined forms can be constructed using:
     
 - The data schema defined the overall form structure and field types. The form schema
 	- Allows default field types to be overridden with alternative widgets
-		- e.g. A dropdown may be replaced with a set of radio buttons or a textarea with a wysiwyg editor
+		- e.g. A drop-down may be replaced with a set of radio buttons or a textarea with a wysiwyg editor
 	- Allows field order to be overridden
     
 - The VSR

@@ -51,7 +51,7 @@ Training team                           & The training team will work with users
 \hline
 \endhead
 
-Front-end Presenter Framework                           & A framework that render data to the user and marshals user interaction with the backend components using templated views. It is used to create the front-end application. \\
+Front-end Presenter Framework                           & A framework that render data to the user and marshals user interaction with the back-end components using template views. It is used to create the front-end application. \\
 \hline
 
 Clinical Drawing Framework                           & A library that provides components for the clinician to draw diagrams like they would on paper medical records. \\
@@ -60,7 +60,7 @@ Clinical Drawing Framework                           & A library that provides c
 Web Framework                           & A framework for handling web requests and delegates authentication. The structure of the web application is defined using this framework. \\
 \hline
 
-HTTP API                           & The HTTP API is created with the web framework and is the only method that front-end applications have to communicate with backend components. The API must be self-describing and provide user readable documentation. A code generation should also be used with it to create an API client and a variety of languages. \\
+HTTP API                           & The HTTP API is created with the web framework and is the only method that front-end applications have to communicate with back-end components. The API must be self-describing and provide user readable documentation. A code generation should also be used with it to create an API client and a variety of languages. \\
 \hline
 
 HTTP API Documentation                           & The documentation from the HTTP API must be automatically generated and should not be hand-written. It must also contain definitions of the data passed to generic methods, for example, strongly typed definitions of document content. \\
@@ -292,7 +292,7 @@ These requirements can be fulfilled by:
 
 * Using embedded Jetty as the container to run the stack -- consequence is that OSGi components need to be able to run in a regular container and an OSGi container
 * Changes to classes can be reloaded by using a build tool such as SBT or by using JRebel -- **restarting the container every time there is a change is *massively* wasteful and *must never be done* by developers!**
-* When using Apache Camel, unit tests can set up a Camel context without including an entire Karaf setup
+* When using Apache Camel, unit tests can set up a Camel context without including an entire Karaf set up
 
 Unit tests and mocks should form a core part of development to ensure that components can work in isolation and can be well test without an entire system.
 
@@ -335,14 +335,14 @@ A large deployment's scope will be determined by the following:
 
 * How much redundancy needs to be designed into the deployment:
     * One location or multiple data centres
-    * One or more node in each tier with automatic failover
+    * One or more node in each tier with automatic fail-over
 * Consistency requirements across locations:
     * Latency in synchronising between locations
     * Distribution of users between locations
 
 The following deployments will not be acceptable:
 
-* Must not require manual failover
+* Must not require manual fail-over
 * Slow communication between data centres
 
 The differences between the large deployment on many nodes and a single box deployment are:
@@ -360,7 +360,7 @@ The aspects that are the same are:
     * The dispatcher manages the transfer of information from the HTTP API or integration components and the service layer.
     * Data write commands are handled by any repository node, as the repositories are configured to replicate data to a minimum number of nodes while blocking
     
-Large scale deployments should not require vast differences from a single box deployment (other than load balancing, replication and automatic failover). If the individual nodes are very different from their single box deployment counterparts, then this architecture has failed to adhere to the principles of loosely coupled components that are well craft and well engineered.
+Large scale deployments should not require vast differences from a single box deployment (other than load balancing, replication and automatic fail-over). If the individual nodes are very different from their single box deployment counterparts, then this architecture has failed to adhere to the principles of loosely coupled components that are well craft and well engineered.
 
 ##Recommended Deployment Solution Components
 

@@ -59,19 +59,19 @@ Adding support for tablet hardware is much easier, as the current range of 7 inc
 * 7 inch or 10 inch display (e.g. an iPad 3 - 2048 x 1536 pixels)
 * Reasonable connectivity over WiFi or at least 3G
 
-Camera hardware will vary from device to device, but is likely to be at least 5 megapixels, which is more than sufficient for the needs of barcode scanning or capturing photographs of patients or simple images of their eye.
+Camera hardware will vary from device to device, but is likely to be at least 5 mega pixels, which is more than sufficient for the needs of barcode scanning or capturing photographs of patients or simple images of their eye.
 
 ##Performance
 
-Peformance bottlenecks are anticipated in the following areas:
+Performance bottlenecks are anticipated in the following areas:
 
-* **High request load on HTTP API** -- in very large systems, such as multi-tenanted SaaS deployment, there could be a very large load from users as there are many tens of thousands of simulatenous users
+* **High request load on HTTP API** -- in very large systems, such as multi-tenanted SaaS deployment, there could be a very large load from users as there are many tens of thousands of simultaneous users
 
 * **Heavy processing load for integration** -- Certain types of integrations require chatty conversations between systems or must process large amounts of data, such as MRI scans or OCT image stacks
 
 * **Large cost of regenerating metadata** -- When metadata is regenerated, all documents in a partition (or by patient) need to be replayed through the system, generating a spike in the load
 
-Most of these problems are solveable by scaling out (horizontally) the portions of the stack by adding more nodes for components that become saturated. This relies on those components being stateless for scaling to be efficient. Using an efficient low memory-footprint load balancer, such as HAProxy, traffic can be split between several nodes.
+Most of these problems are solvable by scaling out (horizontally) the portions of the stack by adding more nodes for components that become saturated. This relies on those components being stateless for scaling to be efficient. Using an efficient low memory-footprint load balancer, such as HAProxy, traffic can be split between several nodes.
 
 Certain operations are processor time intensive and there are only twos solutions to improve this: use nodes with more cores and memory to make processing quicker or optimise these operations to make them more efficient by using better algorithms and when possible parallelising processing.
 
@@ -89,7 +89,7 @@ OpenEyes is anticipated to be deployed in the following ways:
 
 ###Single Instance Deployment
 
-In a single instance deployment, all components of the stack will be installed on a single box. There will be no failover or redundant components and the hardware (or virtualised hardware) needs to be sufficiently large to run the entire stack.
+In a single instance deployment, all components of the stack will be installed on a single box. There will be no fail-over or redundant components and the hardware (or virtualised hardware) needs to be sufficiently large to run the entire stack.
 
 ###Multi-tenanted Deployment
 
@@ -108,17 +108,17 @@ OpenEyes must support deployment in a large high-availability environment that i
 * Redundant and load sharing components in each tier
 * Live replication to multiple stacks
 * Load sharing across multiple locations
-* Automatic failover
+* Automatic fail-over
 
 ###Cheap Hardware Deployment
 
 Cheap hardware normally doesn't have large amounts of memory, with typical ARM platforms having between 2GB and 4GB of memory. It will be important to keep the memory footprint down and run only the required components.
 
-When running on very low powered hardware, it may be necessary to deploy on a single tier of the application, such as the AngularJS front-end tier while using a remote backend tier or doing an offline synchronisation from local storage.
+When running on very low powered hardware, it may be necessary to deploy on a single tier of the application, such as the AngularJS front-end tier while using a remote back-end tier or doing an off-line synchronisation from local storage.
 
-###Offline Use Deployment
+###Off-line Use Deployment
 
-In developing countries, it may not be possible to use OpenEyes online. In this case, a cutdown application with local storage should be used and synchronised with a large online instance when back on WiFi or in mobile internet range.
+In developing countries, it may not be possible to use OpenEyes online. In this case, a cut down application with local storage should be used and synchronised with a large online instance when back on WiFi or in mobile internet range.
 
 ###Horizontal Scaling
 
@@ -149,9 +149,9 @@ Upgrades will behave in the same way as patches. In rare cases, the entire stack
 
 ##Disaster Recovery
 
-Live replication and automatic failover form the basis of disaster recovery, along with period repository snapshots. Infrastructure snapshots will ensure the production envirnoment can be rebuilt.
+Live replication and automatic fail over form the basis of disaster recovery, along with period repository snapshots. Infrastructure snapshots will ensure the production environment can be rebuilt.
 
-NoSQL datastores can be replicated only by deploying mutiple shards and configuring the master shard to atomically replicate all commits to at least one other shard. MongoDB and Couchbase both support sharding and replication in this way.
+NoSQL data stores can be replicated only by deploying multiple shards and configuring the master shard to atomically replicate all commits to at least one other shard. MongoDB and Couchbase both support sharding and replication in this way.
 
 The SQL database can be replicated using standard database replication tools by configuring a slave database with online replication.
 

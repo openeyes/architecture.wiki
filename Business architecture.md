@@ -233,7 +233,7 @@ Trainer                                 & Trains end-users to use software compo
 \end{longtable}
 \end{footnotesize}
 
-###Mangement Actors
+###Management Actors
 
 \begin{footnotesize}
 \renewcommand*{\arraystretch}{1.4}
@@ -393,11 +393,11 @@ The following licenses will be used:
 
 All intellectual property and copyright for work developed will be attributed to the OpenEyes Foundation for core components.
 
-Any plugins and modules will be released under licenses chosen by authors. A dual license of LGPL and MIT licenses for any plugin interfaces and libraries requires for plugins, as well as tooling for release and buliding, will ensure this.
+Any plugins and modules will be released under licenses chosen by authors. A dual license of LGPL and MIT licenses for any plugin interfaces and libraries requires for plugins, as well as tooling for release and building, will ensure this.
 
 The purpose of licensing OpenEyes as GPLv3 is to ensure that the core always remains open source. If anyone uses a modified version of OpenEyes, they are always entitled by the licensing terms to request the source code from the implementer, including modifications, which they are free to redistribute under the same license (for example, publishing to GitHub).
 
-The software can be modified and used internally as long as it is not distributed. The moment the implementation of this architecture is distributed, the user can request the code from the the implementor. This does mean that there is no obligation on modifiers of the code to place it in the public domain if they use it for their own internal purposes. However, when the attempt to distribute, either as a product or freely, there is an opportunity for the users to request the code and place it back in the public domain. This model relies on implementors being good citizens and users actively requesting source code when it is not published back into the public domain and publishing it.
+The software can be modified and used internally as long as it is not distributed. The moment the implementation of this architecture is distributed, the user can request the code from the the implementer. This does mean that there is no obligation on modifiers of the code to place it in the public domain if they use it for their own internal purposes. However, when the attempt to distribute, either as a product or freely, there is an opportunity for the users to request the code and place it back in the public domain. This model relies on implementers being good citizens and users actively requesting source code when it is not published back into the public domain and publishing it.
 
 <!-- =========================================================================================== -->
 ##Clinical Use Cases
@@ -713,7 +713,7 @@ The output of development must be release for general availability in a controll
 
 * Unique identified
 * Contents traced back to approved requirements
-* Created repeatably
+* Created repeatedly
 * Assured for quality through records of testing
 * Safe and ready for production use
 
@@ -929,7 +929,7 @@ The users of OpenEyes will always require training, either because they are new 
 Several types of training can be offered:
 
 * Classroom based training
-* Individual e-learning training done by users in their own time (or as a referesher)
+* Individual e-learning training done by users in their own time (or as a refresher)
 * Internal training
 
 Internal trainers will also require training -- 'training the trainers' -- will form a large part of training.
@@ -972,7 +972,7 @@ The following process will be followed:
 
 ###Emergency Support
 
-Emegency support is required when OpenEyes is an operation critical system and is not available. The following modified 3rd line support process will be followed:
+Emergency support is required when OpenEyes is an operation critical system and is not available. The following modified 3rd line support process will be followed:
 
 * Emergency support ticket raised in ticket system
 * Emergency response team allocated

@@ -49,7 +49,7 @@ security to ensure the safety of the enterprise and OpenEyes's users and
 patients.\tabularnewline
 \hline
 
-Scaleable and cost-effective & This architecture should be able to
+Scalable and cost-effective & This architecture should be able to
 handle high volumes of users and collaborate with many contributors and
 organisations, as well as scaling down to smaller deployments and scale
 up to large deployments & The technology architecture needs to support
@@ -373,7 +373,7 @@ Medical records are comprised of records in three broad categories:
 
 * **Not computable** -- a fixed document such as a scanned PDF or paper record that cannot be processed by a computer
 
-* **Partially computable** -- a semi-structered document that contains some information that can be computed, but also contains unstructered data that cannot be reliably computed
+* **Partially computable** -- a semi-structured document that contains some information that can be computed, but also contains unstructered data that cannot be reliably computed
 
 * **Computable** -- a structured document with a defined structure than can be automatically processed by a computer
 
@@ -389,7 +389,7 @@ The following user stories describe the use of OpenEyes from primary care to sec
 
 > As a patient, I want to view my healthcare information, so that I can better understand my conditions and treatment, as well as knowing when I am eligible for clinical trials and new medication.
 
-In order to provide patients with the best healthcare possible, their record needs to be complete across all areas of healthcare: from primary care to tertiary care. This includes providing patients a method of viewing their own healthcare data (with redaction where appropriate) in order to understand more about their conditions and treatment. It also provides a mechanism for patients to communcate with clinicians in a structured fashion and easily allows the patient self-service access to appointment information and booking services.
+In order to provide patients with the best healthcare possible, their record needs to be complete across all areas of healthcare: from primary care to tertiary care. This includes providing patients a method of viewing their own healthcare data (with redaction where appropriate) in order to understand more about their conditions and treatment. It also provides a mechanism for patients to communicate with clinicians in a structured fashion and easily allows the patient self-service access to appointment information and booking services.
 
 In primary care, not all healthcare professionals are provided access to a patient's full medical record, therefore three types of access need to be provided:
 
@@ -399,10 +399,10 @@ In primary care, not all healthcare professionals are provided access to a patie
 
 * **Full view** -- full access to the record, controlled by role, anywhere across the healthcare vertical.
 
-It must be possible to limit access to the patient's record in a complex organisational configuration, examples include national records or per region. Local regulations often limit access to patient's information outside of the organsation managing the patient's care unless the patient consents -- OpenEyes needs to manage access by role as well as controlled access based on the patient's consent. For example, a patient may consent to share their entire record for research purposes.
+It must be possible to limit access to the patient's record in a complex organisational configuration, examples include national records or per region. Local regulations often limit access to patient's information outside of the organisation managing the patient's care unless the patient consents -- OpenEyes needs to manage access by role as well as controlled access based on the patient's consent. For example, a patient may consent to share their entire record for research purposes.
 
 
-###Use in the developing world on cheap hardware while offline
+###Use in the developing world on cheap hardware while off-line
 
 In developing world nations, 80% of blindness can be is curable. Early detection and national screening programmes play a large role in this and rely on remote triage and diagnoses. This can be easily facilitated by OpenEyes by providing hybrid solutions that operate on cheap hardware in the developing world with the ability to connect and sync to large cloud instances.
 
@@ -418,9 +418,9 @@ Cut-down versions of the stack could also be used by using mobile applications t
 
 OpenEyes can be used in several ways for professional training:
 
-* **Guidance for junior clinicians** -- inline help can provide help for junior doctors as well as using OpenEyes as a method of discussing cases with peers and senior clinicians on a daily basis or as a second opinion
+* **Guidance for junior clinicians** -- in-line help can provide help for junior doctors as well as using OpenEyes as a method of discussing cases with peers and senior clinicians on a daily basis or as a second opinion
 
-* **Protocol re-inforcement** -- the use of workflow re-inforces best practice
+* **Protocol reinforcement** -- the use of workflow reinforces best practice
 
 * **On-site training** -- use of OpenEyes as part of training on-site such as programs operated by Orbis International leaving OpenEyes behind to re-inforce training post-program
 
@@ -449,7 +449,7 @@ The systems that OpenEyes should interoperate with are broadly:
 
 * **Imaging systems and devices** -- PACS, diagnostic imaging
 
-* **Documentation management** -- electronic content management systems, document mangement systems, electronic discharge
+* **Documentation management** -- electronic content management systems, document management systems, electronic discharge
 
 * **Reporting systems** -- business intelligence systems, report generators
 
@@ -465,7 +465,7 @@ There are many other systems that can be integrated. The following general integ
 
 Wherever possible, it is important to use standards such as:
 
-* IHE Interation Profiles
+* IHE Integration Profiles
 * HL7 data and interoperability standards
 * DICOM
 

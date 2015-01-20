@@ -148,7 +148,7 @@ Existing HTML technologies play well with AngularJS, such as JQuery, Bootstrap a
 
 AngularJS applications can also be wrapped in mobile frameworks such as PhoneGap which allow them to easily appear like 'native mobile apps'. They can also be signed and bundled with Google Chrome to install like a regular desktop application on Windows and Mac OS X platforms.
 
-Front-end applications can also be easily test with a combination of unit tests and behavioural tests. These can be done in isolation of the backend with mocked data, allowing the front-end developers to make progress in parallel to back-end teams.
+Front-end applications can also be easily test with a combination of unit tests and behavioural tests. These can be done in isolation of the back-end with mocked data, allowing the front-end developers to make progress in parallel to back-end teams.
 
 This flexibility allows many possibilities for creating front-end presenter applications for OpenEyes.
 
@@ -208,7 +208,7 @@ The public facing URLs must be reverse proxied to the correct places, or the Ang
 
 It is important to say a few words about AngularJS 2.0 at the time of writing, as the changes are expected by the large. The most notable change is the shift away from JavaScript to Dart, a new ECMA ES6 language. There is likely to be support to translate modules in ECMA ES5 JavaScript compatible with older browser's JavaScript engine. More information can be found here: \url{http://ng-learn.org/2014/03/AngularJS-2-Status-Preview/}.
 
-The impact on this architecture is difficult to determine now. The requirements to transistion to AngularJS 2.0 will only become apparent once the new version is generally available and the initial teething-trouble phase has passed. This architecture will need to be reviewed in Q1 2016 to establish the impact of AngularJS 2.0 and to formulate an appropriate transition plan to ensure the longevity of front-end applications written in AngularJS 1.x with consideration to any existing 3rd party front-end applications. Currently, there appears to be no reason why AngularJS 1.x and 2.x applications could not co-exist.
+The impact on this architecture is difficult to determine now. The requirements to transition to AngularJS 2.0 will only become apparent once the new version is generally available and the initial teething-trouble phase has passed. This architecture will need to be reviewed in Q1 2016 to establish the impact of AngularJS 2.0 and to formulate an appropriate transition plan to ensure the longevity of front-end applications written in AngularJS 1.x with consideration to any existing 3rd party front-end applications. Currently, there appears to be no reason why AngularJS 1.x and 2.x applications could not co-exist.
 
 #####Container Page
 
@@ -284,7 +284,7 @@ Note the template rendering of values from the data context, such as:
 
     <td>{{ r.value }}</td>
 
-The form for entering a Visual Acutiy is also an element directive as follows:
+The form for entering a Visual Acuity is also an element directive as follows:
 
 \begin{lstlisting}[language=HTML,caption={/app/views/directives/oe-elements-visualAcuity-form.html}]
     <div class="eye-side-marker"></div>
@@ -334,9 +334,9 @@ The form for entering a Visual Acutiy is also an element directive as follows:
 
 ####OpenEyes EPR Front-end App
 
-The OpenEyes EPR front-end application provides users with an easy-to-use and configurable eletronic patient record for ophthalmology that is extensible through a plugin system. It has the following features:
+The OpenEyes EPR front-end application provides users with an easy-to-use and configurable electronic patient record for ophthalmology that is extensible through a plugin system. It has the following features:
 
-* **Clinicial**
+* **Clinical**
 
     * **Workflow driven** -- user-configurable workflows used to drive the capture of clinical information during all or parts of a patient's care pathway
 
@@ -378,7 +378,7 @@ The OpenEyes EPR front-end application provides users with an easy-to-use and co
     
     * **Users from LDAP** -- user information is synchronised with an LDAP directory (e.g. Windows Active Directory)
     
-    * **Role management in LDAP groups** -- user's role assignment can be managed either externally from an LDAP directory or via the application (by a user with sufficient priviledges) by modifying group membership in LDAP
+    * **Role management in LDAP groups** -- user's role assignment can be managed either externally from an LDAP directory or via the application (by a user with sufficient privileges) by modifying group membership in LDAP
     
     * **Log viewing** -- logs can be viewed in the application administration area as well as distributed to a centralised logging service
     
@@ -438,7 +438,7 @@ The features of the correspondence application are:
     
     * **Single-use templates** -- a template for single use
     
-    * **Multi-language templates** -- for multi-lingual contries, a single letter can be printed in multiple languages
+    * **Multi-language templates** -- for multi-lingual countries, a single letter can be printed in multiple languages
 
 ####OpenEyes Scheduling App
 
@@ -446,7 +446,7 @@ An integrated application to manage scheduling of resources such as locations, e
 
 * **Resource management**
 
-    * **Resource slots** -- lits of slots for clinicians, locations and machines
+    * **Resource slots** -- lists of slots for clinicians, locations and machines
     
     * **Appointment booking** -- appointment booking against one or more resources
     
@@ -454,7 +454,7 @@ An integrated application to manage scheduling of resources such as locations, e
     
     * **Waiting lists** -- configurable waiting lists for patients based on requirements and procedure types
     
-    * **Self-service appointments** -- abilitiy for patients to manage their own appointments and re-book
+    * **Self-service appointments** -- ability for patients to manage their own appointments and re-book
     
 * **Reporting**
 
@@ -470,19 +470,19 @@ An integrated application to manage scheduling of resources such as locations, e
     
 * **Administration**
 
-    * **Resource types** -- configurable resource types and inheritence hierarchy
+    * **Resource types** -- configurable resource types and inheritance hierarchy
     
     * **Resource constraints** -- add constraints to resource, such as unavailability or maintenance windows
 
 ###HTTP API
 
-The HTTP API provides a consistent universal way for all applications to access and interact with OpenEyes. All business logic is encapsulated in the service layer and the HTTP API is the thinest presentation of public functionality possible.
+The HTTP API provides a consistent universal way for all applications to access and interact with OpenEyes. All business logic is encapsulated in the service layer and the HTTP API is the thinnest presentation of public functionality possible.
 
 The HTTP API has the following properties:
 
 * RESTful API based on HTTP
 * Runs over secure HTTP, normally TLS
-* Thinest layer possible between the application tier and the front-end tier
+* Thinnest layer possible between the application tier and the front-end tier
 * Requires a valid user for non-public methods delegating authorisation to the service layer
 * Self describing with a computable definition to allow code generated clients
 * Provides the client user examples of data types consumed by generic methods
@@ -538,13 +538,13 @@ In the case of single box or small scale installations an embedded lightweight L
 
 Aspect Oriented Programming (AOP) can be used to add interceptors for security that check the following for public facing component methods:
 
-* Request rate limiting per IP address to stop brute force attacks -- this must be optional via a whitelist in case all traffic from an organisation is sent through a proxy server with a single address
+* Request rate limiting per IP address to stop brute force attacks -- this must be optional via a white-list in case all traffic from an organisation is sent through a proxy server with a single address
 
     * Can be implemented most pragmatically using a reverse proxy. An alternative is in the application layer using AOP
     
 * Method level security can be added by using AOP and filtering by specific methods to add custom security handlers where necessary
 
-Custom security handleres can be added in new *and* existing components using AOP from plugins. Note, creators of plugins that use AOP must be aware of other plugins adding AOP in similar places resulting in unexpected behaviour. Custom interceptors should be used sparingly for this reason.
+Custom security handlers can be added in new *and* existing components using AOP from plugins. Note, creators of plugins that use AOP must be aware of other plugins adding AOP in similar places resulting in unexpected behaviour. Custom interceptors should be used sparingly for this reason.
 
 ####Authentication
 
@@ -664,19 +664,19 @@ Command Response                             & The response of a command handler
 \hline
 
 
-Dispatcher                                   & A dispatcher is the entry point to transferring Commands from the client caller to the handler(s) for that command type. Business logic that is common to handling all commands should be added to the dispatcher, such as logging, exception handling and asychronous execution. An example of a dispatcher is one which uses Spring events and event handlers to dispatch and handle messages. \\
+Dispatcher                                   & A dispatcher is the entry point to transferring Commands from the client caller to the handler(s) for that command type. Business logic that is common to handling all commands should be added to the dispatcher, such as logging, exception handling and asynchronous execution. An example of a dispatcher is one which uses Spring events and event handlers to dispatch and handle messages. \\
 \hline
 
 Command Handler                              & A method that handles a Command of a specific type in order to process the request and return a response to the caller. \\
 \hline
 
-Command History Queue                        & The dispatcher contains a queue of commands that have been executed by the dispatcher. This can be used in two ways: firstly, synchronise the operations from one system to another by replaying the commands from one system into another resulting in the same end state; secondly, rollback or undo commands. \\
+Command History Queue                        & The dispatcher contains a queue of commands that have been executed by the dispatcher. This can be used in two ways: firstly, synchronise the operations from one system to another by replaying the commands from one system into another resulting in the same end state; secondly, roll-back or undo commands. \\
 \hline
 
 Finder                                       & Read and query operations are handled by *Finders only*. The results returned by a finder are read-only and any modifications will be lost, unless they are committed to a *Repository* by dispatching a write command.\\
 \hline
 
-Repository                                   & Create, write and delete operations are handled by *Respositories only*. The result of operations is a unique identifier and status code. All queries and read operations must be handled by a *Finder*. Repositories may contain a *protected* method to retrieve a single item by its primary key, but this method *may not be public* as responsibility for handling reads lies with *Finders*.\\
+Repository                                   & Create, write and delete operations are handled by *Repositories only*. The result of operations is a unique identifier and status code. All queries and read operations must be handled by a *Finder*. Repositories may contain a *protected* method to retrieve a single item by its primary key, but this method *may not be public* as responsibility for handling reads lies with *Finders*.\\
 \hline
 
 Event                                        & Events can be published by any part of the application in order to notify other parts of the application that a business activity has occurred. This allows components to communicate in a decoupled way. Events are complimentary to command handlers.\\
@@ -714,7 +714,7 @@ A component must contain the following metadata:
 
 A service is a self-contained logical representation of a business activity that has a specific and repeatable outcome. It can be composed of other services and appears to consumers as a black box. An example of service is a *PatientQueryService* to search for patients by parameter.
 
-All business logic must be encapsulated in service components and *must not be entities or model classes*. Entity classes must be anemic.
+All business logic must be encapsulated in service components and *must not be entities or model classes*. Entity classes must be anaemic.
 
 #####Command
 
@@ -746,7 +746,7 @@ Extension or composition are equally valid, with extension being slightly prefer
 
 #####Dispatcher
 
-A dispatcher, shown in \figref{App:Dispatcher}, is the entry point to transferring Commands from the client caller to the handler(s) for that command type. Business logic that is common to handling all commands should be added to the dispatcher, such as logging, exception handling and asychronous execution. An example of a dispatcher is one which uses Spring events and event handlers to dispatch and handle messages.
+A dispatcher, shown in \figref{App:Dispatcher}, is the entry point to transferring Commands from the client caller to the handler(s) for that command type. Business logic that is common to handling all commands should be added to the dispatcher, such as logging, exception handling and asynchronous execution. An example of a dispatcher is one which uses Spring events and event handlers to dispatch and handle messages.
 
 \figTopPageWidth{App:Dispatcher}{Application Component: Dispatcher}{ADD_Dispatcher.pdf}
 
@@ -772,7 +772,7 @@ Generally, command handlers should be stateless. If the state is important in pr
         
     }
 
-In the very exceptional cases that a command hanlder cannot be stateless (*this should be avoidable at all costs!*), then it needs to be:
+In the very exceptional cases that a command handler cannot be stateless (*this should be avoidable at all costs!*), then it needs to be:
 
     * Thread-safe
     * Lock data optimistically and recover gracefully from failure
@@ -785,7 +785,7 @@ A command handler must always return a value, that should be an object type. For
 The dispatcher contains a queue of commands that have been executed by the dispatcher. This can be used in two ways: 
 
 1. Synchronise the operations from one system to another by replaying the commands from one system into another resulting in the same end state
-2. Rollback or undo commands, possibly as part of a long running process (or *Saga*)
+2. Roll-back or undo commands, possibly as part of a long running process (or *Saga*)
 
 The queue must be *First In First Out* and should be synchronised to ensure it is thread-safe. The command queue should be durable and held on disk to avoid bloating in memory.
 
@@ -797,19 +797,19 @@ The contents of the queue can be periodically written to a command log which wou
 
 Read and query operations are handled by *Finders only*. The results returned by a finder are read-only and any modifications will be lost, unless they are committed to a *Repository* by dispatching a write command.
 
-CQRS\cite{CQRS} requires that read operations are completly separate to write operations. This has the following benefits:
+CQRS\cite{CQRS} requires that read operations are completely separate to write operations. This has the following benefits:
 
 * The components used for reading and writing are clearly separate and cannot be misused
-* The areas of the applications reading data are clearly indentifiable from those that write data
+* The areas of the applications reading data are clearly identifiable from those that write data
 * Indexes can be maintained for fast read operations, containing only data that is searchable and defined by the limited Finder interface parameters
 
 Finders are generally accessed directly and do not require to be invoked by a command. This is because they do not change the state of the application.
 
 #####Repository
 
-Create, write and delete operations are handled by *Respositories only*. The result of operations is a unique identifier and status code. All queries and read operations must be handled by a *Finder*. Repositories may contain a *protected* method to retrieve a single item by its primary key, but this method *may not be public* as responsibility for handling reads lies with *Finders*.
+Create, write and delete operations are handled by *Repositories only*. The result of operations is a unique identifier and status code. All queries and read operations must be handled by a *Finder*. Repositories may contain a *protected* method to retrieve a single item by its primary key, but this method *may not be public* as responsibility for handling reads lies with *Finders*.
 
-CQRS\cite{CQRS} requires that write operations are completly separate to read operations. This has the following benefits:
+CQRS\cite{CQRS} requires that write operations are completely separate to read operations. This has the following benefits:
 
 * Not all data written needs to be searchable
 * Data written to repositories can be treated as immutable documents that can only change by being replaced
@@ -838,7 +838,7 @@ In some deployments, an organisation might want to store all clinical data creat
 
 All data would have to be stored as HL7 CDA XML documents along with extracted metadata which would be used by Finders for queries.
 
-Configuration data, static data and terminology/value sets would still be stored in OpenEyes repositories as this data is not clinical data about the patient. All documents stored in the VNA are included in the document itself and are computable by external parties without access to OpenEyes.
+Configuration data, static data and terminology / value sets would still be stored in OpenEyes repositories as this data is not clinical data about the patient. All documents stored in the VNA are included in the document itself and are computable by external parties without access to OpenEyes.
 
 ####User Session
 
@@ -846,11 +846,11 @@ The user's session allow state information to be shared between components over 
 
 * **Temporary and limited life** --- the session should be treated as volatile and could be forcibly closed or deleted at any point.
 
-* **Persisted in datastore** -- the session must be stored in a permanent datastore between requests. This is to ensure that is can be shared between nodes in a clustered deployment. The overhead of storage and retrieval to permanent storage is in the order of 10 - 50ms and should have no meaningful affect on performance as compared to the complexity of other in-memory clustered session sharing schemes and synchronisation.
+* **Persisted in data store** -- the session must be stored in a permanent data store between requests. This is to ensure that is can be shared between nodes in a clustered deployment. The overhead of storage and retrieval to permanent storage is in the order of 10 - 50ms and should have no meaningful affect on performance as compared to the complexity of other in-memory clustered session sharing schemes and synchronisation.
 
 * **Key value store** -- the structure of the user session context will be a key value store.
 
-A periodic handler should be executed to clear stale sessions from the datastore.
+A periodic handler should be executed to clear stale sessions from the data store.
 
 #### Services
 
@@ -934,7 +934,7 @@ The audit service provides methods for client code to log the following:
         * Logout
         * Proxy Tickets
     * Session events
-        * Session Timeout
+        * Session Time-out
         * Session Terminated
     * Profile
         * Password reset requested
@@ -1240,18 +1240,18 @@ This service provides methods for managing documents and is defined as follows:
 
 #####Document Repository
 
-This respository stores documents in a NoSQL database providing methods to:
+This repository stores documents in a NoSQL database providing methods to:
 
 * Create
 * Retrieve
 * Update
 * Delete (soft)
-* Destory (hard delete)
+* Destroy (hard delete)
 * Get Access Control Lists
 * Set Access Control Lists
 * Exclusive access management
 
-The respository has the following definition:
+The repository has the following definition:
 
 \begin{lstlisting}
     interface GenericRepository<T, E> throws SecurityException {
@@ -1304,7 +1304,7 @@ These services provide methods from querying and managing terminology such as:
     * clinic codes
     * department codes
     * billing codes
-* national termonology:
+* national terminology:
     * UK
         * GMC codes
         * GP Practice codes
@@ -1435,12 +1435,12 @@ Each workflow object will contain a definition of:
 
 Workflow steps must be stored in a format that can be rendered as a *BPMN User Task*\footnote{\url{http://www.omg.org/spec/BPMN/} and at the time of writing \url{http://www.omg.org/spec/BPMN/2.0.2/}}, for the following reasons:
 
-* Defintion is based on an open standard
+* Definition is based on an open standard
 * Workflows can be designed by Business Analysts using BPMN which can be imported into the platform as computable workflow definitions
-* Visualised as flow diagrams with swimlanes
+* Visualised as flow diagrams with swim-lanes
 * Future functionality can be added that incorporates a web-based BPMN editor
 
-The IHE takes a slightly different apporach in the XDS specification\cite{IHEXDS} where workflow steps are defined as *Human Tasks* from the BPEL Standard\cite{OASIS-ws-humantask}. *WS-HumanTask* is more verbose than the BPMN *User Task*, however the content from a *User Task* can be easily stored in a *WS-HumanTask*, making workflow steps compatible with IHE Cross Domain Workflows (XDW) profile\cite{IHEXDW}.
+The IHE takes a slightly different approach in the XDS specification\cite{IHEXDS} where workflow steps are defined as *Human Tasks* from the BPEL Standard\cite{OASIS-ws-humantask}. *WS-HumanTask* is more verbose than the BPMN *User Task*, however the content from a *User Task* can be easily stored in a *WS-HumanTask*, making workflow steps compatible with IHE Cross Domain Workflows (XDW) profile\cite{IHEXDW}.
 
 #####Element Service
 
@@ -1604,7 +1604,7 @@ The following form renderers should be created by default:
 * **Open Document Format** -- renders read-only view as an Open Document Format *odf* for external editing and inclusion in other documents or reports
 * **CDA** -- renders read-only view to a CDA document, with coded sections and attributes where available
 * **JSON** -- renders read-only data as JSON
-* **CSV** -- redners read-only values as CSV files for raw data output for import into other applications such as Microsoft Excel
+* **CSV** -- renders read-only values as CSV files for raw data output for import into other applications such as Microsoft Excel
 
 Additional renderers can be added as plugins and registered with the service.
 
@@ -1732,7 +1732,7 @@ There will always be a need to scan paper documents and attach scans to portions
 * Receiving information from laboratories by fax
 * Legacy paper records that need to be included
 
-Scanning solutions will vary from simple flatbed scanners to more sophisticated networked scanners. Both will ultimately create scan files in a network share including a variable amount of metadata about the job.
+Scanning solutions will vary from simple flat-bed scanners to more sophisticated networked scanners. Both will ultimately create scan files in a network share including a variable amount of metadata about the job.
 
 The system needs to support the following scanning features:
 
@@ -1751,7 +1751,7 @@ The system will need to support three modes of printing:
 
 * **Client-side Printing** -- printing will be initiated by the user of a front-end application, such as the web application or tablet application. This might require that the view is rendered for printing either using CSS or as a PDF.
 
-* **Server-side Printing** -- a backend process will require printing with no user interaction. For example, batch letters or prescriptions. The backend will need to print to a network printer.
+* **Server-side Printing** -- a back-end process will require printing with no user interaction. For example, batch letters or prescriptions. The back-end will need to print to a network printer.
 
 * **Print to File** -- render a PDF for download, which could also be used for document exchange as an embedded PDF.
 
@@ -1799,22 +1799,22 @@ This section contains a list of deployment components necessary to provision the
 \hline
 \endhead
 
-Development Environment Setup Scripts                    & Creates a development environment from scratch building all infrastructure components and downloading development artefacts required according to a recipe. \\
+Development Environment Set up Scripts                    & Creates a development environment from scratch building all infrastructure components and downloading development artefacts required according to a recipe. \\
 \hline
 
 Development Environment Tear-down Scripts                & Tears down all automatically created infrastructure. \\
 \hline
 
-Continuous Integration Environment Setup Scripts         & Creates a CI test environment from scratch building all infrastructure components and downloading any artefacts required according to a recipe. \\
+Continuous Integration Environment Set up Scripts         & Creates a CI test environment from scratch building all infrastructure components and downloading any artefacts required according to a recipe. \\
 \hline
 
 Continuous Integration Environment Tear-down Scripts     & Tears down all automatically created infrastructure. \\
 \hline
 
-Production Environment Setup Scripts                     & Creates a production environment from scratch building all infrastructure components and downloading production artefacts required according to a recipe. \\
+Production Environment Set up Scripts                     & Creates a production environment from scratch building all infrastructure components and downloading production artefacts required according to a recipe. \\
 \hline
 
-Production Data Configuration Script                     & Configures the production environment using configration data. Used for initial loading and upgrades. \\
+Production Data Configuration Script                     & Configures the production environment using configuration data. Used for initial loading and upgrades. \\
 \hline
 
 Production Data Transform and Load Script                & Transforms and loads data into a production environment. Used for initial loading and upgrades. \\

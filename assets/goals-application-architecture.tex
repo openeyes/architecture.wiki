@@ -1,8 +1,8 @@
-Loosely coupled & & \\
+Loosely coupled & Changes to one part of the implementation of this architecture should not affect another. The measure of how closely coupled software components are can be measured with static analysis. For business processes, the coupling between processes may have to be assessed manually. & Software coupling measure: cyclomatic complexity measured by Sonar\footnote{http://docs.sonarqube.org/display/SONAR/Metric+definitions}\\
 \hline
 
-Flexible and accommodates change & & \\
+Flexible and accommodates change & The architecture must be flexible enough to change and the ability to change flexibly will be measured by the amount of technical debt created by changes. If a change doesn't result in additional technical debt, the architecture will have been successful in accommodation and flexing for changes. & For software, changes can be monitored by a measure of technical debt using Sonar\footnote{http://docs.sonarqube.org/display/SONAR/Technical+Debt}\\
 \hline
 
-Can be worked on by a scalable team & & \\
+Can be worked on by a scalable team & The architecture must allow multiple teams to work on many areas of the application at once. If teams trip over each other or must work in series, this architecture will not have been successful. & Number of parallel streams of work $\div$ technical debt \\
 \hline

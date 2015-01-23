@@ -430,14 +430,14 @@ A secondary use of OpenEyes for professional training is in logging procedures a
 
 ###Interoperability in a complex healthcare environment
 
-OpenEyes will be required to exchange data and interoperate with a variety of other healtcare systems as most healthcare IT environments contain a large number of systems.
+OpenEyes will be required to exchange data and interoperate with a variety of other healthcare systems as most healthcare IT environments contain a large number of systems.
 
 The following are essential for interoperability:
 
 * Integration points which allow OpenEyes to send data to and receive data from other systems
 * Defined structured data which can be computed by other systems and maintain its semantic meaning
 * Notify other systems of user activity in OpenEyes
-* Respond to user activity other systems and repsond appropriately in OpenEyes
+* Respond to user activity other systems and respond appropriately in OpenEyes
 
 The systems that OpenEyes should interoperate with are broadly:
 

@@ -253,32 +253,30 @@ Directory Server                     & OpenLDAP                     & Good  & Li
                                      & Microsoft Active Directory   & Moderate  & Fully featured LDAP server     & Requires Windows Server and not free software   \\
 \hline
 
-NoSQL Database                        & MongoDB                     & Very good  &  & \\
+NoSQL Database                        & MongoDB                     & Very good  & Mature and widely used in many large production systems & Not as mature as RDBMSs, however this will not be a detractor for long \\
 \hline
 
-                                      & CouchBase                   & Very good  &  & \\
+                                      & CouchBase                   & Very good  & Mature and widely used in many large production systems. Built in syncing and mobile syncing support with a mobile version & Not as mature as RDBMSs, however this will not be a detractor for long \\
 \hline
 
-                                      & PostgreSQL                  & Very good  &  & \\
+                                      & PostgreSQL                  & Very good  & Mature and wide industry adoption & NoSQL jsonb support is new and not mature in comparison to MongoDB and CouchBase \\
 \hline
 
-SQL Database                          & MySQL                       & Good  &  & \\
+SQL Database                          & MySQL                       & Good  & Widely used in industry & Poor transaction handling \\
 \hline
 
-                                      & PostgreSQL                  & Very good  &  & \\
+                                      & PostgreSQL                  & Very good  & Mature and wide industry adoption & Configuration can sometimes be complex \\
 \hline
 
-Logging Server                        & syslogd                     & Very good  &  & \\
+Logging Server                        & syslogd                     & Very good  & Mature and wide industry adoption & Widely supported in Linux, less common in Windows environments \\
 \hline
 
-File Storage                          & SAN Storage                 & Very good  &  & \\
+File Storage                          & SAN Storage                 & Very good  & High availability and redundancy & Expensive to purchase \\
 \hline
 
 
 \end{longtable}
 \end{footnotesize}
-
-\todo{Solution Components}
 
 ###Development Environment
 
@@ -366,9 +364,9 @@ Large scale deployments should not require vast differences from a single box de
 
 The following components are recommended for production deployment:
 
-\begin{footnotesize}
+\begin{scriptsize}
 \renewcommand*{\arraystretch}{1.4}
-\begin{longtable}[c]{|p{.25\textwidth}|p{.25\textwidth}|p{.15\textwidth}|p{.15\textwidth}|p{.1\textwidth}|}
+\begin{longtable}[c]{|p{.25\textwidth}|p{.2\textwidth}|p{.2\textwidth}|p{.1\textwidth}|p{.15\textwidth}|}
 \hline
 \textbf{Architecture Component} & \textbf{Deployment Component} & \textbf{License} & \textbf{Commercial Support} & \textbf{Notes} \\
 \hline
@@ -380,34 +378,34 @@ The following components are recommended for production deployment:
 \hline
 %% ==================================================================================== %%
 
-Web Application Language             & Scala                        & ...               & ...           & ...\\
+Web Application Language             & Scala                        & 3-clause BSD license               & Yes           & Typesafe Inc\\
 \hline
 
-Front-end Application Language       & JavaScript                   & ...               & ...           & ...\\
+Front-end Application Language       & JavaScript                   & n/a               & n/a          & \\
 \hline
 
-Front-end Presenter Framework        & AngularJS                    & ...               & ...           & ...\\
+Front-end Presenter Framework        & AngularJS                    & MIT License               & n/a           & Created and developed by Google\\
 \hline
 
-Front-end Plugin Framework           & Bower                        & ...               & ...           & ...\\
+Front-end Plugin Framework           & Bower                        & MIT License               & n/a           & Created by Twitter\\
 \hline
 
-Application Plugin Framework         & OSGi + Spring                & ...               & ...           & ...\\
+Application Plugin Framework         & OSGi + Spring                & OSGi -- OSGi Specification License, Version 2.0, Spring -- Apache License 2.0               & Yes           & Spring Source \\
 \hline
 
-Dependency Injection Framework       & Spring                       & ...               & ...           & ...\\
+Dependency Injection Framework       & Spring                       & Apache License 2.0               & Yes           & Spring Source \\
 \hline
 
-Security Framework                   & Spring Security              & ...               & ...           & ...\\
+Security Framework                   & Spring Security              & Apache License 2.0               & Yes           & Spring Source \\
 \hline
 
-Integration Framework                & Apache Karaf + Camel         & ...               & ...           & ...\\
+Integration Framework                & Apache Karaf + Camel         & Apache License 2.0               & Yes           & Inovex, Savoir Technologies, Inc, Talend \\
 \hline
 
-Web Framework                        & Scalatra                     & ...               & ...           & ...\\
+Web Framework                        & Scalatra                     & BSD                              & 3rd party           & \\
 \hline
 
-HTTP API Documentation Tool          & Swagger                      & ...               & ...           & ...\\ 
+HTTP API Documentation Tool          & Swagger                      & Apache License 2.0               & Yes                & Reverb Inc \\ 
 \hline
 
 %% ==================================================================================== %%
@@ -415,40 +413,38 @@ HTTP API Documentation Tool          & Swagger                      & ...       
 \multicolumn{5}{ |l| }{ \textbf{Technology Components}} \\
 %% ==================================================================================== %%
 
-Operating System                     & Linux                        & ...               & ...           & ...\\
+Operating System                     & Linux                        & GNU GPL               & Yes           & \\
 \hline
 
-Load Balancer                        & HAProxy                      & ...               & ...           & ...\\
+Load Balancer                        & HAProxy                      & GNU GPL2             & Yes           & HAProxy Technologies \\
 \hline
 
-Web Server                           & NginX                        & ...               & ...           & ...\\
+Web Server                           & NginX                        & 2-clause BSD               & Yes  & \\
 \hline
 
-Web Container                        & Apache Karaf                 & ...               & ...           & ...\\
+Web Container                        & Apache Karaf                 & Apache License 2.0                & Yes           & See above \\
 \hline
 
-Integration Container                & Apache Karaf                 & ...               & ...           & ...\\
+Integration Container                & Apache Karaf                 & Apache License 2.0                & Yes           & See above \\
 \hline
 
-Directory Server                     & ApacheDS                     & ...               & ...           & ...\\
+Directory Server                     & ApacheDS                     & Apache License 2.0               & 3rd party           & \\
 \hline
                                      
-NoSQL Database                       & MongoDB                      & ...               & ...           & ...\\
+NoSQL Database                       & MongoDB                      & GNU AGPL v3.0               & Yes           & MongoDB \\
 \hline
 
-SQL Database                         & PostgreSQL                   & ...               & ...           & ...\\
+SQL Database                         & PostgreSQL                   & PostgreSQL License & Yes           & EnterpriseDB \\
 \hline
 
-Logging Server                       & syslogd                      & ...               & ...           & ...\\
+Logging Server                       & syslog-ng                    & GPL/LGPL               & 3rd party & \\
 \hline
 
-File Storage                         & SAN Storage                  & ...               & ...           & ...\\
+File Storage                         & SAN Storage                  & n/a               & n/a           & n/a \\
 \hline
 
 \end{longtable}
-\end{footnotesize}
-
-\todo{Complete recommended solution components}
+\end{scriptsize}
 
 ###Medium to Large Deployment (including SaaS)
 

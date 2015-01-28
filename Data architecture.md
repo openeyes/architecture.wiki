@@ -252,13 +252,101 @@ From this scenario, it is clear that the following are important:
 
 It is also important to note that the behaviour of the system will vary depending on the components used, as the order of processing each of the handlers will affect the metadata generated and data derived.
 
+##Entities
+
+The HL7 FHIR\cite{HL7FHIR} resource types will be used as the base set of entity types use as metadata and derived data in the system for the following reasons:
+
+* **Good balance between complexity and coverage** -- FHIR's 80/20 rule ensures that the resource types cover general healthcare
+* **Intrinsically interopable data as standards based** -- using FHIR resources makes the system innately interoperable as the majority of common models are standards based
+* **Extensible** -- where the FHIR models don't cover the domain, additional resource types can be defined to cover the specialist gaps
+
+The following entities will be used (see the FHIR resource list for descriptions\footnote{http://www.hl7.org/implement/standards/fhir/resourcelist.html}):
+
+\begin{multicols}{3}
+\begin{footnotesize}
+
+\begin{itemize}
+\item Patient
+\item RelatedPerson
+\item Practitioner
+\item Organization
+\end{itemize}
+
+\begin{itemize}
+\item Encounter
+\item Alert
+\item Supply
+\item Order
+\item OrderResponse
+\end{itemize}
+
+\begin{itemize}
+\item Observation
+\item DiagnosticReport
+\item DiagnosticOrder
+\item ImagingStudy
+\item Specimen
+\item DeviceObservationReport
+\end{itemize}
+
+\begin{itemize}
+\item Medication
+\item MedicationPrescription
+\item MedicationAdministration
+\item MedicationDispense
+\item MedicationStatement
+\item Immunization
+\item ImmunizationRecommendation
+\end{itemize}
+
+\begin{itemize}
+\item AdverseReaction
+\item AllergyIntolerance
+\item CarePlan
+\item Condition
+\item FamilyHistory
+\item Procedure
+\item Questionnaire
+\end{itemize}
+
+\begin{itemize}
+\item Composition
+\item DocumentReference
+\item DocumentManifest
+\end{itemize}
+
+\begin{itemize}
+\item Conformance
+\item Profile
+\item ValueSet
+\item ConceptMap
+\end{itemize}
+
+\begin{itemize}
+\item MessageHeader
+\item OperationOutcome
+\item Query
+\end{itemize}
+
+\begin{itemize}
+\item List
+\item Media
+\item Other
+\item Provenance
+\item SecurityEvent
+\item Binary
+\end{itemize}
+
+\end{footnotesize}
+\end{multicols}
+
 ##Document Standards
 
 This architecture will consider the following document standards:
 
 * **OpenEyes Document Schema** -- for elements and custom forms
 * **HL7 C-CDA** -- the HL7 Consolidate Clinical Document Architecture based on the HL7v3 RIM
-* **OpenEHR Archetypes** -- collaborately defined structures for storing healthcare data
+* **OpenEHR Archetypes** -- collaboratively defined structures for storing healthcare data
 * **HL7 FHIR Documents** -- the newest HL7 standard, which will eventually replace HL7v3 RIM in the CDA standard
 
 There are many other document schemas, both public and proprietary, and they will be considered beyond the scope of this architecture. If necessary to a particular implementation, support can be implemented as a plugin.

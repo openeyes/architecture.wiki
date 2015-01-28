@@ -15,7 +15,7 @@
 2 Jan 2015 & 1.2 & Draft & Revisions and improvements\\
 \hline
 
-20 Jan 2015 & 1.3 & Draft & Revisions and improvements\\
+28 Jan 2015 & 1.3 & Draft & Revisions and improvements\\
 \hline
 
 \end{longtable}
